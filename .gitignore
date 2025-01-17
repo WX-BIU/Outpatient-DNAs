@@ -1,3 +1,14 @@
+# Raw data
 /Data
+
+#Project Documentation
 /Documentation
+
+#Research Texts
 /Research
+
+#Forecast Outputs
+/Results
+
+#All log files
+*.log
