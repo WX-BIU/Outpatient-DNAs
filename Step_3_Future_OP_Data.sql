@@ -1216,7 +1216,7 @@ Avg_Delay as (
 	Group by ctr.MRN)
 
 Select 
-	ts.OPA_ID,
+	ts.OPA_ID as CDS_OPA_ID,
 	ts.[Person ID],
 	ts.[Encounter_Id],
 	ts.MRN,
@@ -1497,7 +1497,7 @@ from [BH_INFORMATION].[dbo].[WX_OP_Training_Set_Stage] ts
 	Left Join [BH_INFORMATION].[dbo].[WX_IP_Training_Latest_Blood_Culture]	lbc		on lbc.[Encounter ID] = ts.Latest_IP_Enc_id
 	Left Join [BH_INFORMATION].[dbo].[WX_IP_Training_Latest_Urea_Culture]	luc		on luc.[Encounter ID]	= ts.Latest_IP_Enc_id
 	Left Join Pathway														pw		on pw.Latest_IP_Enc_id = ts.Latest_IP_Enc_id
-																				and pw.n=1
+																						and pw.n=1
 	Left Join Avg_Delay														ad		on ad.MRN = ts.MRN
 --Where ts.[Encounter ID] = '221281510'
 

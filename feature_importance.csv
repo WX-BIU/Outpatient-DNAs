@@ -1,0 +1,2516 @@
+Feature,Importance
+Overseas Visitor Status Code,0.08065478
+Sub-Division 1_Surgery,0.021721844
+Consultant_Unknown,0.02119311
+Appointment Location_Pre-Operative Assessment Unit,0.016599817
+Appointment Type_Orthopaedic Fracture F/Up,0.01628862
+Appointment Type_PAC F/Up,0.015143429
+Specialty_Paediatric Ophthalmology,0.014403402
+Booking Staff_SYSTEM,0.013728635
+Appointment Location_Antenatal Appointments,0.012098636
+Appointment Location_Orthopaedic Clinic,0.01134469
+DNA_Score,0.0113319475
+Appointment Type_PAC Swab F/up,0.010897787
+NHS Service Agreement No,0.01080919
+Appointment Type_Obstetrics Antenatal GTT New,0.0102763185
+Specialty_Paediatric Ear Nose And Throat,0.0100161955
+Appointment Location_Gillian Hanson Centre,0.009665027
+"Consultant_Hester, N",0.009639568
+Gender_Male,0.008454252
+Appointment Type_Paediatrics Allergy New,0.008299003
+Attend_Score,0.007461677
+Appointment Type_Resp CPAP Replacement New,0.007384169
+"Booking Staff_Harker , Kerry Ann-Marie",0.0069654766
+Specialty_Obstetrics,0.0067857
+Resource Type_Tech,0.0067268754
+Specialty_Paediatric Trauma And Orthopaedics,0.006579943
+Communication Method_Telephone,0.006571401
+Specialty_Midwifery,0.006178222
+First Attendance_Follow-up Telephone or Telemedicine consultation,0.0061000977
+Days from Booking to Appointment,0.0060170977
+Specialty_Physiotherapy,0.0057452517
+UBRN_flag,0.0055707805
+Specialty_Diabetic Medicine,0.0055340715
+Appointment Location_Rheumatology Outpatients,0.005509118
+Appointment Type_Diabetic F/Up,0.0055047553
+Ethnicity_White - British,0.0055017713
+RTT Status Group_Clock Start,0.005438865
+Appointment Type_Radiology New,0.0052045155
+"Booking Staff_Panchal , Beena Narendrakumar",0.0051303804
+Appointment Type_Resp TB New,0.005029242
+Specialty_Anaesthetics,0.0050046663
+"Booking Staff_Hung , Yen NANG",0.0049988073
+Specialty_Respiratory Physiology,0.0048940643
+Appointment Type_Obstetrics Booking History New,0.0048579667
+Referral Source_Consultant to Consultant Referral,0.004846717
+Appointment Type_Urology Results Review F/Up,0.00480859
+Resource Type_Medical,0.0048055397
+Appointment Location_Diabetes and Endocrinology OPD,0.0044103866
+Appointment Type_Paediatric ENT F/Up,0.004371889
+Appointment Type_Obstetric Antenatal Triage New,0.004334174
+Specialty_Ophthalmology,0.0043252856
+First Attendance_Follow-up Attendance Face to Face,0.004120315
+Appointment Location_Maternity Day Assessment Unit,0.0041163014
+Appointment Type_Obstetric Postnatal Home Visit New,0.004048677
+Communication Method_Face to Face,0.0039757956
+Division_Surgery & Peri-op,0.0038775962
+Division_Medicine,0.003872601
+Appointment Type_MSK PT New,0.003867116
+Specialty_Paediatric Endocrinology,0.003827581
+"Booking Staff_Rabess , Xiomara",0.0036697406
+Appointment Type_MSK OT Hand F/Up,0.0036203105
+Appointment Type_Colorectal Target Results Review F/Up,0.0036191987
+Specialty_General Internal Medicine,0.0032808536
+Referral Source_Other,0.0032701546
+Language_Spoken_Somali,0.0031697792
+"Booking Staff_Din , Razia",0.0030620736
+"Booking Staff_Dar , Mohammad Abdullah",0.0030575157
+Specialty_Colorectal Surgery,0.002991285
+Appointment Type_Gynae Oncology F/Up,0.0029196604
+First Attendance_First Attendance Face to Face,0.0029138373
+Appointment Type_ENT Ear F/Up,0.0028967124
+Age on Appointment,0.0028921827
+Specialty_Urology,0.00289149
+"Booking Staff_Simmonds , Sheryl Andrea",0.0028250983
+"Booking Staff_Hunt , Louise Emma",0.002773844
+Referral Source_Following an A&E attendance,0.0027584068
+Appointment Type_Orthopaedic Upper Limb F/Up,0.002746595
+Slot Duration Mins,0.0027449934
+Specialty_Trauma & Orthopaedics,0.0027447268
+Local Authority Code_711,0.002707332
+"Booking Staff_Zagorneanu , Veronica",0.002667139
+Appointment Type_Obstetric Antenatal F/Up,0.0026403866
+Appointment Location_Medical Outpatients,0.0026310545
+"Booking Staff_Moczulska , Jolanta",0.0026235043
+RTT Status Group_Clock Ticking,0.002620534
+Appointment Location_Outpatients Department CM,0.0026071356
+"Consultant_Dawlatly, B",0.002586723
+Problem_Anaemia,0.002584703
+Appointment Location_Margaret Centre,0.0025167891
+Pathway_flag,0.0025057099
+Sub-Division 1_Women's,0.0024812487
+Appointment Type_Obstetrics Antenatal Immunisation New,0.002477476
+SUS Is Valid,0.0024599473
+"Booking Staff_Mangal , Sonia",0.0024239349
+Appointment Location_Plane Tree Ward,0.002388072
+Appointment Type_Hepatology Fibroscan F/Up,0.0023872172
+Referral Priority_Two Week Wait,0.0023625419
+Appointment Location_Respiratory Function Unit,0.0023316857
+Specialty_Paediatric Urology,0.0023130642
+"Consultant_Wilson, N",0.0023090136
+Appointment Location_Physiotherapy Department (SI),0.0022822756
+"Consultant_Oluwole, I",0.0022774886
+Appointment Type_MSK PT Telephone New,0.0022708992
+Problem_Pregnancy.,0.0022295583
+Appointment Type_Gynae Perineal New,0.0022052533
+Appointment Type_Ophthalmology Retinal Screening F/Up,0.0022025902
+Appointment Location_Breast Clinic,0.0022010298
+"Consultant_Darmalingam, M",0.002176677
+Language_Spoken_Bengali & Sylheti,0.002142938
+"Consultant_Davies, Z",0.0021144983
+Appointment Location_ENT Outpatients WXH,0.0021089166
+Specialty_Unknown,0.0020842259
+Appointment Type_ENT Head and Neck MDT F/Up,0.0020714365
+"Consultant_Thamban, S",0.0020713648
+Appointment Type_Colorectal Results Review F/Up,0.00205912
+Commissioner Org_NHS HERTFORDSHIRE AND WEST ESS                    ,0.0020385652
+Appointment Location_Dermatology OPD,0.0020246948
+Appointment Type_MSK PT Pilates Group F/Up,0.0020116216
+Appointment Location_Paediatric Assessment Unit,0.001997279
+Specialty_Rheumatology,0.0019939612
+Appointment Location_Eye Clinic (Ophthalmology),0.001979299
+Appointment Location_Community WXH,0.0019789645
+Appointment Location_Antenatal Clinic,0.0019789604
+Appointment Type_MSK PT Group F/Up,0.001978731
+Language_Spoken_Main spoken language Romanian,0.0019721808
+"Booking Staff_Perkins , Emma Louise",0.0019555304
+Appointment Type_Orthopaedic Fracture Telephone New,0.0019462564
+Avg_LoS_Last_12mths,0.0019195831
+Specialty_Gastroenterology,0.0019150901
+Appointment Location_Emergency Gynaecology Unit,0.0018902487
+"Booking Staff_Endean , Mark Leslie",0.0018789077
+Problem_Anxiety,0.0018757269
+Number_of_Red_Blood_Cell_Counts,0.0018631077
+Appointment Type_Hepatology Fibroscan New,0.001853262
+Ambulance_Score,0.0018429626
+Ethnicity_Black or Black British - African,0.0018324783
+Sub-Division 1_Paediatrics,0.0018148549
+DNA_Last_Five_Years,0.0018114183
+"Consultant_Hines, J",0.0018092036
+"Booking Staff_Rawat , Bilkiss",0.0018049686
+Specialty_Ear Nose and Throat,0.0017878927
+Appointment Type_Urology Flow Rate F/Up,0.001782829
+"Consultant_Patra, S",0.0017821753
+"Consultant_Ilozue, C",0.0017762645
+Specialty_Pain Management,0.0017667416
+Days Wait from Referral,0.0017626099
+"Booking Staff_Curmi , Joe Frank",0.0017605238
+Local Authority Code_704,0.0017579497
+Appointment Type_Gynae EGU New,0.0017457862
+Specialty_Paediatric Respiratory Medicine,0.0017366466
+Resource Type_Consultant,0.0017342595
+Referral Source_GP Referral,0.0017160767
+Commissioner Org_NHS SOUTH WEST LONDON ICB - 36                    ,0.0017062374
+Appointment Type_MSK PT Neurol F/Up,0.0017032996
+Appointment Type_Urology Andrology F/Up,0.001700609
+Specialty_Occupational Therapy,0.001694472
+Resource Type_Nurse,0.0016732358
+"Consultant_Oliver, R",0.0016711794
+Specialty_Gynaecology,0.0016391078
+"Booking Staff_Shahzad , Misbah",0.0016365687
+"Booking Staff_Akhtar , Kaneez",0.0016313426
+Appointment Type_Gastroenterology F/Up,0.0016183103
+Appointment Type_Ophthalmology Injection F/Up,0.0016001125
+Specialty_Paediatric Clinical Haematology,0.001593505
+Appointment Type_Ophthalmology VF F/Up,0.0015908076
+Hosp_Canx_Last_Five_Years,0.0015884244
+"Consultant_Bewley, A",0.0015867305
+"Booking Staff_Bergin , Gillian",0.0015715191
+RTT Status Group_Clock Stop,0.0015586674
+"Booking Staff_Stevens , Dominic Lee",0.0015437354
+"Consultant_Ayob, S",0.0015282445
+Appointment Type_Urology Ambulatory Stone New,0.0015194052
+Appointment Type_Gastro Endoscopy Results Review F/Up,0.0015091941
+"Booking Staff_Kitchen , Veronica Bernadette",0.0015081591
+Last Location,0.0015054429
+"Booking Staff_Dar , Fareeha Ijaz",0.0015053309
+"Consultant_Chowdhury, S",0.0014997184
+Appointment Type_Palliative Home Visit Charge F/Up,0.0014900125
+Appointment Type_Dietetics Gastro Tel F/Up,0.0014861183
+Referral Priority_Routine,0.0014622323
+Appointment Location_Blood Testing,0.0014563705
+Appointment Type_Rheumatology F/Up,0.001450309
+Month,0.0014481727
+Resident CCG Code_93C,0.0014464002
+Resource Type_Other,0.0014423802
+Specialty_Optometry,0.001439416
+"Booking Staff_Chambers-Browne , Neil",0.0014393216
+Specialty_Orthoptics,0.0014319358
+Appointment Location_Therapies & Orthotics,0.0014314337
+"Booking Staff_Sawhney , Kanchan",0.0014299132
+Days_Between_Discharge_and_Appointment,0.0014287579
+IV_Antibiotics,0.0014205092
+Ethnicity_White - Irish,0.0014204043
+Appointment Type_Induction of Labour,0.0014150302
+Created By,0.0014106112
+AE_Total_Time_12Mths,0.0013838405
+Problem_Abdominal pain,0.0013813877
+IMD Decile,0.0013810514
+Appointment Type_Orthoptic Tel F/Up,0.0013599686
+"Booking Staff_Kaur , Jasmeen",0.0013577021
+RTT Status Group_Non/Following RTT activity,0.0013501468
+Total_Appointments_Last_Five_Years,0.0013467143
+Problem_Safeguarding,0.0013455291
+Time To Treatment (Mins),0.0013431119
+"Booking Staff_Ajala , Hafeez Olatunji",0.0013406295
+"Booking Staff_Azhakesan , Sajeev",0.0013395451
+Latest_Measured_Weight_This_Spell,0.0013395256
+Latest_Measured_Height_This_Spell,0.0013387477
+Appointment Type_Urology Results Review New,0.0013383337
+"Booking Staff_Hamid , Taheera",0.0013383233
+Language_Spoken_Cantonese and Vietnamese,0.0013366451
+Problem_Referral to stop-smoking clinic,0.00133036
+Appointment Type_Ophthalmology Retina F/Up,0.0013248445
+"Booking Staff_Nanuck , Sarah",0.0013240308
+Problem_List_Flag,0.0013187688
+Specialty_Paediatrics,0.0013094881
+"Booking Staff_Bokwala , Blondine Ekoto",0.0013072937
+Last_IP_Proc,0.0013057553
+apixaban,0.0013003343
+Local Authority Code_735.0,0.0012983688
+Problem_Gestational diabetes,0.001288601
+Appointment Type_Urology MDT Urgent F/Up,0.0012759821
+NOK Relation_Next of Kin,0.0012732242
+"Consultant_Majumdar, K",0.0012716125
+Language_Spoken_Pashto,0.0012618649
+IP_LoS,0.0012571316
+NOK_Mob_flag,0.0012569273
+Chief Complaint,0.0012513512
+Oral_Antibiotics,0.0012468398
+Ethnicity_White - Any Other White Background,0.0012345588
+Commissioner Org_NHS NORTH CENTRAL LONDON ICB -                    ,0.001229705
+Appointment Type_Obstetric Antenatal PAC New,0.001227887
+NOK Relation_Not Specified,0.001227723
+"Booking Staff_Finn , Susan Helen",0.0012222293
+"Consultant_Graham, S",0.0012141264
+Language_Spoken_Main spoken language English,0.0012107881
+Language_Spoken_French,0.0012042461
+Max_NEWS_Last_24_Months,0.0011977291
+Hosp_Canx_Score,0.0011937214
+Ethnicity_Other - Not Stated,0.0011929435
+"Booking Staff_Remie , Jennifer",0.0011889646
+"Consultant_Ajamil Rodanes, S",0.0011819717
+"Booking Staff_Korosi-Jandi , Eva",0.0011811364
+Appointment Type_Geriatric Medicine Stroke Tel New,0.0011805497
+Referral Priority_Urgent,0.0011685448
+Appointment Location_Physiotherapy Department (WA),0.0011683652
+Latest_T4_Result,0.0011628505
+"Consultant_Papadia, C",0.0011622752
+Time In Department (Mins),0.0011588272
+Resident CCG Code_A3A8R,0.0011565977
+"Booking Staff_Chu , Quoc Minh",0.0011562326
+Referral Service Type Request_Advice/consultation,0.0011549066
+"Booking Staff_Henry , Yvette Delice",0.0011355681
+Appointment Type_MSK PT ESP T&O F/Up,0.0011315466
+Responsible CCG_NHS MID AND SOUTH ESSEX ICB -                     ,0.0011252938
+"Booking Staff_Afzal , Fezan",0.0011074963
+Resident CCG Code_W2U3Z,0.0011039574
+Std_AE_Time_12Mths,0.0011038799
+Appointment Type_Resp CPAP Data Retrieval F/Up,0.001097154
+Patient_Canx_Score,0.0010952868
+"Consultant_McKechnie, C",0.0010949187
+"Booking Staff_Longman , Ian David",0.0010947385
+"Booking Staff_Webb , Carole",0.0010895242
+Appointment Location_Urology Outpatients,0.0010876324
+Appointment Type_Complimentary Therapy F/Up,0.0010872019
+Appointment Location_Acorn Medical Day Unit,0.0010848135
+"Consultant_Jayaraj, S",0.0010773384
+IP_Diag_1,0.0010767281
+"Booking Staff_Ahmed , Iqra",0.0010764995
+Problem_BMI 30+ - obesity,0.0010738814
+Attend_Last_Five_Years,0.0010644614
+Appointment Type_Orthoptic Paediatric F/Up,0.0010620442
+Avg_AE_Time_12Mths,0.0010523053
+Last_IP_HRG,0.0010460857
+Day_of_Week,0.0010445855
+"Booking Staff_Hannon , Emily",0.0010436086
+"Booking Staff_Siddle , Lisa Anne",0.0010426414
+Problem_Referral to smoking cessation service declined,0.0010410559
+Local Authority Code_609,0.0010321635
+Latest_Folate_Result,0.001029952
+Appointment Type_Pain New,0.0010181615
+Appointment Type_Hepatology Hep B Treat Nurse New,0.0010169928
+"Booking Staff_Raja , Maryam",0.0010159092
+Appointment Type_Orthotics F/Up,0.0010146367
+Resource Type_Multi Disciplinary Team,0.0010142482
+"Booking Staff_Kalapurackal Sukumaran , Soorajlal",0.0010072954
+Appointment Type_Obstetrics Postnatal F/Up,0.001005304
+Appointment Type_Geriatric Medicine XIP New,0.0010050539
+Local Authority Code_732.0,0.001004459
+"Booking Staff_Safdar , Aqib",0.0010043589
+"Booking Staff_Pierre , Sharon Claudia Patricia",0.0009967781
+Appointment Type_Dermatology Cancer F/Up,0.0009943004
+Ward,0.0009921829
+Total_Bed_Days_12mths,0.0009866534
+"Consultant_Deo, N",0.0009828408
+Language_Spoken_Urdu,0.00097201916
+Appointment Type_Breast One Stop New,0.00097117043
+Appointment Type_Dermatology Phototherapy F/Up,0.0009624148
+Responsible CCG_NHS NORTH EAST LONDON ICB - A3                    ,0.00095956883
+"Booking Staff_Forster , Claire Louise",0.0009552667
+Ethnicity_Black or Black British - Caribbean,0.00094622397
+Communication Method_Video,0.0009461973
+Specialty_Hepatology,0.00094489625
+"Booking Staff_Sandhu , Praveer",0.00093694875
+Gender_Female,0.00093631336
+Appointment Type_Dermatology F/Up,0.00093539705
+Referring Consultant Code,0.0009312175
+Language_Spoken_Igbo,0.0009286361
+Language_Spoken_Portuguese,0.0009242107
+Resident CCG Code_D9Y0V,0.0009226661
+aspirin,0.00091654185
+NOK Relation_Spouse,0.0009025595
+"Booking Staff_Jadeja , Kalpana Dharmendra",0.0008898557
+Appointment Type_Geriatric Medicine TIA New,0.0008847287
+"Booking Staff_Daniel-Hill , Denise Debra",0.0008833495
+Religion_Roman Catholic,0.0008776322
+Appointment Type_MSK PT Paed F/Up,0.0008729866
+NOK Relation_Child/Insured Responsible,0.0008639735
+Problem_Anxiety disorder,0.00086141325
+"Consultant_Cooper, N",0.0008607609
+Appointment Location_Outpatients Department SI,0.0008581787
+Specialty_Paediatric Dermatology,0.00085786934
+Ethnicity_Mixed - Any Other Mixed Background,0.0008513723
+StDev_LoS_12mths,0.00084312307
+Appointment Type_Resp CPAP Set Up New,0.0008408739
+Specialty_Respiratory Medicine,0.0008371365
+"Booking Staff_Mallam , Foziya",0.0008351046
+Problem_Atrial fibrillation,0.0008244396
+Slot Template_flag,0.00082321186
+Appointment Type_Hepatology Hep B Treat Nurse Tel F/Up,0.00081638154
+Religion_Christian Church,0.0008132435
+"Consultant_Wong Lun Sang, A",0.0008126254
+First_Alanine_Aminotransferase,0.0008126123
+Appointment Type_Paediatric Diabetes Review F/Up,0.00081093825
+"Consultant_Tsitskaris, K",0.00080918113
+Appointment Type_MSK PPS Pysch New,0.00080351945
+Appointment Type_Urology F/Up,0.00080137636
+Appointment Location_Outpatients Department LR,0.0007995909
+Responsible CCG_NHS HERTFORDSHIRE AND WEST ESS                    ,0.00079716154
+AE_Attended_All_Types_12mths,0.0007882314
+atorvastatin,0.00078757666
+Appointment Type_Dermatology Biopsy Results Rev F/Up,0.00077846664
+IP_Spec,0.0007701706
+Commissioner Org_NHS BIRMINGHAM AND SOLIHULL IC                    ,0.0007669245
+Appointment Type_MSK PT Upper Limb Group F/Up,0.0007604168
+Local Authority Code_620.0,0.0007590761
+bloods_flag,0.0007526746
+"Booking Staff_Khan , Noor Un Nisa",0.00075153436
+"Booking Staff_O'Mara , Heidi",0.00074810063
+Appointment Type_MSK PT Women Health F/Up,0.000746044
+"Booking Staff_Asrantakath chalil , Mohammed Fazil",0.000738281
+Appointment Type_ENT Head and Neck Tel New,0.0007339468
+Appointment Type_Resp Cough F/Up,0.00072605675
+NOK_Address_flag,0.0007157666
+Resident CCG Code_D2P2L,0.0007154319
+Appointment Type_Resp F/Up,0.00070934935
+Local Authority Code_607.0,0.0007077569
+Presenting Complaint,0.00070137135
+Local Authority Code_623.0,0.00070050405
+Patient_Canx_Last_Five_Years,0.00069982454
+Problem_No Chronic Problems,0.00069262553
+Ethnicity_Patient Refused,0.0006907627
+"Consultant_Bentley, N",0.000688201
+clopidogrel,0.00068417116
+Problem_Obesity,0.0006819418
+Appointment Type_Urology Andrology Telephone F/Up,0.0006768754
+Problem_Back pain,0.0006745878
+AE_Decisions_to_Admit_12mths,0.0006708715
+Responsible CCG_NHS NORTH WEST LONDON ICB - W2                    ,0.00066723954
+Appointment Type_Rheumatology Telephone F/Up,0.0006661196
+Appointment Type_ENT New,0.000665848
+Latest_Discharge_Pathway,0.00065858517
+Avg_Charlston_Score_Last_24_Months,0.00065711443
+Specialty_Paediatric Diabetic Medicine,0.00065560517
+Appointment Type_Ophthalmology Uveitis F/Up,0.0006541775
+Ethnicity_Other - Chinese,0.00065388763
+Specialty_Palliative Medicine,0.0006537037
+"Booking Staff_George , Stanic Saji",0.0006526506
+Appointment Type_General Surgery Results Review F/Up,0.00064432825
+"Consultant_Pimple, M",0.00064029684
+Religion_Islam,0.00063552865
+Resident CCG Code_15N,0.0006343097
+Appointment Location_Maternity WS,0.00063047337
+"Booking Staff_Jahan , Shaban",0.0006284051
+"Booking Staff_Burrows , Rochelle",0.00062581454
+Ethnicity_Asian - Any Other Asian Background,0.0006227842
+Appointment Type_Hepatology Hep B Treat Nurse F/Up,0.00062097417
+"Booking Staff_Grant , Sophia Ruth",0.00061960536
+"Booking Staff_Imambaccus , Irfaan Ishaaq",0.000614588
+Appointment Type_Gynae RMC New,0.00061350036
+"Booking Staff_Williams , Mags Elizabeth Adolph",0.0006087124
+Appointment Type_Geriatric Medicine Tel F/Up,0.00060795783
+"Booking Staff_Yacoob , Shamila",0.0005976942
+Division_Women's and Children's,0.0005888453
+"Consultant_Gilaberte Pena, M",0.0005823805
+"Consultant_Senasinghe, R",0.00057029026
+Religion_Other,0.0005622154
+Language_Spoken_English,0.0005361938
+NOK Relation_Mother,0.00051892654
+Problem_Current smoker,0.00051544193
+service_usage_flag,0.00051427743
+Ethnicity_Asian or Asian British - Bangladeshi,0.0005124923
+Commissioner Org_NHS NORTH EAST LONDON ICB - A3                    ,0.00050012005
+Ethnicity_Black - Any Other Black Background,0.00046613143
+Local Authority Code_731.0,0.00044213695
+Ethnicity_Other - Any Other Ethnic Group,0.00043552072
+Local Authority Code_735,0.0003795743
+Ethnicity_Asian or Asian British - Indian,0.000351405
+Admin_Type,0.0003358174
+First Attendance_First Telephone or Telemedicine consultation,0.00032047828
+Total_Admissions,0.00022608056
+Appointment Type_MSK OT Hand New,0.00016924825
+"Booking Staff_Veazey , Debra Joy",0.00015682264
+Appointment Type_Gynae Colposcopy F/Up,0.00014278862
+"Consultant_Vimplis, S",0.00013694653
+"Booking Staff_Hannan , Jamil",0.00012556199
+Problem_MRSA,0.00011358338
+"Consultant_Sheach, L",0.0
+"Consultant_Peters, J",0.0
+"Booking Staff_Abdat , Mohammed Soleman",0.0
+"Booking Staff_Abdul Basit , Khalid",0.0
+"Consultant_Pezier, T",0.0
+"Booking Staff_Abdulqader , Majid",0.0
+"Consultant_Pearsall, T",0.0
+"Consultant_Penumala, V",0.0
+"Booking Staff_Abraham , Florence Margaret",0.0
+"Consultant_Pfeffer, P",0.0
+"Booking Staff_Acheampong , Felicity Rosemary",0.0
+"Consultant_Paun, S",0.0
+"Booking Staff_Ackbarally , Rozidah",0.0
+"Booking Staff_Adebayo , Bankole",0.0
+"Booking Staff_Adjei , Lucy Fremah",0.0
+"Booking Staff_Abdalla , Naima Hassan",0.0
+"Consultant_Zuyeva, N",0.0
+"Consultant_Zyada, A",0.0
+"Consultant_Pati, J",0.0
+"Consultant_Willmott, F",0.0
+"Consultant_Quantrill, S",0.0
+"Consultant_Purushothaman, S",0.0
+"Consultant_Purdue, S",0.0
+"Consultant_Pulido Murillo, M",0.0
+Commissioner Org_NHS SUSSEX ICB - 09D                              ,0.0
+"Consultant_Pratt, R",0.0
+"Consultant_Wong, H",0.0
+"Consultant_Wong, I",0.0
+"Consultant_Zabron, A",0.0
+"Consultant_Posner, E",0.0
+"Consultant_Zambarakji, H",0.0
+"Consultant_Zampetti, A",0.0
+Commissioner Org_NHS SUSSEX ICB - 70F                              ,0.0
+"Consultant_Phadnis, S",0.0
+Commissioner Org_NHS SUSSEX ICB - 97R                              ,0.0
+"Consultant_Zhang, H",0.0
+"Consultant_Patki, P",0.0
+"Booking Staff_Ahmad , Rachel",0.0
+"Booking Staff_Agwu , Chigozie",0.0
+"Booking Staff_Ali , Natasha",0.0
+"Consultant_Papastefanou, V",0.0
+"Booking Staff_Ali , Luul Abdullahi",0.0
+"Booking Staff_Ali , Mohammed Monshur",0.0
+"Consultant_Pao, C",0.0
+"Consultant_Palliyage, S",0.0
+"Consultant_Pal, P",0.0
+"Consultant_Pakozdi, A",0.0
+"Consultant_PARTON, M",0.0
+"Booking Staff_Alho Pereira Nobre , Carlos Manuel",0.0
+"Booking Staff_Allen , Candice Shani",0.0
+"Booking Staff_Allen , Sarah",0.0
+"Consultant_Oyawoye, O",0.0
+"Booking Staff_Allybocus , Saleena",0.0
+"Booking Staff_Alom , Soyful",0.0
+"Booking Staff_Alonso Soriano , Claudia",0.0
+"Booking Staff_Ambekar , Shekhar",0.0
+"Consultant_Papesch, M",0.0
+"Booking Staff_Al-Muhammad , Hassan",0.0
+"Consultant_Williamson, L",0.0
+"Consultant_Patel, A",0.0
+"Booking Staff_Ahmed , Rahna Jabeen",0.0
+"Consultant_Pathak, S",0.0
+"Consultant_Patel, N",0.0
+"Booking Staff_Ahmed , Rowshon",0.0
+"Booking Staff_Ahmed , Rubena",0.0
+Commissioner Org_NHS TOWER HAMLETS CCG                             ,0.0
+"Consultant_Patel, J",0.0
+Commissioner Org_NHS SOUTH YORKSHIRE ICB - 02X                     ,0.0
+"Booking Staff_Akthar , Shahnaz",0.0
+"Consultant_Parmar, D",0.0
+"Booking Staff_Ahmed , Sucdi Mahamed",0.0
+"Consultant_Parkes, G",0.0
+"Consultant_Parker, L",0.0
+"Consultant_Parisidou, P",0.0
+"Booking Staff_Ahmet , Kerime",0.0
+"Booking Staff_Akhtar , Jamila",0.0
+"Consultant_Raines, P",0.0
+"Consultant_Weinstein, C",0.0
+"Consultant_Williams, D",0.0
+"Consultant_Taylor, F",0.0
+"Consultant_Stimpson, P",0.0
+"Consultant_Subak-Sharpe, I",0.0
+"Consultant_Sullivan, C",0.0
+"Consultant_Tahir, H",0.0
+"Consultant_Tandon, S",0.0
+"Consultant_Tanwar, S",0.0
+"Consultant_Tavabie, S",0.0
+"Consultant_Taylor, R",0.0
+"Consultant_Saunders, J",0.0
+Commissioner Org_NHS STAFFORDSHIRE AND STOKE-ON                    ,0.0
+"Consultant_Saravanamuthu, J",0.0
+"Consultant_Thavagnanam, S",0.0
+"Consultant_Theodoulou, A",0.0
+"Consultant_Sapsford, W",0.0
+"Consultant_Santos Nogueira, C",0.0
+"Consultant_Thomas, G",0.0
+"Consultant_Stiles, C",0.0
+"Consultant_Starling, A",0.0
+Commissioner Org_NHS SURREY HEARTLANDS ICB - 92                    ,0.0
+"Consultant_Seward, E",0.0
+"Consultant_Sheeraz, A",0.0
+"Consultant_Shaikh, M",0.0
+"Consultant_Shahid, A",0.0
+"Consultant_Shivji, V",0.0
+"Consultant_Sinha, B",0.0
+"Consultant_Shaheen, A",0.0
+"Consultant_Seymour, F",0.0
+Commissioner Org_NHS SUFFOLK AND NORTH EAST ESS                    ,0.0
+"Consultant_Seidu, O",0.0
+"Consultant_Sinha, D",0.0
+"Consultant_Selim, M",0.0
+"Consultant_Sirkeci, R",0.0
+"Consultant_Sloczynska, C",0.0
+"Consultant_Smith, T",0.0
+"Consultant_Somaiya, P",0.0
+"Consultant_Sri-Ram, K",0.0
+"Consultant_Salim, S",0.0
+"Consultant_Salem, A",0.0
+"Consultant_Saleh, A",0.0
+"Consultant_Rathod, K",0.0
+"Consultant_Ricketts, W",0.0
+"Consultant_Reinhardt, A",0.0
+"Consultant_Virk, J",0.0
+"Consultant_Reading, N",0.0
+"Consultant_Visvanathan, S",0.0
+"Consultant_Ravi, R",0.0
+"Consultant_Vris, A",0.0
+"Consultant_Raoof, N",0.0
+"Consultant_Thomas, S",0.0
+"Consultant_Ramachandran, M",0.0
+"Consultant_Rajpopat, S",0.0
+"Consultant_Ward, J",0.0
+"Consultant_Watkin, P",0.0
+"Consultant_Rajan, P",0.0
+"Consultant_Watson, A",0.0
+"Consultant_Shaw, G",0.0
+"Consultant_Riddell, A",0.0
+"Consultant_Vergados, A",0.0
+"Consultant_Rizvi, F",0.0
+"Consultant_Vavilikolanu, R",0.0
+"Consultant_Thomson, J",0.0
+"Consultant_Sahota, A",0.0
+"Consultant_Toshner, R",0.0
+"Consultant_Ruparelia, P",0.0
+"Consultant_Rughani, P",0.0
+"Consultant_Rubens, M",0.0
+"Consultant_Tsimpida, M",0.0
+"Consultant_Ullah, M",0.0
+"Consultant_Rossiter, B",0.0
+Commissioner Org_NHS SOUTH YORKSHIRE ICB - 03N                     ,0.0
+"Consultant_Rohatgi, A",0.0
+"Consultant_Roche, P",0.0
+"Consultant_Uys, S",0.0
+"Consultant_Roberts, C",0.0
+"Consultant_Robbins, G",0.0
+"Consultant_Telfer, P",0.0
+"Consultant_Kulhalli, V",0.0
+"Consultant_Oteri, E",0.0
+"Consultant_Chandran, D",0.0
+"Consultant_Das Gupta, R",0.0
+"Consultant_Daoud, S",0.0
+"Consultant_Dale, R",0.0
+"Consultant_Daglish, M",0.0
+"Consultant_Dadoukis, P",0.0
+"Consultant_Crowe, S",0.0
+"Consultant_Crinnion, J",0.0
+"Consultant_Coombes, A",0.0
+"Consultant_Cifelli, P",0.0
+"Consultant_Chowdhury, T",0.0
+"Consultant_Chinegwundoh, F",0.0
+"Consultant_Cherian, A",0.0
+"Consultant_Cheong-See, F",0.0
+"Consultant_Chapagain, A",0.0
+"Consultant_Chandramoorthy, S",0.0
+"Consultant_Davison, R",0.0
+"Consultant_Chan, T",0.0
+"Consultant_Chaliha, C",0.0
+"Consultant_Cerio, R",0.0
+"Consultant_Cavlan, D",0.0
+"Consultant_Caviglia, R",0.0
+"Consultant_Cascone, N",0.0
+"Consultant_Carty, E",0.0
+"Consultant_Carlos, A",0.0
+"Consultant_Bubbear, J",0.0
+"Consultant_Bryant, C",0.0
+"Consultant_Bryan, S",0.0
+"Consultant_Brockbank, E",0.0
+"Consultant_Britto, P",0.0
+"Consultant_Brindley, J",0.0
+"Consultant_Davies, J",0.0
+"Consultant_Dearden, J",0.0
+"Consultant_Giddings, C",0.0
+"Consultant_Flood, J",0.0
+"Consultant_Ghufoor, K",0.0
+"Consultant_Ghabra, M",0.0
+"Consultant_Gevers, E",0.0
+"Consultant_Georgoudis, P",0.0
+"Consultant_Gell, R",0.0
+"Consultant_Gaynor, E",0.0
+"Consultant_Garrett, C",0.0
+"Consultant_Garnham, I",0.0
+"Consultant_Gaoatswe, G",0.0
+"Consultant_Gallagher, W",0.0
+"Consultant_Gallagher, D",0.0
+"Consultant_Gabr, A",0.0
+"Consultant_GOODIER, D",0.0
+"Consultant_Frecker, P",0.0
+"Consultant_Fitzgerald, H",0.0
+"Consultant_Desai, A",0.0
+"Consultant_Fitzgerald, C",0.0
+"Consultant_Fikree, A",0.0
+"Consultant_Fattah, Z",0.0
+"Consultant_Eynon-Lewis, N",0.0
+"Consultant_Emmanuel, J",0.0
+"Consultant_Elanchenny, P",0.0
+"Consultant_El-Sherif, Y",0.0
+"Consultant_Ekeowa-Anderson, A",0.0
+"Consultant_Duthie, A",0.0
+"Consultant_Dreyer, G",0.0
+"Consultant_Donnelly, S",0.0
+"Consultant_Dias, A",0.0
+"Consultant_Di Mascio, L",0.0
+"Consultant_Dhoat, S",0.0
+"Consultant_Brearley, S",0.0
+"Consultant_Brady, H",0.0
+"Consultant_Braddy-Green, C",0.0
+Resource Type_Therapist,0.0
+"Consultant_Albu-Soda, A",0.0
+Commissioner Org_NHS WEST YORKSHIRE ICB - 36J                      ,0.0
+"Consultant_Alazawi, W",0.0
+"Consultant_Al-Hakim, W",0.0
+"Consultant_Ainley, C",0.0
+"Consultant_Ahmed, J",0.0
+"Consultant_Ahmed, H",0.0
+"Consultant_Ahmad, M",0.0
+"Consultant_Agwada-Akeru, J",0.0
+"Consultant_Agunloye, V",0.0
+"Consultant_Aggarwal, S",0.0
+"Consultant_Adewoyin, T",0.0
+"Consultant_Achan, P",0.0
+"Consultant_Abarshi, E",0.0
+Resource Type_Telephone,0.0
+"Consultant_Bowman, R",0.0
+Resource Type_Psych,0.0
+Resource Type_Pharmacy,0.0
+Resource Type_Orthoptist,0.0
+Resource Type_Optometrist,0.0
+Resource Type_Midwife,0.0
+Commissioner Org_NHS WEST YORKSHIRE ICB - X2C4Y                    ,0.0
+Commissioner Org_NORTH WEST - H&J COMMISSIONING                    ,0.0
+Resource Type_GP with Specialist interest,0.0
+Commissioner Org_OVERSEAS VISITOR EXEMPT FROM CHARGES              ,0.0
+Commissioner Org_SOUTH EAST - H&J COMMISSIONING                    ,0.0
+Resource Type_Antenatal,0.0
+Commissioner Org_SOUTH WEST - H&J COMMISSIONING                    ,0.0
+Commissioner Org_SWANSEA BAY UNIVERSITY LOCAL H                    ,0.0
+Commissioner Org_South Eastern Commissioning Gr                    ,0.0
+"Consultant_Ali, N",0.0
+"Consultant_Ali, S",0.0
+"Consultant_Ali, Z",0.0
+"Consultant_Allen, R",0.0
+"Consultant_Bothra, S",0.0
+"Consultant_Bjorndal, B",0.0
+"Consultant_Bhumbra, R",0.0
+"Consultant_Bhattacharyya, A",0.0
+"Consultant_Beski, S",0.0
+"Consultant_Berlyn, B",0.0
+"Consultant_Bennett-Richards, K",0.0
+"Consultant_Bates, P",0.0
+"Consultant_Bashir, F",0.0
+"Consultant_Barringer, C",0.0
+"Consultant_Banerjee, P",0.0
+"Consultant_Ball, E",0.0
+"Consultant_Bali, A",0.0
+"Consultant_Bahra, A",0.0
+"Consultant_Bagley, C",0.0
+"Consultant_Aziz, Q",0.0
+"Consultant_Ayub, A",0.0
+"Consultant_Atkar, R",0.0
+"Consultant_Aresti, N",0.0
+"Consultant_Arenas Da Silva, L",0.0
+"Consultant_Aref-Adib, M",0.0
+"Consultant_Ardley, C",0.0
+"Consultant_Anpananthar, A",0.0
+"Consultant_Anjum, S",0.0
+"Consultant_Ang, S",0.0
+"Consultant_Andreani, S",0.0
+"Consultant_Amen, F",0.0
+"Consultant_Alstead, E",0.0
+"Consultant_Almushatat, A",0.0
+"Consultant_Gibbon, K",0.0
+"Consultant_Gildeh, N",0.0
+"Consultant_Osei - Yeboah, A",0.0
+"Consultant_Lanham, J",0.0
+"Consultant_Malagelada Romans, F",0.0
+"Consultant_Magnusen, E",0.0
+"Consultant_Machesney, M",0.0
+"Consultant_Macavei, V",0.0
+"Consultant_MONSON, J",0.0
+"Consultant_Lloyd-Owen, S",0.0
+"Consultant_Li, S",0.0
+"Consultant_Li, C",0.0
+"Consultant_Lewis, M",0.0
+"Consultant_Lewis, G",0.0
+"Consultant_Levy, D",0.0
+"Consultant_Leigh, A",0.0
+"Consultant_Lee, P",0.0
+"Consultant_Lee, J",0.0
+"Consultant_Lamba, M",0.0
+"Consultant_Mani-Babu, S",0.0
+"Consultant_Lamb, B",0.0
+"Consultant_Lalchan, S",0.0
+"Consultant_Lakhdar, A",0.0
+"Consultant_Kwok, A",0.0
+"Consultant_Kulloo, P",0.0
+"Booking Staff_Amin , Sehrish",0.0
+"Consultant_Kufakwaro, N",0.0
+"Consultant_Krishnan, B",0.0
+"Consultant_Kotecha, R",0.0
+"Consultant_Kooner, P",0.0
+"Consultant_Knowles, C",0.0
+"Consultant_Kirby, M",0.0
+"Consultant_Kibe, S",0.0
+"Consultant_Khan, S",0.0
+"Consultant_Manchanda, R",0.0
+"Consultant_Mann, J",0.0
+"Consultant_Giordano, P",0.0
+"Consultant_Morell Ducos, F",0.0
+"Consultant_Okaro, C",0.0
+"Consultant_Okafor, B",0.0
+"Consultant_Odejinmi, F",0.0
+"Consultant_Odedina, Y",0.0
+"Consultant_O'Toole, E",0.0
+"Consultant_O'Neill, C",0.0
+"Consultant_O'Callaghan, E",0.0
+"Consultant_Nwokoro, C",0.0
+"Consultant_Noorani, A",0.0
+"Consultant_NicholasPillai, O",0.0
+"Consultant_Neo, Y",0.0
+"Consultant_Nauth-Misir, R",0.0
+"Consultant_Naik, S",0.0
+"Consultant_NARGUND, V",0.0
+"Consultant_Montgomery, A",0.0
+"Consultant_Maplethorpe, R",0.0
+"Consultant_Momena, J",0.0
+"Consultant_Mohandas, P",0.0
+"Consultant_Mohammed, A",0.0
+"Consultant_Mirza, P",0.0
+"Consultant_Millington, S",0.0
+"Consultant_Millard, R",0.0
+"Consultant_Merugumala, S",0.0
+"Consultant_Melzer, M",0.0
+"Consultant_Mehrtens, S",0.0
+"Consultant_McGregor, J",0.0
+"Consultant_McDermott, R",0.0
+"Consultant_McAuliffe, T",0.0
+"Consultant_Masood, J",0.0
+"Consultant_Marley, R",0.0
+"Consultant_Khan, A",0.0
+Commissioner Org_NHS WEST YORKSHIRE ICB - 03R                      ,0.0
+"Consultant_Kenyon, G",0.0
+"Consultant_Gunganah, K",0.0
+"Consultant_Hollingworth, A",0.0
+"Consultant_Holden, S",0.0
+"Consultant_Hogan, S",0.0
+"Consultant_Ho, J",0.0
+"Consultant_Hasan, Z",0.0
+"Consultant_Harwood, C",0.0
+"Consultant_Harding, S",0.0
+"Consultant_Hanna, S",0.0
+"Consultant_Hancorn, K",0.0
+"Consultant_Hamad, W",0.0
+"Consultant_Hakim, A",0.0
+"Consultant_Gupta, M",0.0
+Commissioner Org_NHS WEST YORKSHIRE ICB - 15F                      ,0.0
+"Consultant_Gupta, A",0.0
+"Consultant_Grey, A",0.0
+"Consultant_Kennedy, P",0.0
+"Consultant_Green, S",0.0
+"Consultant_Green, J",0.0
+"Consultant_Greaves, R",0.0
+"Consultant_Goswami, T",0.0
+"Consultant_Gorry, A",0.0
+"Consultant_Gooneratne, M",0.0
+"Consultant_Goldsmith, P",0.0
+"Consultant_Goiriz Valdes, R",0.0
+"Consultant_Godic, A",0.0
+"Consultant_Glynn, M",0.0
+"Consultant_Glass, D",0.0
+"Consultant_Gkougkousis, E",0.0
+"Consultant_Gittens, J",0.0
+"Consultant_Giovannoni, G",0.0
+"Consultant_Hoque, S",0.0
+"Consultant_Hossain, U",0.0
+"Consultant_Hotouras, A",0.0
+"Consultant_Hu, J",0.0
+"Consultant_Kayali, N",0.0
+"Consultant_Kaya, B",0.0
+"Consultant_Karrar, S",0.0
+"Consultant_Karim, S",0.0
+"Consultant_Kapoor, A",0.0
+"Consultant_Kamal, F",0.0
+"Consultant_Kalaivanan, P",0.0
+"Consultant_Junaid, I",0.0
+"Consultant_Jumani, K",0.0
+"Consultant_Joshi, A",0.0
+"Consultant_Joseph, J",0.0
+"Consultant_Jolliffe, V",0.0
+"Consultant_Johnson, N",0.0
+"Consultant_Johnson, L",0.0
+"Consultant_Jeyaseelan, L",0.0
+"Consultant_Jeyarajah, A",0.0
+"Consultant_Jesner, O",0.0
+"Consultant_Jayasinghe, D",0.0
+"Consultant_Jayasekera, N",0.0
+"Consultant_Jawad, A",0.0
+"Consultant_Jasani, N",0.0
+"Consultant_Jabri, Y",0.0
+"Consultant_Iro, M",0.0
+"Consultant_Ingle, G",0.0
+"Consultant_Ifeacho, S",0.0
+"Consultant_Icart Palau, R",0.0
+"Consultant_Hurter, A",0.0
+"Consultant_Hughes, S",0.0
+"Consultant_Huda, M",0.0
+"Booking Staff_Ambersley , Sade Nicole",0.0
+Commissioner Org_LONDON COMMISSIONING HUB                          ,0.0
+"Booking Staff_Amirova , Sevil",0.0
+"Booking Staff_Rafeeq Ghani , Muzammil",0.0
+"Booking Staff_Powell , Armani Antonia",0.0
+"Booking Staff_Prabhu , Prasad Dinesh",0.0
+"Booking Staff_Price , Elaine Patrica",0.0
+"Booking Staff_Pridmore , Ashleigh Letitia",0.0
+"Booking Staff_Qureshi , Saima",0.0
+Commissioner Org_NHS DORSET ICB - 11J                              ,0.0
+"Booking Staff_Rahman , Afsana",0.0
+Commissioner Org_NHS DEVON ICB - 15N                               ,0.0
+"Booking Staff_Rahman , Hajera",0.0
+"Booking Staff_Rahman , Mohammed Majidur",0.0
+"Booking Staff_Rahman , Nadim Ahmed",0.0
+"Booking Staff_Raise , Giulialice",0.0
+"Booking Staff_Raja , Fahad",0.0
+"Booking Staff_Raja , Samah Aamir",0.0
+"Booking Staff_Pounds , Rebecca Anne",0.0
+"Booking Staff_Poderos Lucas , Sara",0.0
+"Booking Staff_Pitch , Louise Fleur",0.0
+"Booking Staff_Phillips , Vanda Evadne",0.0
+"Booking Staff_Phillip-Mathurin , Anelise Laurencia",0.0
+"Booking Staff_Pham , Phong",0.0
+"Booking Staff_Petty , Victoria Kim Edith Billy Jenny",0.0
+"Booking Staff_Petrova , Andriana Orlinova",0.0
+"Booking Staff_Peters , Lauryn Marie",0.0
+"Booking Staff_Perl , Cheryl Deborah",0.0
+Commissioner Org_NHS FRIMLEY ICB - D4U1Y                           ,0.0
+"Booking Staff_Penfold , Nicola Lauren",0.0
+"Booking Staff_Payne , Ariaan Jasmine",0.0
+"Booking Staff_Patel , Yusuf",0.0
+"Booking Staff_Patel , Pragnya Piyushkumar",0.0
+"Booking Staff_Patel , Firoza",0.0
+"Booking Staff_Patel , Alka",0.0
+"Booking Staff_Ramjany , Mohammad Sabeer",0.0
+"Booking Staff_Rayner , Suzanne Jane",0.0
+"Booking Staff_Parkinson , Julie",0.0
+"Booking Staff_Siddiqe , Md Abubokor",0.0
+"Booking Staff_Scott , Jaheim Dejean",0.0
+"Booking Staff_Scully , Aoife",0.0
+"Booking Staff_Sexton , Patricia",0.0
+"Booking Staff_Shallow , Kendal Marseille",0.0
+"Booking Staff_Sharif , Zaynah",0.0
+"Booking Staff_Shiels , Carole Anne",0.0
+Commissioner Org_NHS COVENTRY AND WARWICKSHIRE                     ,0.0
+"Booking Staff_Reilly , James Douglas",0.0
+"Booking Staff_Simpson , Abigail",0.0
+"Booking Staff_Sithole , Panashe",0.0
+"Booking Staff_Sivi , Angela Emma",0.0
+"Booking Staff_Smith , Georgina Elizabeth",0.0
+"Booking Staff_Smith , Rebecca",0.0
+"Booking Staff_Smith-Williams , Brhea Gloria Gertrude",0.0
+"Booking Staff_Scattred , Alimatou",0.0
+"Booking Staff_Scanlon , Rosaleen",0.0
+"Booking Staff_Scafe , Tatlyn",0.0
+"Booking Staff_Sasikumar , Akash",0.0
+"Booking Staff_Sandhu , Gurloch Kaur",0.0
+"Booking Staff_Salif , Reyhane Yumer",0.0
+"Booking Staff_Saleem , Asif Islam",0.0
+"Booking Staff_Sainte-Luce , Angela",0.0
+"Booking Staff_Sahota , Bilbinder",0.0
+"Booking Staff_Safo-Sobre , Pearl Esther",0.0
+Commissioner Org_NHS DERBY AND DERBYSHIRE ICB -                    ,0.0
+"Booking Staff_Ruhomaun Cadersa , Nusayhah Bibi",0.0
+"Booking Staff_Rodriguez , Hannah Jane",0.0
+"Booking Staff_Richards , Stefan Rhys",0.0
+"Booking Staff_Richards , Andrea Marie",0.0
+"Booking Staff_Reynolds , Philip Martyn",0.0
+"Booking Staff_Reynolds , Karen Denise",0.0
+"Booking Staff_Parves , Ripna",0.0
+"Booking Staff_Parker , Maria",0.0
+"Booking Staff_Sousa-Blackett , Teshon",0.0
+"Booking Staff_Mohammed , Sharlotte Louise Jahngir",0.0
+"Booking Staff_Mistry , Urvasi",0.0
+"Booking Staff_Mitchell , Barbara Irene",0.0
+"Booking Staff_Mitchell , Emily Jane",0.0
+Commissioner Org_NHS GLOUCESTERSHIRE ICB - 11M                     ,0.0
+"Booking Staff_Moffat , Samantha Jane",0.0
+"Booking Staff_Moger , Anthonissa",0.0
+"Booking Staff_Monford , Natasha Natalie",0.0
+"Booking Staff_Muralilal , Anila",0.0
+"Booking Staff_Montaque , Pauline Elizabeth",0.0
+"Booking Staff_Morris , Kiah",0.0
+"Booking Staff_Mujaj , Ledion",0.0
+"Booking Staff_Mukoko , Eden Nseka",0.0
+"Booking Staff_Mumtaz , Anika",0.0
+"Booking Staff_Munonye , Sandra Obiageli",0.0
+"Booking Staff_Mingay , Linda",0.0
+"Booking Staff_Miller , Gesine",0.0
+"Booking Staff_Middleton , Ian Clive",0.0
+"Booking Staff_Miah , Mayarun",0.0
+"Booking Staff_Melville-Charles , Lue-Ann Nicole",0.0
+"Booking Staff_Mehmet , Hasan",0.0
+"Booking Staff_Mechekhia , Mikheil",0.0
+"Booking Staff_Mclune , Jacqueline",0.0
+"Booking Staff_McFarlen , Tracey",0.0
+"Booking Staff_McCourtney , Rebecca Louise",0.0
+"Booking Staff_McCord , Lauren",0.0
+"Booking Staff_McCallum , Hayley Monique",0.0
+"Booking Staff_Mazrimiene , Gabriele",0.0
+"Booking Staff_Mathew , Samson",0.0
+"Booking Staff_Masood , Mariam",0.0
+"Booking Staff_Mason , Leanne Kirsty",0.0
+"Booking Staff_Martin , Nathalie Jo Anne",0.0
+"Booking Staff_Munoz Ortega , Daysi Abigail",0.0
+"Booking Staff_Murtas , Francesco",0.0
+"Booking Staff_Paduraru , Constanta",0.0
+"Booking Staff_Ofori-Yeboah , Richard",0.0
+"Booking Staff_O'Connor , Esther Rose Quinlivan",0.0
+"Booking Staff_O'Connor , Sarah Kathleen",0.0
+"Booking Staff_O'Sullivan , Tara Jade",0.0
+"Booking Staff_OP Clerk AF , WXH",0.0
+"Booking Staff_Odion , Amanda Isimeme",0.0
+"Booking Staff_Odumade , Adebayo Adebowale Omodolapo",0.0
+"Booking Staff_Ogundele , Adetutu Oladapo Olutoyin",0.0
+"Booking Staff_Mutesi , Anne-Marie",0.0
+"Booking Staff_Olateju , Adenike Oluwaseun",0.0
+"Booking Staff_Oliver , Michelle Naomi",0.0
+"Booking Staff_Olliver , Ethan Ryan",0.0
+"Booking Staff_Oloruneto , Paul Oluwabunmi",0.0
+"Booking Staff_Osadare , Oluwagbenga Michael",0.0
+"Booking Staff_Osborne Stopp , Christine Mary",0.0
+"Booking Staff_O'Byrne , Carol Aquenda",0.0
+"Booking Staff_Nyoni , Elizabeth",0.0
+"Booking Staff_Nyamarebvu , Simbarashe Felix",0.0
+"Booking Staff_Nurse , Casey Joseph Hanibon",0.0
+"Booking Staff_Noor , Laeba",0.0
+"Booking Staff_Nkeabu , Carol Maria",0.0
+"Booking Staff_Nikolova , Kremena Stoyanova",0.0
+"Booking Staff_Nicolaou , Ivana",0.0
+"Booking Staff_Newley , Denise Ann",0.0
+"Booking Staff_Nessa , Sheikh Ayobun",0.0
+"Booking Staff_Ncube , Stephanie Adelaide",0.0
+"Booking Staff_Naydenova , Albena Naydenova",0.0
+"Booking Staff_Nawaz , Shafqit Naz",0.0
+"Booking Staff_Nawaz , Rizwana",0.0
+"Booking Staff_Naudeer , Housna Bibi",0.0
+"Booking Staff_Nagujja , Sharifa",0.0
+"Booking Staff_Nabiyou , Eden",0.0
+"Booking Staff_Sookun , Ashley",0.0
+"Booking Staff_Stancu , Liviu-Andrei",0.0
+"Booking Staff_Marks , Shantell Nicola Leslie",0.0
+Responsible CCG_NHS KENT AND MEDWAY ICB - 91Q                     ,0.0
+Responsible CCG_NHS GLOUCESTERSHIRE ICB - 11M                     ,0.0
+Responsible CCG_NHS GREATER MANCHESTER ICB - 0                    ,0.0
+Responsible CCG_NHS GREATER MANCHESTER ICB - 1                    ,0.0
+Responsible CCG_NHS HAMPSHIRE AND ISLE OF WIGH                    ,0.0
+Responsible CCG_NHS HEREFORDSHIRE AND WORCESTE                    ,0.0
+Responsible CCG_NHS HUMBER AND NORTH YORKSHIRE                    ,0.0
+Responsible CCG_NHS LANCASHIRE AND SOUTH CUMBR                    ,0.0
+"Responsible CCG_NHS SHROPSHIRE, TELFORD AND WR                    ",0.0
+"Responsible CCG_NHS LEICESTER, LEICESTERSHIRE                     ",0.0
+Responsible CCG_NHS LINCOLNSHIRE ICB - 71E                        ,0.0
+Responsible CCG_NHS NORFOLK AND WAVENEY ICB -                     ,0.0
+Responsible CCG_NHS NORTH CENTRAL LONDON ICB -                    ,0.0
+Responsible CCG_NHS NORTH EAST AND NORTH CUMBR                    ,0.0
+Responsible CCG_NHS NORTHAMPTONSHIRE ICB - 78H                    ,0.0
+Responsible CCG_NHS FRIMLEY ICB - D4U1Y                           ,0.0
+Responsible CCG_NHS DORSET ICB - 11J                              ,0.0
+Responsible CCG_NHS DEVON ICB - 15N                               ,0.0
+Responsible CCG_NHS DERBY AND DERBYSHIRE ICB -                    ,0.0
+Responsible CCG_NHS COVENTRY AND WARWICKSHIRE                     ,0.0
+Responsible CCG_NHS CORNWALL AND THE ISLES OF                     ,0.0
+Responsible CCG_NHS CHESHIRE AND MERSEYSIDE IC                    ,0.0
+Responsible CCG_NHS CAMBRIDGESHIRE AND PETERBO                    ,0.0
+"Responsible CCG_NHS BUCKINGHAMSHIRE, OXFORDSHI                    ",0.0
+"Responsible CCG_NHS BRISTOL, NORTH SOMERSET AN                    ",0.0
+Responsible CCG_NHS BLACK COUNTRY ICB - D2P2L                     ,0.0
+Responsible CCG_NHS BIRMINGHAM AND SOLIHULL IC                    ,0.0
+"Responsible CCG_NHS BEDFORDSHIRE, LUTON AND MI                    ",0.0
+Responsible CCG_NHS BATH AND NORTH EAST SOMERS                    ,0.0
+Responsible CCG_LONDON - H&J COMMISSIONING HUB                    ,0.0
+Responsible CCG_HYWEL DDA UNIVERSITY LHB                          ,0.0
+Responsible CCG_EAST OF ENGLAND - H&J COMMISSI                    ,0.0
+Responsible CCG_NHS NOTTINGHAM AND NOTTINGHAMS                    ,0.0
+Responsible CCG_NHS SOMERSET ICB - 11X                            ,0.0
+Responsible CCG_ANEURIN BEVAN UNIVERSITY LHB                      ,0.0
+"Commissioner Org_NHS BRISTOL, NORTH SOMERSET AN                    ",0.0
+Commissioner Org_NHS CHESHIRE AND MERSEYSIDE IC                    ,0.0
+Commissioner Org_NHS CAMBRIDGESHIRE AND PETERBO                    ,0.0
+"Commissioner Org_NHS BUCKINGHAMSHIRE, OXFORDSHI                    ",0.0
+Referral Source_Self Referral,0.0
+Referral Service Type Request_Other,0.0
+Referral Service Type Request_Specific Procedure,0.0
+Commissioner Org_NHS BLACK COUNTRY ICB - D2P2L                     ,0.0
+Responsible CCG_NHS SOUTH EAST LONDON ICB - 72                    ,0.0
+Commissioner Org_ANEURIN BEVAN UNIVERSITY LHB                      ,0.0
+"Commissioner Org_NHS BEDFORDSHIRE, LUTON AND MI                    ",0.0
+Commissioner Org_CARDIFF & VALE UNIVERSITY LHB                     ,0.0
+Commissioner Org_EAST OF ENGLAND - H&J COMMISSI                    ,0.0
+Commissioner Org_NHS BATH AND NORTH EAST SOMERS                    ,0.0
+Commissioner Org_HYWEL DDA UNIVERSITY LHB                          ,0.0
+Responsible CCG_UNKNOWN                                           ,0.0
+Responsible CCG_SWANSEA BAY UNIVERSITY LOCAL H                    ,0.0
+Responsible CCG_SOUTH WEST - H&J COMMISSIONING                    ,0.0
+Responsible CCG_SOUTH EAST - H&J COMMISSIONING                    ,0.0
+Responsible CCG_NORTH WEST - H&J COMMISSIONING                    ,0.0
+Responsible CCG_NHS WEST YORKSHIRE ICB - X2C4Y                    ,0.0
+Responsible CCG_NHS WEST YORKSHIRE ICB - 36J                      ,0.0
+Responsible CCG_NHS WEST YORKSHIRE ICB - 15F                      ,0.0
+Responsible CCG_NHS SUSSEX ICB - 97R                              ,0.0
+Responsible CCG_NHS SUSSEX ICB - 70F                              ,0.0
+Responsible CCG_NHS SUSSEX ICB - 09D                              ,0.0
+Responsible CCG_NHS SURREY HEARTLANDS ICB - 92                    ,0.0
+Responsible CCG_NHS SUFFOLK AND NORTH EAST ESS                    ,0.0
+Responsible CCG_NHS STAFFORDSHIRE AND STOKE-ON                    ,0.0
+Responsible CCG_NHS SOUTH YORKSHIRE ICB - 03N                     ,0.0
+Responsible CCG_NHS SOUTH YORKSHIRE ICB - 02X                     ,0.0
+Responsible CCG_NHS SOUTH WEST LONDON ICB - 36                    ,0.0
+Responsible CCG_CARDIFF & VALE UNIVERSITY LHB                     ,0.0
+"Booking Staff_Yusuf , Nadine June Cleghorn",0.0
+"Booking Staff_Stanford , Waveney Letitia",0.0
+"Booking Staff_Thake , Kelly Jean",0.0
+"Booking Staff_Tai , Mariam",0.0
+"Booking Staff_Tamanna , Jannatul Bahar",0.0
+"Booking Staff_Tariq , Saman",0.0
+"Booking Staff_Taylor , Bridget Catherine",0.0
+"Booking Staff_Taylor , Kelly Elizabeth",0.0
+"Booking Staff_Terrington , Helen",0.0
+"Booking Staff_Thakran , Prabjhot Kaur",0.0
+"Booking Staff_Torks-Jones , Elizabeth",0.0
+"Booking Staff_Thomas-Shaw , Maureen",0.0
+"Booking Staff_Thomas-Young , Maureen Ursula",0.0
+"Booking Staff_Thompson , Angela",0.0
+"Booking Staff_Thompson , Chloe",0.0
+"Booking Staff_Thompson , Claudette",0.0
+"Booking Staff_Thompson , Claudette Pamela",0.0
+"Booking Staff_Tahraoui , Saadi",0.0
+"Booking Staff_Tahmid , Mohammed Ahnaf",0.0
+"Booking Staff_Tahiraj Lansperkova , Barbora",0.0
+"Booking Staff_Sweeney , Dermot Michael",0.0
+"Booking Staff_Swan , Teresa Lostaina",0.0
+"Booking Staff_Superville , Ndidi Priscilla",0.0
+"Booking Staff_Sunil Kumar , Kavitha",0.0
+"Booking Staff_Sundaram , Selvanarayanan",0.0
+"Booking Staff_Sultana , Hiba",0.0
+"Booking Staff_Sullivan , Victoria Charlotte",0.0
+"Booking Staff_Suleman , Hashim Ahmed Mohammed Saeed",0.0
+"Booking Staff_Subido , Elrey Alejandro",0.0
+"Booking Staff_Storey , Maree Susan",0.0
+"Booking Staff_Stone , Nicola Claire",0.0
+"Booking Staff_Stewart , Samantha Anthea",0.0
+"Booking Staff_Stewart , Kelly",0.0
+"Booking Staff_State , Georgiana",0.0
+"Booking Staff_Tinaco , Michael John Rebucas",0.0
+"Booking Staff_Toubi-Richard , Christine Jacques",0.0
+"Booking Staff_Yearwood-Grazette , Jozan Ariana",0.0
+"Booking Staff_Wingrove , Faye Elizabeth",0.0
+"Booking Staff_Weinberg , Lisa Melanie",0.0
+"Booking Staff_White , Deborah Thelma Ann",0.0
+"Booking Staff_Wiggan , Beverley Joyce",0.0
+"Booking Staff_Wilkins , Daniel Nicholas",0.0
+"Booking Staff_Williams , Leticia Lesene",0.0
+"Booking Staff_Wilson , Catherine Elizabeth",0.0
+"Booking Staff_Wood , Jacqueline",0.0
+"Booking Staff_Tran , Nhan Nang",0.0
+"Booking Staff_Wood , Karen Tracey",0.0
+"Booking Staff_Woolery , Nastasia Naseaca",0.0
+"Booking Staff_Woollen , Natalie Jane",0.0
+"Booking Staff_Woomar , Rehana Bibi Ahmad",0.0
+"Booking Staff_Wyatt , Aoife Louise Mary",0.0
+"Booking Staff_Xec , Farzana",0.0
+"Booking Staff_Webster , Kim",0.0
+"Booking Staff_Waseem , Maryem",0.0
+"Booking Staff_Walcott , Joan Ann",0.0
+Commissioner Org_NHS CORNWALL AND THE ISLES OF                     ,0.0
+"Booking Staff_Wahr , Vaqas",0.0
+"Booking Staff_Vithlani , Shilpa Tejura",0.0
+"Booking Staff_Veliyath , Anil Paul Paul",0.0
+"Booking Staff_Varghese , Priyamol",0.0
+"Booking Staff_Varghese , Binu",0.0
+"Booking Staff_Valayancheri , Mirza Naas",0.0
+"Booking Staff_Ullah , Shofna Begum",0.0
+"Booking Staff_Ulahannan , Jose Nirappil",0.0
+"Booking Staff_Uddin , Mohammed Ebrahim",0.0
+"Booking Staff_Uddin , Amira",0.0
+"Booking Staff_UCC ED Recep AA , WX",0.0
+"Booking Staff_Turney , Jennifer Susanne",0.0
+"Booking Staff_Tubridy , Niall",0.0
+"Booking Staff_Marshall , Cameron",0.0
+"Booking Staff_March , Alice",0.0
+"Booking Staff_Anderson , Amelia",0.0
+"Booking Staff_Chukwu , Chioma Janet",0.0
+Commissioner Org_NHS NORFOLK AND WAVENEY ICB -                     ,0.0
+"Booking Staff_Cheung , Mary Chie Shong",0.0
+"Booking Staff_Chin , Angela",0.0
+"Booking Staff_Chiu , Oi Yee",0.0
+"Booking Staff_Chopra , Ravi Kumar",0.0
+"Booking Staff_Chughtai , Haider Ali",0.0
+Commissioner Org_NHS MID AND SOUTH ESSEX ICB -                     ,0.0
+"Booking Staff_Corner , Margaret Mary",0.0
+"Booking Staff_Cieciwa , Joanne Iweta",0.0
+Commissioner Org_NHS LINCOLNSHIRE ICB - 71E                        ,0.0
+"Booking Staff_Clayton , Christine Ann",0.0
+"Commissioner Org_NHS LEICESTER, LEICESTERSHIRE                     ",0.0
+"Booking Staff_Cole , Donovan Herman",0.0
+"Booking Staff_Collins , Michaella Marie",0.0
+"Booking Staff_Charles , Jane Elina",0.0
+"Booking Staff_Charles , Dionte Jade",0.0
+"Booking Staff_Charalambos , Mary",0.0
+Commissioner Org_NHS NORTH EAST AND NORTH CUMBR                    ,0.0
+"Booking Staff_Chan , Kin Wah Tony",0.0
+"Booking Staff_Chambers , Tianna",0.0
+"Booking Staff_Chambers , Maxine Dawn",0.0
+"Booking Staff_Castle , Olivia Leanne",0.0
+"Booking Staff_Carvalho , Vincila",0.0
+"Booking Staff_Carrier , Ariya Esther",0.0
+"Booking Staff_Carlile , Georgia Marie",0.0
+Commissioner Org_NHS NORTH WEST LONDON ICB - W2                    ,0.0
+Commissioner Org_NHS NORTHAMPTONSHIRE ICB - 78H                    ,0.0
+"Booking Staff_Canfield , Rosemarie Anne",0.0
+"Booking Staff_Campbell , Stuart Edward Charles",0.0
+"Booking Staff_Cameron , Sharon Rachel",0.0
+Commissioner Org_NHS NOTTINGHAM AND NOTTINGHAMS                    ,0.0
+"Booking Staff_Cooper , Riley Harrison",0.0
+Commissioner Org_NHS LANCASHIRE AND SOUTH CUMBR                    ,0.0
+"Booking Staff_Cabo Pan , Fernando",0.0
+"Booking Staff_Donnellan , Emma",0.0
+"Booking Staff_Desta , Rebecca Mulugeta",0.0
+Commissioner Org_NHS KENT AND MEDWAY ICB - 91Q                     ,0.0
+"Booking Staff_Dinmohamed , Parvine Mosafeer",0.0
+"Booking Staff_Dixon-Brady , Beverley",0.0
+"Booking Staff_Doctor HundredFortyFive , TAC-WXH",0.0
+"Booking Staff_Domun , Anoop",0.0
+"Booking Staff_Dore-Smith , Emily Marie Luker",0.0
+"Booking Staff_Cosan , Anca-Ionela",0.0
+"Booking Staff_Dormant , Amanda",0.0
+"Booking Staff_Drew , Liliana Angela",0.0
+"Booking Staff_Duale , Ahmed",0.0
+"Booking Staff_Dugroo , Nareshkumar",0.0
+"Booking Staff_Durnian , Hannah",0.0
+"Booking Staff_Dyer , Andrea Melissa",0.0
+"Booking Staff_Desir , Steve Michael",0.0
+"Booking Staff_Derizzio-Willis , Veronica Suzanne",0.0
+"Booking Staff_Dawes , Joanne Katherine",0.0
+"Booking Staff_Davison , Emily Jane",0.0
+"Booking Staff_Davis , Dahima Daniele",0.0
+"Booking Staff_David , Racine Natalia",0.0
+"Booking Staff_Darr , Parvin",0.0
+"Booking Staff_Dark , Joanna Louise",0.0
+"Booking Staff_Daniel , Kelly Sabrina",0.0
+"Booking Staff_Daniel , Jean Angela",0.0
+"Booking Staff_Dangerfield , Anne June",0.0
+"Booking Staff_Dadabhoy , Asma Haroon",0.0
+"Booking Staff_Cuschieri , Elise",0.0
+"Booking Staff_Curran , Moya Margaret Mary",0.0
+"Booking Staff_Cunningham , Evelyn Rosalyn",0.0
+"Booking Staff_Coy , Charlie Jade",0.0
+"Booking Staff_Court , Kelly",0.0
+"Booking Staff_Cakirca , Sue",0.0
+"Booking Staff_Byford , Elizabeth Ann",0.0
+"Booking Staff_ED Receptionist-TWO , TAC-WXH",0.0
+"Booking Staff_Barga , Fatima Zahra",0.0
+"Booking Staff_Bachou , Maria",0.0
+"Booking Staff_Bagas , Summiyah",0.0
+"Booking Staff_Bailey , Helen",0.0
+"Booking Staff_Baker , Lynn Margaret",0.0
+"Booking Staff_Balasubramaniam , Nivetha",0.0
+"Booking Staff_Banjo , Josephine Olujoke",0.0
+"Booking Staff_Barlow , Hayley Louise",0.0
+Commissioner Org_NHS SOMERSET ICB - 11X                            ,0.0
+"Booking Staff_Barnett , Elaine Linda",0.0
+"Booking Staff_Barua , Urbashi Malla",0.0
+"Booking Staff_Basant Roi , Gita",0.0
+"Booking Staff_Baykal , Zeynep Nur",0.0
+"Booking Staff_Bediako , Nana-Akyaa",0.0
+"Booking Staff_Beeson , Sandra Joyce",0.0
+"Booking Staff_Babu Rajendran , Ramsagar",0.0
+"Booking Staff_Baah , Olivia Boakyewaa",0.0
+"Booking Staff_Ayorinde , Ayomikun Deborah",0.0
+"Booking Staff_Awan , Haroon Hussain",0.0
+Commissioner Org_NHS SOUTH EAST LONDON ICB - 72                    ,0.0
+"Booking Staff_Avella , Jane Maria",0.0
+"Booking Staff_Augustine-West , Dawn",0.0
+"Booking Staff_Augustin , Derville",0.0
+"Booking Staff_Attoe , Maria Grace",0.0
+"Booking Staff_Attarwala , Lutfur Rehman",0.0
+"Booking Staff_Atoloye Edhemuaino , Adebola Saidat",0.0
+"Booking Staff_Atherley , Tiah",0.0
+"Booking Staff_Asphall , Serael",0.0
+"Booking Staff_Asif , Raja Rameez",0.0
+"Booking Staff_Arinaitwe , Moreen",0.0
+"Booking Staff_Argyrou , Verda Nayegi",0.0
+"Booking Staff_Andrew , Allison Christina",0.0
+"Booking Staff_Begum , Alima",0.0
+"Booking Staff_Begum , Fahima",0.0
+"Booking Staff_Butt , Nina Shazia",0.0
+Commissioner Org_LONDON - H&J COMMISSIONING HUB                    ,0.0
+"Booking Staff_Bickerstaff , Jennifer Louise",0.0
+"Booking Staff_Bitzilos , Arsenis",0.0
+"Booking Staff_Bixby , Liam Roy Samuel",0.0
+"Booking Staff_Blackshaw , Lisa",0.0
+"Booking Staff_Blake , Pauline Lee",0.0
+"Booking Staff_Bondzanga , Amanda",0.0
+"Booking Staff_Bones , Ross Bradley",0.0
+"Booking Staff_Begum , Hamidah",0.0
+"Booking Staff_Bouslah , Beya",0.0
+"Booking Staff_Brissett , Kizzy Latifah",0.0
+"Booking Staff_Bryan , Olufunmilola Adesola",0.0
+"Booking Staff_Bryant , Vanessa Rose",0.0
+"Booking Staff_Buahin , Kemi Catherine Chantel",0.0
+"Booking Staff_Burnett , Kimberley",0.0
+"Booking Staff_Bhatti , Nouman Iqbal",0.0
+"Booking Staff_Bhansali , Twinkle",0.0
+"Booking Staff_Berry , Joanna Rachel",0.0
+"Booking Staff_Bera , Eva",0.0
+"Booking Staff_Benskin , Rose Marie",0.0
+"Booking Staff_Bennett , Jade Elizabeth",0.0
+"Booking Staff_Bellas , Lisa May",0.0
+"Booking Staff_Bell , Omahri Andrae",0.0
+"Booking Staff_Begum , Sheik Thanaz",0.0
+"Booking Staff_Begum , Shazna",0.0
+"Booking Staff_Begum , Sakera",0.0
+"Booking Staff_Begum , Saima",0.0
+"Booking Staff_Begum , Rukshana",0.0
+"Booking Staff_Begum , Nazmin Nastasiya",0.0
+"Booking Staff_Begum , Kahdiza",0.0
+"Booking Staff_Begum , Janifa",0.0
+"Commissioner Org_NHS SHROPSHIRE, TELFORD AND WR                    ",0.0
+"Booking Staff_ED Receptionist-FOUR , TAC-WXH",0.0
+"Booking Staff_Edwards , Jacqueline Maria",0.0
+"Booking Staff_Maquiran , Gerly Cala-Ay",0.0
+"Booking Staff_Kinghorn , Stephen Anthony",0.0
+"Booking Staff_Khanom , Shajeda",0.0
+"Booking Staff_Khatun , Sheren",0.0
+"Booking Staff_Khatun-Uddin , Rujie",0.0
+"Booking Staff_Khoer , Abul",0.0
+"Booking Staff_Khoodoruth , Yaneeza",0.0
+"Booking Staff_Kiffin , Sandra Dee",0.0
+"Booking Staff_Kokulan , Sujanthini",0.0
+"Booking Staff_Kuriakose , Rijimol",0.0
+"Booking Staff_Kolawole-Idowu , Joanne Morenike Esther",0.0
+"Booking Staff_Koroma , Aminah",0.0
+"Booking Staff_Kotecha , Reena",0.0
+"Booking Staff_Kotschy , Kate",0.0
+"Booking Staff_Kovacs , Alexandra Gwendolin",0.0
+"Booking Staff_Krastanova , Vanya Kirilova",0.0
+"Booking Staff_Khanom , Lyla",0.0
+"Booking Staff_Khanam , Azija",0.0
+"Booking Staff_Khan-Anderson , Khalique",0.0
+"Booking Staff_Khan , Zarah",0.0
+"Booking Staff_Khan , Kinza Fattmaah",0.0
+"Booking Staff_Khan , Aisha",0.0
+"Booking Staff_Khalique , Lubna Yasmin",0.0
+"Booking Staff_Kaur , Ranjeeta",0.0
+"Booking Staff_Kasumba , Ruth Nakayiza",0.0
+"Booking Staff_Karong'e , Susan",0.0
+"Booking Staff_Josephs , Peter Thomas",0.0
+"Booking Staff_Jones , Sarah Jane",0.0
+"Booking Staff_Jones , John Laurence",0.0
+"Booking Staff_Jeylani , Shamsa Ahmed",0.0
+"Booking Staff_Jeylani , Ifrah",0.0
+"Booking Staff_Jenkins , Victoria Fiona",0.0
+"Booking Staff_Jeerh , Xay Mui",0.0
+"Booking Staff_Kumbla Rama , Rajitha",0.0
+"Booking Staff_Kurrimboccus , Shaeen",0.0
+"Booking Staff_Jau , Daniela Mariatu",0.0
+"Booking Staff_Majid , Khalid Mahmood",0.0
+"Booking Staff_Maffia , Paula Anne",0.0
+"Booking Staff_Mahbeer , Afia Charlene",0.0
+"Booking Staff_Mahmood , Kanza",0.0
+"Booking Staff_Mahmood , Sonia",0.0
+"Booking Staff_Mahmood , Zoya",0.0
+"Booking Staff_Mahmoodi , Aida",0.0
+"Booking Staff_Majid , Shabina",0.0
+"Booking Staff_Kuteyi , Maureen Anne",0.0
+"Booking Staff_Makaia , Aline Huguette",0.0
+"Booking Staff_Makayi , Josephine",0.0
+"Booking Staff_Maldonado , Carmen Daniela",0.0
+"Booking Staff_Malik , Rubina Sultana",0.0
+Commissioner Org_NHS GREATER MANCHESTER ICB - 0                    ,0.0
+"Booking Staff_Manohar , Sockalingam Rajamony",0.0
+"Booking Staff_Madigan , Amanda Jane",0.0
+"Booking Staff_Luddington , Wilma Janice",0.0
+"Booking Staff_Luces , Maeve-Anne",0.0
+"Booking Staff_Lowe , Racquel Natalina",0.0
+"Booking Staff_London , Nichola",0.0
+"Booking Staff_Lomba , Nuria Patricia",0.0
+"Booking Staff_Lohia , Gurmesh",0.0
+"Booking Staff_Loftus , Charleen Delores",0.0
+"Booking Staff_Lloyd , James Rhys",0.0
+"Booking Staff_Lipson , Maya",0.0
+"Booking Staff_Lewis , Gabrielle Sarah",0.0
+"Booking Staff_Lewis , Cherelle Rebecca",0.0
+"Booking Staff_Lee , Bernadette Rose",0.0
+"Booking Staff_Leahy , Susan Marie",0.0
+"Booking Staff_Lawson , Joshua Oluwagbemiga",0.0
+"Booking Staff_Lawrence , Anastasia Dominee",0.0
+"Booking Staff_Lacey , James Vincent Gerard",0.0
+"Booking Staff_Jaunoo , Busra Bibi",0.0
+"Booking Staff_Janes , Molly Marie Linda",0.0
+"Booking Staff_Ejaz , Bushra Naeem",0.0
+"Booking Staff_Gee , Kevin Fitzgerald",0.0
+"Booking Staff_Fraser , Jennifer",0.0
+"Booking Staff_Fraser-Mcfarland , Ashleigh",0.0
+"Booking Staff_Fujimori , Misaki",0.0
+"Booking Staff_Gan Fong Li , Caryn Fong Li",0.0
+"Booking Staff_Garcia Munoz , Sandra Patricia",0.0
+"Booking Staff_Gardner , Karina",0.0
+"Booking Staff_Ghorab , Said",0.0
+"Booking Staff_Gopal , Raj",0.0
+"Booking Staff_Gibbons , Megan",0.0
+"Booking Staff_Gilani , Saba Tazeen",0.0
+"Booking Staff_Gleeson , Karen Pamela Ursula",0.0
+"Booking Staff_Godbold , Amanda Jennie",0.0
+"Booking Staff_Goldfader , Rachel Carol",0.0
+"Booking Staff_Gomes , Avijit Raymond",0.0
+"Booking Staff_Fraser , Dawn",0.0
+"Booking Staff_Fox , Marian Evelyn",0.0
+"Booking Staff_Forsythe-Grant , Sandra Angela",0.0
+"Booking Staff_Fitzpatrick , Mary",0.0
+"Booking Staff_Fernandez , Joanne Marie",0.0
+"Booking Staff_Ferguson , Helen Wyn",0.0
+"Booking Staff_Farrell , Linda Ann",0.0
+"Booking Staff_Fallon , Gillian Elizabeth",0.0
+"Booking Staff_Fallah , Mojama",0.0
+"Booking Staff_Falconi , Juan Humberto",0.0
+"Booking Staff_Fahri , Shenel",0.0
+"Booking Staff_Faber , Elizabeth",0.0
+"Booking Staff_Esteves , Jumoke",0.0
+"Booking Staff_Essam , Samantha Teri",0.0
+"Booking Staff_Escueta , Maripaz Orantia",0.0
+Commissioner Org_NHS HUMBER AND NORTH YORKSHIRE                    ,0.0
+"Booking Staff_Ellice , Daniel William",0.0
+"Booking Staff_Gomes Dias Da Silva , Luis Miguel",0.0
+"Booking Staff_Grant , Duncan John Alexander",0.0
+"Booking Staff_Issani , Zanir",0.0
+"Booking Staff_Hussain , Khatija Iman",0.0
+"Booking Staff_Hossen , Naseem",0.0
+"Booking Staff_Hubble-Wood , Marina Victoria",0.0
+"Booking Staff_Hung , Michael Wai-Bing",0.0
+Commissioner Org_NHS HAMPSHIRE AND ISLE OF WIGH                    ,0.0
+Commissioner Org_NHS GREATER MANCHESTER ICB - 1                    ,0.0
+"Booking Staff_Hussain , Happy",0.0
+"Booking Staff_Hussain , Mohammed Farhad",0.0
+"Booking Staff_Grant , Laura Hewitt",0.0
+"Booking Staff_Hussain , Qasim",0.0
+"Booking Staff_Hutchinson , Carol Icilda",0.0
+"Booking Staff_IPSCH AC , WXH",0.0
+"Booking Staff_Innerarity , Georgina",0.0
+"Booking Staff_Irish , Kathryn Anne",0.0
+"Booking Staff_Islam , Mehjabin",0.0
+"Booking Staff_Hoque , Imran",0.0
+"Booking Staff_Hodson , Amanda Jane",0.0
+"Booking Staff_Hills , Elaine Monica",0.0
+"Booking Staff_Hill , Margriet",0.0
+"Booking Staff_Henry , Marriss Morgan",0.0
+"Booking Staff_Hendricks-Calixte , Mandy Ann",0.0
+"Booking Staff_Hayes , Eleanor",0.0
+"Booking Staff_Hart , Lorraine Donna Oliver",0.0
+"Booking Staff_Hart , Diane Alissa",0.0
+Commissioner Org_NHS HEREFORDSHIRE AND WORCESTE                    ,0.0
+"Booking Staff_Hards , David Graham",0.0
+"Booking Staff_Harding , Khan Mitchell James",0.0
+"Booking Staff_Hafsa , Hafsa Khanom Choudhury",0.0
+"Booking Staff_Habib , Christopher",0.0
+"Booking Staff_Green , Daphne",0.0
+"Booking Staff_Green , Charles Leonard Henry",0.0
+"Booking Staff_Grant , Tricia Andrea",0.0
+"Booking Staff_Bones , Carolyne May",0.0
+Appointment Type_Resp Medicine Telephone New,0.0
+Appointment Location_Women's Centre,0.0
+Local Authority Code_616,0.0
+Local Authority Code_606,0.0
+Local Authority Code_607,0.0
+Local Authority Code_608,0.0
+Local Authority Code_611,0.0
+Local Authority Code_613,0.0
+Local Authority Code_615,0.0
+Local Authority Code_617,0.0
+Local Authority Code_626,0.0
+Local Authority Code_618,0.0
+Local Authority Code_620,0.0
+Local Authority Code_621,0.0
+Local Authority Code_622,0.0
+Local Authority Code_623,0.0
+Local Authority Code_624,0.0
+Local Authority Code_512,0.0
+Local Authority Code_511,0.0
+Local Authority Code_509,0.0
+Local Authority Code_508,0.0
+Local Authority Code_503,0.0
+Local Authority Code_417,0.0
+Local Authority Code_416,0.0
+Local Authority Code_414,0.0
+Local Authority Code_413,0.0
+Local Authority Code_412,0.0
+Local Authority Code_411,0.0
+Local Authority Code_410,0.0
+Local Authority Code_409,0.0
+Local Authority Code_407,0.0
+Local Authority Code_406,0.0
+Local Authority Code_404,0.0
+Local Authority Code_327,0.0
+Local Authority Code_625,0.0
+Local Authority Code_702,0.0
+Local Authority Code_325,0.0
+Local Authority Code_730,0.0
+Local Authority Code_724,0.0
+Local Authority Code_725,0.0
+Local Authority Code_726,0.0
+Local Authority Code_727,0.0
+Local Authority Code_728,0.0
+Local Authority Code_729,0.0
+Local Authority Code_731,0.0
+Local Authority Code_703,0.0
+Local Authority Code_732,0.0
+Local Authority Code_733,0.0
+Local Authority Code_738,0.0
+Local Authority Code_803,0.0
+Local Authority Code_805,0.0
+Local Authority Code_807,0.0
+Local Authority Code_723,0.0
+Local Authority Code_722,0.0
+Local Authority Code_721,0.0
+Local Authority Code_720,0.0
+Local Authority Code_719,0.0
+Local Authority Code_718,0.0
+Local Authority Code_717,0.0
+Local Authority Code_716,0.0
+Local Authority Code_714,0.0
+Local Authority Code_713,0.0
+Local Authority Code_712,0.0
+Local Authority Code_710,0.0
+Local Authority Code_709,0.0
+Local Authority Code_708,0.0
+Local Authority Code_707,0.0
+Local Authority Code_706,0.0
+Local Authority Code_705,0.0
+Local Authority Code_326,0.0
+Local Authority Code_323,0.0
+Appointment Location_Whipps Cross University Hospital,0.0
+Local Authority Code_717.0,0.0
+Local Authority Code_710.0,0.0
+Local Authority Code_711.0,0.0
+Local Authority Code_712.0,0.0
+Local Authority Code_713.0,0.0
+Local Authority Code_714.0,0.0
+Local Authority Code_716.0,0.0
+Local Authority Code_718.0,0.0
+Local Authority Code_726.0,0.0
+Local Authority Code_719.0,0.0
+Local Authority Code_720.0,0.0
+Local Authority Code_721.0,0.0
+Local Authority Code_722.0,0.0
+Local Authority Code_723.0,0.0
+Local Authority Code_724.0,0.0
+Local Authority Code_709.0,0.0
+Local Authority Code_708.0,0.0
+Local Authority Code_707.0,0.0
+Local Authority Code_706.0,0.0
+Local Authority Code_705.0,0.0
+Local Authority Code_704.0,0.0
+Local Authority Code_703.0,0.0
+Local Authority Code_702.0,0.0
+Local Authority Code_625.0,0.0
+Local Authority Code_624.0,0.0
+Local Authority Code_622.0,0.0
+Local Authority Code_621.0,0.0
+Local Authority Code_619.0,0.0
+Local Authority Code_618.0,0.0
+Local Authority Code_617.0,0.0
+Local Authority Code_616.0,0.0
+Local Authority Code_613.0,0.0
+Local Authority Code_725.0,0.0
+Local Authority Code_727.0,0.0
+Local Authority Code_316,0.0
+Local Authority Code_212,0.0
+Local Authority Code_916.0,0.0
+Local Authority Code_052,0.0
+Local Authority Code_107,0.0
+Local Authority Code_117,0.0
+Local Authority Code_207,0.0
+Local Authority Code_209,0.0
+Local Authority Code_215,0.0
+Local Authority Code_728.0,0.0
+Local Authority Code_216,0.0
+Local Authority Code_219,0.0
+Local Authority Code_304,0.0
+Local Authority Code_306,0.0
+Local Authority Code_311,0.0
+Local Authority Code_312,0.0
+Local Authority Code_912.0,0.0
+Local Authority Code_909.0,0.0
+Local Authority Code_908.0,0.0
+Local Authority Code_905.0,0.0
+Local Authority Code_904.0,0.0
+Local Authority Code_821.0,0.0
+Local Authority Code_820.0,0.0
+Local Authority Code_816.0,0.0
+Local Authority Code_815.0,0.0
+Local Authority Code_814.0,0.0
+Local Authority Code_812.0,0.0
+Local Authority Code_807.0,0.0
+Local Authority Code_805.0,0.0
+Local Authority Code_738.0,0.0
+Local Authority Code_734.0,0.0
+Local Authority Code_733.0,0.0
+Local Authority Code_730.0,0.0
+Local Authority Code_809,0.0
+Local Authority Code_812,0.0
+Local Authority Code_813,0.0
+Resident CCG Code_99F,0.0
+Resident CCG Code_92A,0.0
+Resident CCG Code_92G,0.0
+Resident CCG Code_97R,0.0
+Resident CCG Code_99A,0.0
+Resident CCG Code_99C,0.0
+Resident CCG Code_99E,0.0
+Resident CCG Code_99G,0.0
+Resident CCG Code_ZC4,0.0
+Resident CCG Code_B2M3M,0.0
+Resident CCG Code_D4U1Y,0.0
+Resident CCG Code_M1J4Y,0.0
+Resident CCG Code_M2L0M,0.0
+Resident CCG Code_X98,0.0
+Resident CCG Code_YK1,0.0
+Resident CCG Code_91Q,0.0
+Resident CCG Code_84H,0.0
+Resident CCG Code_7A6,0.0
+Resident CCG Code_7A4,0.0
+Resident CCG Code_7A3,0.0
+Resident CCG Code_7A2,0.0
+Resident CCG Code_78H,0.0
+Resident CCG Code_72Q,0.0
+Resident CCG Code_71E,0.0
+Resident CCG Code_70F,0.0
+Resident CCG Code_52R,0.0
+Resident CCG Code_36L,0.0
+Resident CCG Code_36J,0.0
+Resident CCG Code_27D,0.0
+Resident CCG Code_26A,0.0
+Resident CCG Code_18C,0.0
+Resident CCG Code_16C,0.0
+Resident CCG Code_ZC3,0.0
+NOK Relation_Aunt,0.0
+Local Authority Code_815,0.0
+NOK Relation_Proxy - Contact and Communication,0.0
+NOK Relation_Other,0.0
+NOK Relation_Parent Unspecified,0.0
+NOK Relation_Partner,0.0
+NOK Relation_Polygamous,0.0
+NOK Relation_Proxy - Communication,0.0
+NOK Relation_Proxy - Contact,0.0
+NOK Relation_Relative,0.0
+NOK Relation_Aunt (FH),0.0
+NOK Relation_SELF,0.0
+NOK Relation_Sister,0.0
+NOK Relation_Sister (FH),0.0
+NOK Relation_Son,0.0
+NOK Relation_Son (FH),0.0
+NOK Relation_Step Parent,0.0
+NOK Relation_Not Known,0.0
+NOK Relation_Non - Dependant,0.0
+NOK Relation_Niece,0.0
+NOK Relation_Mother (FH),0.0
+NOK Relation_Husband,0.0
+NOK Relation_Guardian (other than a parent),0.0
+NOK Relation_Grandfather (FH),0.0
+NOK Relation_Friend,0.0
+NOK Relation_Foster Parent,0.0
+NOK Relation_Father (FH),0.0
+NOK Relation_Father,0.0
+NOK Relation_Dependant,0.0
+NOK Relation_Daughter,0.0
+NOK Relation_Cousin,0.0
+NOK Relation_Carer,0.0
+NOK Relation_Brother (FH),0.0
+NOK Relation_Brother,0.0
+Resident CCG Code_15M,0.0
+Resident CCG Code_15F,0.0
+Resident CCG Code_15E,0.0
+Resident CCG Code_01A,0.0
+Resident CCG Code_00P,0.0
+Resident CCG Code_00R,0.0
+Resident CCG Code_00T,0.0
+Resident CCG Code_00V,0.0
+Resident CCG Code_00X,0.0
+Resident CCG Code_00Y,0.0
+Resident CCG Code_01D,0.0
+Resident CCG Code_15C,0.0
+Resident CCG Code_01E,0.0
+Resident CCG Code_01G,0.0
+Resident CCG Code_01K,0.0
+Resident CCG Code_01Y,0.0
+Resident CCG Code_020,0.0
+Resident CCG Code_02A,0.0
+Resident CCG Code_009,0.0
+Local Authority Code_Z9D4Z,0.0
+Local Authority Code_U6Q5Z,0.0
+Local Authority Code_916,0.0
+Local Authority Code_914,0.0
+Local Authority Code_912,0.0
+Local Authority Code_911,0.0
+Local Authority Code_909,0.0
+Local Authority Code_908,0.0
+Local Authority Code_905,0.0
+Local Authority Code_904,0.0
+Local Authority Code_902,0.0
+Local Authority Code_821,0.0
+Local Authority Code_820,0.0
+Local Authority Code_819,0.0
+Local Authority Code_817,0.0
+Local Authority Code_816,0.0
+Resident CCG Code_02H,0.0
+Resident CCG Code_02Q,0.0
+Resident CCG Code_02X,0.0
+Resident CCG Code_06T,0.0
+Resident CCG Code_15A,0.0
+Resident CCG Code_14Y,0.0
+Resident CCG Code_14L,0.0
+Resident CCG Code_13T,0.0
+Resident CCG Code_11X,0.0
+Resident CCG Code_11N,0.0
+Resident CCG Code_11M,0.0
+Resident CCG Code_11J,0.0
+Resident CCG Code_10R,0.0
+Resident CCG Code_10Q,0.0
+Resident CCG Code_09D,0.0
+Resident CCG Code_07K,0.0
+Resident CCG Code_07H,0.0
+Resident CCG Code_07G,0.0
+Resident CCG Code_06Q,0.0
+Resident CCG Code_03F,0.0
+Resident CCG Code_06N,0.0
+Resident CCG Code_06L,0.0
+Resident CCG Code_06K,0.0
+Resident CCG Code_06H,0.0
+Resident CCG Code_05W,0.0
+Resident CCG Code_05Q,0.0
+Resident CCG Code_05G,0.0
+Resident CCG Code_05D,0.0
+Resident CCG Code_04Y,0.0
+Resident CCG Code_04V,0.0
+Resident CCG Code_04C,0.0
+Resident CCG Code_03Q,0.0
+Resident CCG Code_03N,0.0
+Resident CCG Code_03H,0.0
+Local Authority Code_611.0,0.0
+Local Authority Code_609.0,0.0
+Local Authority Code_608.0,0.0
+Language_Spoken_Japanese,0.0
+Language_Spoken_Hausa,0.0
+Language_Spoken_Hebrew,0.0
+Language_Spoken_Hindi,0.0
+Language_Spoken_Hungarian,0.0
+Language_Spoken_Ibo language,0.0
+Language_Spoken_Italian,0.0
+Language_Spoken_Korean,0.0
+Language_Spoken_Main spoken language,0.0
+Language_Spoken_Kurdish,0.0
+Language_Spoken_Language spoken,0.0
+Language_Spoken_Latvian language,0.0
+Language_Spoken_Lingala,0.0
+Language_Spoken_Lithuanian,0.0
+Language_Spoken_Lithuanian language,0.0
+Language_Spoken_Gujerati,0.0
+Language_Spoken_Greek,0.0
+Language_Spoken_German,0.0
+Language_Spoken_Finnish,0.0
+Language_Spoken_Farsi/Persian,0.0
+Language_Spoken_English language,0.0
+Language_Spoken_Eastern Sudanic language,0.0
+Language_Spoken_Dutch,0.0
+Language_Spoken_Czech language,0.0
+Language_Spoken_Creole,0.0
+Language_Spoken_Chinese language,0.0
+Language_Spoken_Cantonese,0.0
+Language_Spoken_Burmese language,0.0
+Language_Spoken_Bulgarian language,0.0
+Language_Spoken_Bulgarian,0.0
+Language_Spoken_British Sign Language,0.0
+Language_Spoken_Braile,0.0
+Language_Spoken_Luganda,0.0
+Language_Spoken_Main spoken language A - F,0.0
+Language_Spoken_Main spoken language Japanese,0.0
+Language_Spoken_Main spoken language German,0.0
+Language_Spoken_Main spoken language Ethiopian,0.0
+Language_Spoken_Main spoken language Farsi,0.0
+Language_Spoken_Main spoken language Filipino,0.0
+Language_Spoken_Main spoken language French,0.0
+Language_Spoken_Main spoken language French Creole,0.0
+Language_Spoken_Main spoken language Georgian,0.0
+Language_Spoken_Main spoken language Greek,0.0
+Language_Spoken_Main spoken language Afrikaans,0.0
+Language_Spoken_Main spoken language Gujarati,0.0
+Language_Spoken_Main spoken language Gujerati,0.0
+Language_Spoken_Main spoken language Herero,0.0
+Language_Spoken_Main spoken language Hindi,0.0
+Language_Spoken_Main spoken language Hungarian,0.0
+Language_Spoken_Main spoken language Indonesian,0.0
+Language_Spoken_Main spoken language Dzongkha,0.0
+Language_Spoken_Main spoken language Dari,0.0
+Language_Spoken_Main spoken language Danish,0.0
+Language_Spoken_Main spoken language Czech,0.0
+Language_Spoken_Main spoken language Croatian,0.0
+Language_Spoken_Main spoken language Chinese,0.0
+Language_Spoken_Main spoken language Cantonese,0.0
+Language_Spoken_Main spoken language Burmese,0.0
+Language_Spoken_Main spoken language Bulgarian,0.0
+Language_Spoken_Main spoken language Brawa,0.0
+Language_Spoken_Main spoken language Bosnian,0.0
+Language_Spoken_Main spoken language Bengali,0.0
+Language_Spoken_Main spoken language Bamun,0.0
+Language_Spoken_Main spoken language Armenian,0.0
+Language_Spoken_Main spoken language Arabic,0.0
+Language_Spoken_Main spoken language Amharic,0.0
+Language_Spoken_Main spoken language Albanian,0.0
+Language_Spoken_Arabic,0.0
+Language_Spoken_Amharic,0.0
+Language_Spoken_Albanian,0.0
+Has_Slot_Template_flag,0.0
+ticagrelor,0.0
+Counter_Flag,0.0
+drug_flag,0.0
+img_flag,0.0
+last_admission_flag,0.0
+last_ae_flag,0.0
+Problem_Non-smoker,0.0
+Language_Spoken_Akan (Ashanti),0.0
+Problem_At risk of falls,0.0
+Problem_Hypertension,0.0
+Problem_Ex-smoker,0.0
+Problem_Body mass index 40+ - severely obese,0.0
+Problem_Asthma,0.0
+Problem_Underweight,0.0
+rivaroxaban,0.0
+dabigatran,0.0
+Diuretics,0.0
+IV_Analgesicis_Order_DateTm,0.0
+IV_Analgesicis,0.0
+Oral_Analgesicis_Order_DateTm,0.0
+Oral_Analgesicis,0.0
+Patient_Died,0.0
+Latest_Discharge_Destination,0.0
+Arrival Mode CDS,0.0
+Weeks from Booking to Appointment,0.0
+Slot Status,0.0
+Attendance Mode,0.0
+CDS Record Type,0.0
+Physical_Site_not_Reporting_Site,0.0
+Is Homeless,0.0
+In Care Home,0.0
+Problem_BMI (body mass index) 40+ - severely obese,0.0
+Problem_Type 2 diabetes mellitus,0.0
+Problem_Nicotine replacement therapy refused,0.0
+Problem_Epilepsy,0.0
+Language_Spoken_Additional main spoken language,0.0
+Ethnicity_Mixed - White and Black Caribbean,0.0
+Ethnicity_Mixed - White and Black African,0.0
+Ethnicity_Mixed - White and Asian,0.0
+Ethnicity_Asian or Asian British - Pakistani,0.0
+Gender_Not Known (PERSON STATED GENDER CODE not recorded),0.0
+Gender_Indeterminate (unable to be classified as either male or female),0.0
+Problem_Urinary incontinence,0.0
+Problem_Influenza A virus,0.0
+Problem_Type 1 diabetes mellitus,0.0
+Problem_Escherichia coli,0.0
+Problem_Dementia,0.0
+Problem_AF - Atrial fibrillation,0.0
+Problem_Diabetes mellitus,0.0
+Problem_Exposure to viral disease,0.0
+Problem_Hypothyroidism,0.0
+Problem_Vitamin D deficiency,0.0
+Problem_Iron deficiency anaemia,0.0
+Problem_COPD - Chronic obstructive pulmonary disease,0.0
+Problem_Osteoarthritis,0.0
+Problem_Essential hypertension,0.0
+Problem_NAD - No abnormality detected,0.0
+Problem_Diabetes mellitus type 2,0.0
+Problem_ESBL Escherichia coli,0.0
+Problem_Recurrent falls,0.0
+Problem_Depression,0.0
+Problem_Migraine,0.0
+Problem_COVID-19,0.0
+Problem_HTN - Hypertension,0.0
+Problem_Hypercholesterolaemia,0.0
+Language_Spoken_Main spoken language Italian,0.0
+Language_Spoken_Main spoken language Kikuyu,0.0
+Local Authority Code_606.0,0.0
+Religion_Lutheran,0.0
+Religion_Ethiopian Orthodox (Rastafarian),0.0
+Religion_Greek Orthodox,0.0
+Religion_Hindu,0.0
+Religion_Jehovah's Witness,0.0
+"Religion_Judaism (Jewish,Hebrew)",0.0
+Religion_Latter Day Saints,0.0
+Religion_Methodist,0.0
+Local Authority Code_34.0,0.0
+Religion_Nazarene,0.0
+Religion_Pentecostal,0.0
+Religion_Presbyterian,0.0
+Religion_Seventh Day Adventist,0.0
+Religion_Sikh,0.0
+Local Authority Code_26.0,0.0
+Religion_Episcopal,0.0
+Religion_Church of God,0.0
+Religion_Church of England,0.0
+Religion_Church of Christ,0.0
+Religion_Buddhism,0.0
+Religion_Baptist,0.0
+Religion_Assemblies of God,0.0
+Language_Spoken_Yoruba,0.0
+Language_Spoken_Welsh,0.0
+Language_Spoken_Using British sign language,0.0
+Language_Spoken_Ukrainian language,0.0
+Language_Spoken_Twi language,0.0
+Language_Spoken_Turkish,0.0
+Language_Spoken_Tigre/Tigrinye,0.0
+Language_Spoken_Thai,0.0
+Language_Spoken_Tamil,0.0
+Language_Spoken_Tagalog (Filipino),0.0
+Local Authority Code_32.0,0.0
+Local Authority Code_38.0,0.0
+Language_Spoken_Main spoken language Kurdish,0.0
+Local Authority Code_413.0,0.0
+Local Authority Code_327.0,0.0
+Local Authority Code_404.0,0.0
+Local Authority Code_406.0,0.0
+Local Authority Code_409.0,0.0
+Local Authority Code_410.0,0.0
+Local Authority Code_411.0,0.0
+Local Authority Code_414.0,0.0
+Local Authority Code_50.0,0.0
+Local Authority Code_417.0,0.0
+Local Authority Code_418.0,0.0
+Local Authority Code_503.0,0.0
+Local Authority Code_506.0,0.0
+Local Authority Code_511.0,0.0
+Local Authority Code_512.0,0.0
+Local Authority Code_316.0,0.0
+Local Authority Code_313.0,0.0
+Local Authority Code_309.0,0.0
+Local Authority Code_308.0,0.0
+Local Authority Code_307.0,0.0
+Local Authority Code_306.0,0.0
+Local Authority Code_305.0,0.0
+Local Authority Code_304.0,0.0
+Local Authority Code_212.0,0.0
+Local Authority Code_209.0,0.0
+Local Authority Code_207.0,0.0
+Local Authority Code_205.0,0.0
+Local Authority Code_116.0,0.0
+Local Authority Code_112.0,0.0
+Local Authority Code_111.0,0.0
+Local Authority Code_110.0,0.0
+Local Authority Code_108.0,0.0
+Language_Spoken_Sylheti,0.0
+Language_Spoken_Swiss German dialect,0.0
+Language_Spoken_Swedish,0.0
+Language_Spoken_Main spoken language Shona,0.0
+Language_Spoken_Main spoken language Pushto,0.0
+Language_Spoken_Main spoken language Romani,0.0
+Language_Spoken_Main spoken language Romany,0.0
+Language_Spoken_Main spoken language Russian,0.0
+Language_Spoken_Main spoken language Scottish Gaelic,0.0
+Language_Spoken_Main spoken language Serbian,0.0
+Language_Spoken_Main spoken language Slovak,0.0
+Language_Spoken_Swahili,0.0
+Language_Spoken_Main spoken language Slovenian,0.0
+Language_Spoken_Main spoken language Somali,0.0
+Language_Spoken_Main spoken language Spanish,0.0
+Language_Spoken_Main spoken language Swahili,0.0
+Language_Spoken_Main spoken language Swedish,0.0
+Language_Spoken_Main spoken language Sylheti,0.0
+Language_Spoken_Main spoken language Punjabi,0.0
+Language_Spoken_Main spoken language Portuguese,0.0
+Language_Spoken_Main spoken language Polish,0.0
+Language_Spoken_Main spoken language Persian,0.0
+Language_Spoken_Main spoken language Patois,0.0
+Language_Spoken_Main spoken language Pashto,0.0
+Language_Spoken_Main spoken language Panjabi,0.0
+Language_Spoken_Main spoken language Nepali,0.0
+Language_Spoken_Main spoken language NOS,0.0
+Language_Spoken_Main spoken language Moldavian,0.0
+Language_Spoken_Main spoken language Marathi,0.0
+Language_Spoken_Main spoken language Mandarin,0.0
+Language_Spoken_Main spoken language Malayalam,0.0
+Language_Spoken_Main spoken language Luganda,0.0
+Language_Spoken_Main spoken language Lithuanian,0.0
+Language_Spoken_Main spoken language Lingala,0.0
+Language_Spoken_Main spoken language Latvian,0.0
+Language_Spoken_Main spoken language Tagalog,0.0
+Language_Spoken_Main spoken language Tamil,0.0
+Language_Spoken_Main spoken language Telugu,0.0
+Language_Spoken_Norwegian,0.0
+Language_Spoken_Supplemental main language spoken,0.0
+Language_Spoken_Spanish,0.0
+Language_Spoken_Sinhala,0.0
+Language_Spoken_Sikh punjabi language,0.0
+Language_Spoken_Russian language,0.0
+Language_Spoken_Russian,0.0
+Language_Spoken_Rumanian language,0.0
+Language_Spoken_Romanian,0.0
+Language_Spoken_Punjabi language,0.0
+Language_Spoken_Punjabi,0.0
+Language_Spoken_Polish,0.0
+Language_Spoken_Other main spoken language,0.0
+Language_Spoken_Other,0.0
+Language_Spoken_Ossetian language,0.0
+Language_Spoken_Nepali language,0.0
+Language_Spoken_Main spoken language Tibetan,0.0
+Language_Spoken_Mandarin,0.0
+Language_Spoken_Malayalam,0.0
+Language_Spoken_Maketon (sign language),0.0
+Language_Spoken_Main spoken language Yoruba,0.0
+Language_Spoken_Main spoken language Xhosa,0.0
+Language_Spoken_Main spoken language Wolof,0.0
+Language_Spoken_Main spoken language Welsh,0.0
+Language_Spoken_Main spoken language Vietnamese,0.0
+Language_Spoken_Main spoken language Uzbek,0.0
+Language_Spoken_Main spoken language Urdu,0.0
+Language_Spoken_Main spoken language Ukrainian,0.0
+Language_Spoken_Main spoken language Twi,0.0
+Language_Spoken_Main spoken language Turkish,0.0
+Language_Spoken_Main spoken language Tigrinya,0.0
+NOK Relation_Uncle,0.0
+NOK Relation_Wife,0.0
+Reporting_Site_Whipps Cross,0.0
+Appointment Type_Paediatric Diabetes Review New,0.0
+Appointment Type_Paed Clin Haem New,0.0
+Appointment Type_Paediatric Cardiology F/Up,0.0
+Appointment Type_Paediatric Cardiology New,0.0
+Appointment Type_Paediatric Dermatology F/Up,0.0
+Appointment Type_Paediatric Dermatology New,0.0
+Appointment Type_Paediatric Dermatology Tel F/Up,0.0
+Appointment Type_Paediatric Diabetes Review Video F/Up,0.0
+Appointment Type_Paediatric Nephrology F/Up,0.0
+Appointment Type_Paediatric Diabetes Telephone F/Up,0.0
+Appointment Type_Paediatric ENT New,0.0
+Appointment Type_Paediatric ENT Post Op F/Up,0.0
+Appointment Type_Paediatric ENT Telephone F/Up,0.0
+Appointment Type_Paediatric Endocrinology F/Up,0.0
+Appointment Type_Paediatric Endocrinology New,0.0
+Appointment Type_Paed Clin Haem F/Up,0.0
+Appointment Type_PAC Telephone F/Up,0.0
+Appointment Type_PAC Notes Review Tel F/Up,0.0
+Appointment Type_PAC MDT F/Up,0.0
+Appointment Type_PAC CPET F/Up,0.0
+Appointment Type_PAC Bloods F/up,0.0
+Appointment Type_Orthotics New,0.0
+Appointment Type_Orthoptics VF New,0.0
+Appointment Type_Orthoptics VF F/Up,0.0
+Appointment Type_Orthoptic VF Stroke New,0.0
+Appointment Type_Orthoptic VF Stroke F/Up,0.0
+Appointment Type_Orthoptic VF IIH New,0.0
+Appointment Type_Orthoptic VF IIH F/Up,0.0
+Appointment Type_Orthoptic Tel New,0.0
+Appointment Type_Orthoptic Paediatric VF New,0.0
+Appointment Type_Orthoptic Paediatric VF F/Up,0.0
+Appointment Type_Orthoptic Paediatric Tel F/Up,0.0
+Appointment Type_Paediatric Endocrinology Telephone F/Up,0.0
+Appointment Type_Paediatric Nephrology New,0.0
+Appointment Type_Paediatrics New,0.0
+Appointment Type_Paediatrics Medicine New,0.0
+Appointment Type_Paediatrics Jaundice Review F/Up,0.0
+Appointment Type_Paediatrics Jaundice Review New,0.0
+Appointment Type_Paediatrics Joint Urology F/Up,0.0
+Appointment Type_Paediatrics LHRH New,0.0
+Appointment Type_Paediatrics MRI New,0.0
+Appointment Type_Paediatrics Medicine F/Up,0.0
+Appointment Type_Paediatrics Medicine Telephone F/Up,0.0
+Appointment Type_Paediatric Surgery F/Up,0.0
+Appointment Type_Paediatrics Medicine Urgent New,0.0
+Appointment Type_Paediatrics Medicine Urgent Tel New,0.0
+Appointment Type_Paediatrics Musculoskeletal F/Up,0.0
+Appointment Type_Paediatrics Musculoskeletal New,0.0
+Appointment Type_Paediatrics Musculoskeletal Tel F/Up,0.0
+Appointment Type_Paediatrics Neonatal F/Up,0.0
+Appointment Type_Paediatrics Injections New,0.0
+Appointment Type_Paediatrics IVIG F/Up,0.0
+Appointment Type_Paediatrics F/Up,0.0
+Appointment Type_Paediatrics Epilepsy Tel F/Up,0.0
+Appointment Type_Paediatrics Epilepsy New,0.0
+Appointment Type_Paediatrics Epilepsy F/Up,0.0
+Appointment Type_Paediatrics Diabetic Teen F/Up,0.0
+Appointment Type_Paediatrics Development F/Up,0.0
+Appointment Type_Paediatrics Blood Transfusion F/Up,0.0
+Appointment Type_Paediatrics Asthma Video F/Up,0.0
+Appointment Type_Paediatrics Asthma Tel F/Up,0.0
+Appointment Type_Paediatrics Asthma New,0.0
+Appointment Type_Paediatrics Asthma F/Up,0.0
+Appointment Type_Paediatrics Allergy F/Up,0.0
+Appointment Type_Paediatric Urology New,0.0
+Appointment Type_Paediatric Urology F/Up,0.0
+Appointment Type_Paediatric Surgery New,0.0
+Appointment Type_Orthoptic Paediatric Special Needs New,0.0
+Appointment Type_Orthoptic Paediatric New,0.0
+Appointment Type_Orthoptic Paed Chalazion Video F/Up,0.0
+Appointment Type_Ophthalmology Telephone F/Up,0.0
+Appointment Type_Ophthalmology Paediatric New,0.0
+Appointment Type_Ophthalmology Post Op F/Up,0.0
+Appointment Type_Ophthalmology Rapid Access F/Up,0.0
+Appointment Type_Ophthalmology Rapid Access New,0.0
+Appointment Type_Ophthalmology Retina New,0.0
+Appointment Type_Ophthalmology Retinal Screening New,0.0
+Appointment Type_Ophthalmology Uveitis New,0.0
+Appointment Type_Orthoptic Paed Chalazion Tel F/Up,0.0
+Appointment Type_Optometry Contact Lens F/Up,0.0
+Appointment Type_Optometry Contact Lens New,0.0
+Appointment Type_Optometry Low Vision F/Up,0.0
+Appointment Type_Optometry Low Vision New,0.0
+Appointment Type_Optometry Low Vision Telephone F/Up,0.0
+Appointment Type_Optometry Low Vision Video F/Up,0.0
+Appointment Type_Ophthalmology Paediatric F/Up,0.0
+Appointment Type_Ophthalmology POA F/Up,0.0
+Appointment Type_Ophthalmology New,0.0
+Appointment Type_Ophthalmology Neuro Squint New,0.0
+Appointment Type_Ophthalmology Neuro Squint F/Up,0.0
+Appointment Type_Ophthalmology Neuro New,0.0
+Appointment Type_Ophthalmology Neuro F/Up,0.0
+Appointment Type_Ophthalmology Laser New,0.0
+Appointment Type_Ophthalmology Laser F/Up,0.0
+Appointment Type_Ophthalmology Injection New,0.0
+Appointment Type_Ophthalmology Glaucoma New,0.0
+Appointment Type_Ophthalmology Glaucoma F/Up,0.0
+Appointment Type_Ophthalmology Fl Ang F/Up,0.0
+Appointment Type_Ophthalmology F/Up,0.0
+Appointment Type_Ophthalmology ECLO New,0.0
+Appointment Type_Ophthalmology ECLO F/Up,0.0
+Appointment Type_Ophthalmology Corneal New,0.0
+Appointment Type_Optometry Paed Contact Lens F/Up,0.0
+Appointment Type_Optometry Paed Motility F/Up,0.0
+Appointment Type_Optometry Paed Motility New,0.0
+Appointment Type_Orthopaedic Hip and Knee Telephone F/Up,0.0
+Appointment Type_Orthoptic Paed Chalazion New,0.0
+Appointment Type_Orthoptic Paed Chalazion F/Up,0.0
+Appointment Type_Orthoptic New,0.0
+Appointment Type_Orthoptic F/Up,0.0
+Appointment Type_Orthoptic Chalazion New,0.0
+Appointment Type_Orthoptic Adult Motility New,0.0
+Appointment Type_Orthoptic Adult Motility F/Up,0.0
+Appointment Type_Orthopaedic Upper Limb New,0.0
+Appointment Type_Orthopaedic Spinal New,0.0
+Appointment Type_Orthopaedic Spinal F/Up,0.0
+Appointment Type_Orthopaedic Post Op F/Up,0.0
+Appointment Type_Orthopaedic Paediatric New,0.0
+Appointment Type_Orthopaedic Paediatric F/Up,0.0
+Appointment Type_Orthopaedic Knee Injection F/Up,0.0
+Appointment Type_Orthopaedic Hip and Knee New,0.0
+Appointment Type_Optometry Paed Refraction F/Up,0.0
+Appointment Type_Orthopaedic Hip and Knee F/Up,0.0
+Appointment Type_Orthopaedic Fracture Telephone F/Up,0.0
+Appointment Type_Orthopaedic Fracture New,0.0
+Appointment Type_Orthopaedic Foot and Ankle New,0.0
+Appointment Type_Orthopaedic Foot and Ankle F/Up,0.0
+Appointment Type_Oral Surgery Review F/Up,0.0
+Appointment Type_Oral Surgery New,0.0
+Appointment Type_Optometry Refraction New,0.0
+Appointment Type_Optometry Refraction F/Up,0.0
+Appointment Type_Optometry Paediatric Special Needs New,0.0
+Appointment Type_Optometry Paediatric Special Needs F/Up,0.0
+Appointment Type_Optometry Paediatric New,0.0
+Appointment Type_Optometry Paediatric F/Up,0.0
+Appointment Type_Optometry Paed Refraction New,0.0
+Appointment Type_Paediatrics Neonatal New,0.0
+Appointment Type_Paediatrics Phlebotomy New,0.0
+Appointment Type_Ophthalmology Cataract New,0.0
+Appointment Type_Ward Attender New,0.0
+Appointment Type_Urology TWOC New,0.0
+Appointment Type_Urology Telephone F/Up,0.0
+Appointment Type_Urology Urodynamic VCMG F/Up,0.0
+Appointment Type_Urology Urodynamic VCMG New,0.0
+Appointment Type_Urology Urodynamics F/Up,0.0
+Appointment Type_Ward Attender F/Up,0.0
+Appointment Location_Ambulatory Care WXH,0.0
+Appointment Location_Delivery Suite,0.0
+Appointment Location_Azalea Ward,0.0
+Appointment Location_Byron Integrated Cardiology Unit,0.0
+Appointment Location_Cardiac Catheterisation Suite,0.0
+Appointment Location_Children's Outpatients,0.0
+Appointment Location_Children’s Outpatients,0.0
+Appointment Location_Community Midwife Clinic WXH,0.0
+Appointment Type_Urology TWOC F/Up,0.0
+Appointment Type_Urology Prostate New,0.0
+Appointment Type_Urology Prostate MRI Results Review F/Up,0.0
+Appointment Type_Urology PTNS F/Up,0.0
+Appointment Type_Urology New,0.0
+Appointment Type_Urology Metabolic Review F/Up,0.0
+Appointment Type_Urology LUTS F/Up,0.0
+Appointment Type_Urology Injections F/Up,0.0
+Appointment Type_Urology IVC F/Up,0.0
+Appointment Type_Urology Haematuria New,0.0
+Appointment Type_Urology Flexi Cysto F/up,0.0
+Appointment Type_Urology CISC New,0.0
+Appointment Type_Urology CISC F/Up,0.0
+Appointment Type_Urology Bladder Instillation-benign F/Up,0.0
+Appointment Type_Urology Bladder F/Up,0.0
+Appointment Type_Urology Andrology Results Review F/Up,0.0
+Appointment Type_Urology Andrology New,0.0
+Appointment Location_Connaught Day,0.0
+Appointment Location_Dermatology Telephone Clinic,0.0
+Appointment Type_Paediatrics Rapid Review New,0.0
+Appointment Location_Pain Telephone Clinic,0.0
+Appointment Location_Outpatients Department HH,0.0
+Appointment Location_Outpatients Department LC,0.0
+Appointment Location_Outpatients Department PA,0.0
+Appointment Location_Outpatients Department RD,0.0
+Appointment Location_Outpatients Department WP,0.0
+Appointment Location_Pain Clinic,0.0
+Appointment Location_Physiotherapy Room (MAT),0.0
+Appointment Location_Endoscopy Pre-Assessment,0.0
+Appointment Location_Pre-Operative Assessment Clinic WXH,0.0
+Appointment Location_Renal Outpatients,0.0
+Appointment Location_Speech & Language Therapy WXH,0.0
+Appointment Location_Surgical Outpatients,0.0
+Appointment Location_Ultrasound Department,0.0
+Appointment Location_Urology Telephone Clinic,0.0
+Appointment Location_Outpatients Department FC,0.0
+Appointment Location_Outpatients Department 1st Floor LR,0.0
+Appointment Location_Oral Surgery,0.0
+Appointment Location_Obstetrics Anaesthetic Clinic,0.0
+Appointment Location_Neurology Clinic,0.0
+Appointment Location_Mulberry Ward,0.0
+Appointment Location_Maternity Triage,0.0
+Appointment Location_Maternity SI,0.0
+Appointment Location_Maternity CM,0.0
+Appointment Location_Margaret Centre (WXH),0.0
+Appointment Location_Interventional Radiology,0.0
+Appointment Location_Intensive Care Unit,0.0
+Appointment Location_Haematology Clinic,0.0
+Appointment Location_Gynaecology Clinic,0.0
+Appointment Location_Gynae Telephone Clinic,0.0
+Appointment Location_Gastro Telephone Clinic,0.0
+Appointment Location_Endoscopy Unit,0.0
+Appointment Type_Urology Andrology Injection F/Up,0.0
+Appointment Type_Urology Ambulatory Stone F/Up,0.0
+Appointment Type_SLT Surgical Voice Restoration New,0.0
+Appointment Type_Resp CPAP Replacement F/Up,0.0
+Appointment Type_Resp Auto CPAP F/Up,0.0
+Appointment Type_Resp Bronchiectasis F/Up,0.0
+Appointment Type_Resp Bronchiectasis New,0.0
+Appointment Type_Resp Bronchiectasis Tel F/Up,0.0
+Appointment Type_Resp COPD New,0.0
+Appointment Type_Resp CPAP Annual Review F/Up,0.0
+Appointment Type_Resp CPAP Service F/Up,0.0
+Appointment Type_SLT Surgical Voice Restoration F/Up,0.0
+Appointment Type_Resp CPAP Support F/Up,0.0
+Appointment Type_Resp CPAP Tel F/Up,0.0
+Appointment Type_Resp Cough New,0.0
+Appointment Type_Resp Cough Telephone F/Up,0.0
+Appointment Type_Resp LF Diagnostic Sleep Study New,0.0
+Appointment Type_Resp Lung Function F/Up,0.0
+Appointment Type_Resp Asthma Video F/Up,0.0
+Appointment Type_Resp Asthma Tel New,0.0
+Appointment Type_Resp Asthma Tel F/Up,0.0
+Appointment Type_Resp Asthma New,0.0
+Appointment Type_Resp Asthma F/Up,0.0
+Appointment Type_Psychotherapy Zig Zag New,0.0
+Appointment Type_Psychotherapy Zig Zag F/Up,0.0
+Appointment Type_Physiotherapy Prehab New,0.0
+Appointment Type_Physiotherapy Prehab F/Up,0.0
+Appointment Type_Palliative Home Visit Charge New,0.0
+Appointment Type_Pain Telephone F/Up,0.0
+Appointment Type_Pain F/Up,0.0
+Appointment Type_Paediatrics UTI Tel F/Up,0.0
+Appointment Type_Paediatrics UTI New,0.0
+Appointment Type_Paediatrics UTI F/Up,0.0
+Appointment Type_Paediatrics Tuberculosis New,0.0
+Appointment Type_Paediatrics Tuberculosis F/Up,0.0
+Appointment Type_Resp Medicine Telephone F/Up,0.0
+Safeguarding Alert,0.0
+Appointment Type_Resp New,0.0
+Appointment Type_Rheumatology New,0.0
+Appointment Type_SLT Home Visit Charge New,0.0
+Appointment Type_SLT Home Visit Charge F/Up,0.0
+Appointment Type_SLT ENT Voice New,0.0
+Appointment Type_SLT ENT Voice F/Up,0.0
+Appointment Type_SLT ENT Head and Neck New,0.0
+Appointment Type_SLT ENT Head and Neck F/Up,0.0
+Appointment Type_SLT ENT FEES New,0.0
+Appointment Type_Rheumatology Sports New,0.0
+Appointment Type_Rheumatology Sports F/Up,0.0
+Appointment Type_Rheumatology Osteoporo Tel New,0.0
+Appointment Type_Rheumatology Osteoporo Nurse F/Up,0.0
+Appointment Type_Rheumatology Osteoporo F/Up,0.0
+Appointment Type_Rheumatology Nurse Telephone F/Up,0.0
+Appointment Type_Rheumatology Nurse F/Up,0.0
+Appointment Type_Rheumatology Lupus New,0.0
+Appointment Type_Resp Sleep F/Up,0.0
+Appointment Type_Rheumatology Lupus F/Up,0.0
+Appointment Type_Rheumatology JOINT Derm F/Up,0.0
+Appointment Type_Rheumatology Early Arthritis New,0.0
+Appointment Type_Rheumatology Connect Tissue F/Up,0.0
+Appointment Type_Rheumatology Biologics MDT F/Up,0.0
+Appointment Type_Rheumatology Bio Grp Ed Nurse Video F/Up,0.0
+Appointment Type_Rheumatology Adolescent New,0.0
+Appointment Type_Rheumatology Adolescent F/Up,0.0
+Appointment Type_Resp Video F/Up,0.0
+Appointment Type_Resp TB Tel F/Up,0.0
+Appointment Type_Resp TB F/Up,0.0
+Appointment Type_Resp Sleep Telephone New,0.0
+Appointment Type_Resp Sleep Telephone F/up,0.0
+Appointment Type_Resp Sleep New,0.0
+Appointment Type_Ophthalmology Corneal F/Up,0.0
+Appointment Type_Ophthalmology AE New,0.0
+Physical_Site_Whipps Cross,0.0
+Appointment Type_Diabetic Psychologist F/Up,0.0
+Appointment Type_Diabetic Foot MDT F/Up,0.0
+Appointment Type_Diabetic Foot MDT New,0.0
+Appointment Type_Diabetic Insulin Pump F/Up,0.0
+Appointment Type_Diabetic Insulin Pump New,0.0
+Appointment Type_Diabetic New,0.0
+Appointment Type_Diabetic Psychiatrist F/Up,0.0
+Appointment Type_Diabetic Telephone F/Up,0.0
+Appointment Type_Dietetic Paediatric Complex Tel New,0.0
+Appointment Type_Diabetic Telephone New,0.0
+Appointment Type_Diabetic YA F/Up,0.0
+Appointment Type_Diabetic YA New,0.0
+Appointment Type_Dietetic Diabetic F/Up,0.0
+Appointment Type_Dietetic Paediatric Complex F/Up,0.0
+Appointment Type_Dietetic Paediatric Complex New,0.0
+Appointment Type_Dermatology Urgent Tel F/Up,0.0
+Appointment Type_Dermatology Urgent New,0.0
+Appointment Type_Dermatology Urgent F/Up,0.0
+Appointment Type_Dermatology Telephone F/Up,0.0
+Appointment Type_Dermatology Post Surgery F/Up,0.0
+Appointment Type_Dermatology Patch Test F/Up,0.0
+Appointment Type_Dermatology Nurse F/Up,0.0
+Appointment Type_Dermatology New,0.0
+Appointment Type_Dermatology Herbal Medicine F/Up,0.0
+Appointment Type_Dermatology Emergency F/Up,0.0
+Appointment Type_Dermatology Complex Med Tel F/Up,0.0
+Appointment Type_Dermatology Complex Med New,0.0
+Appointment Type_Dermatology Complex Med F/Up,0.0
+Appointment Type_Dermatology Biopsy F/Up,0.0
+Appointment Type_Dermatology Biologic F/Up,0.0
+Appointment Type_Critical Care Medicine Int Care New,0.0
+Appointment Type_Complimentary Therapy New,0.0
+Appointment Type_Dietetic Paediatric Complex Tel F/Up,0.0
+Appointment Type_Dietetic Paediatric Complex Video New,0.0
+Appointment Type_Endocrine Lipid New,0.0
+Appointment Type_ENT Nose Post Op F/Up,0.0
+Appointment Type_ENT Head and Neck MDT Tel F/Up,0.0
+Appointment Type_ENT Head and Neck New,0.0
+Appointment Type_ENT Head and Neck Post Op F/Up,0.0
+Appointment Type_ENT Head and Neck Tel F/Up,0.0
+Appointment Type_ENT Nose F/Up,0.0
+Appointment Type_ENT Nose New,0.0
+Appointment Type_ENT Nose Tel F/Up,0.0
+Appointment Type_Dietetic Paediatric F/Up,0.0
+Appointment Type_ENT Telephone F/Up,0.0
+Appointment Type_ENT Vertigo MDT F/Up,0.0
+Appointment Type_ENT Vertigo MDT New,0.0
+Appointment Type_ENT Voice F/Up,0.0
+Appointment Type_ENT Voice New,0.0
+Appointment Type_Endocrine F/Up,0.0
+Appointment Type_ENT Head and Neck MDT New,0.0
+Appointment Type_ENT Head and Neck F/Up,0.0
+Appointment Type_ENT F/Up,0.0
+Appointment Type_ENT Emergency New,0.0
+Appointment Type_ENT Emergency F/Up,0.0
+Appointment Type_ENT Ear Tel F/Up,0.0
+Appointment Type_ENT Ear Post Op F/Up,0.0
+Appointment Type_ENT Ear New,0.0
+Appointment Type_ENT Aural F/Up,0.0
+Appointment Type_Dietetics Oncology Telephone New,0.0
+Appointment Type_Dietetics Gastro Tel New,0.0
+Appointment Type_Dietetics Gastro New,0.0
+Appointment Type_Dietetics Gastro F/Up,0.0
+Appointment Type_Dietetics Coeliac New,0.0
+Appointment Type_Dietetics Coeliac F/Up,0.0
+Appointment Type_Dietetic Paediatric Telephone F/Up,0.0
+Appointment Type_Dietetic Paediatric New,0.0
+Appointment Type_Complimentary Therapy Group New,0.0
+Appointment Type_Complimentary Therapy Group F/Up,0.0
+Appointment Type_Colorectal Telephone F/Up,0.0
+Specialty_Paediatric Surgery,0.0
+Specialty_Paediatric Gastroenterology Service,0.0
+Specialty_Paediatric Infectious Diseases,0.0
+Specialty_Paediatric Nephrology,0.0
+Specialty_Paediatric Neurology,0.0
+Specialty_Paediatric Pain Management,0.0
+Specialty_Paediatric Rheumatology,0.0
+Specialty_Speech And Language Therapy,0.0
+Appointment Type_Colorectal Stoma Home Visit Charge New,0.0
+Specialty_Stroke Medicine,0.0
+Specialty_Transient Ischaemic Attack,0.0
+Specialty_Upper Gastrointestinal Surgery Service,0.0
+Specialty_Vascular Surgery,0.0
+Specialty_Well Babies,0.0
+Division_Core Services,0.0
+Specialty_Paediatric Epilepsy,0.0
+Specialty_Orthotics,0.0
+Specialty_Neurology,0.0
+Specialty_Neonatology,0.0
+Specialty_Medical Psychotherapy,0.0
+Specialty_Interventional Radiology,0.0
+Specialty_Intensive Care Medicine,0.0
+Specialty_Infectious Diseases,0.0
+Specialty_Gynaecological Oncology,0.0
+Specialty_Geriatric Medicine,0.0
+Specialty_General Surgery,0.0
+Specialty_Endocrinology and Diabetes,0.0
+Specialty_Dietetics,0.0
+Specialty_Dermatology,0.0
+Specialty_Community Paediatrics,0.0
+Specialty_Clinical Pharmacology,0.0
+Specialty_Breast Surgery,0.0
+Division_Unknown,0.0
+Sub-Division 1_Imaging,0.0
+Sub-Division 1_Maternity,0.0
+Appointment Type_Breast Nurse F/Up,0.0
+Appointment Type_Colorectal STT Telephone New,0.0
+Appointment Type_Colorectal F/Up,0.0
+Appointment Type_Clinical Onc GU Urology New,0.0
+Appointment Type_Clinical Onc GU Urology F/Up,0.0
+Appointment Type_Clinical Haem Thrombosis F/Up,0.0
+Appointment Type_Clinical Haem New,0.0
+Appointment Type_Clinical Haem F/Up,0.0
+Appointment Type_Clinical Haem Anticoag POCT F/Up,0.0
+Appointment Type_Cardiology Heart Failure New,0.0
+Appointment Type_Cardiology Heart Failure F/Up,0.0
+Appointment Type_Cardiology BP Monitor F/Up,0.0
+Appointment Type_Cardiology 24hr Tape F/Up,0.0
+Appointment Type_Breast Telephone F/Up,0.0
+Appointment Type_Breast Oncoplast F/Up,0.0
+Appointment Type_Breast F/Up,0.0
+Sub-Division 1_Medicine,0.0
+Appointment Type_Breast Benign Tel F/Up,0.0
+Appointment Type_Andrology Injection F/Up,0.0
+Appointment Type_Ambulatory Care Telephone New,0.0
+Appointment Type_Ambulatory Care Telephone F/Up,0.0
+Appointment Type_Ambulatory Care Results Review New,0.0
+Appointment Type_Ambulatory Care Results Review F/Up,0.0
+Administrative Category_Private Patient,0.0
+Administrative Category_NHS Patient,0.0
+Administrative Category_Category II Patient,0.0
+Administrative Category_Amenity Patient,0.0
+Sub-Division 1_Urology,0.0
+Sub-Division 1_Unknown,0.0
+Sub-Division 1_Therapies,0.0
+Sub-Division 1_Older People's Services,0.0
+Appointment Type_Endocrine Lipid F/Up,0.0
+Appointment Type_Endocrine Lipid Tel F/Up,0.0
+Appointment Type_Ophthalmology AE F/Up,0.0
+Appointment Type_MSK PT Lower Limb Group F/Up,0.0
+Appointment Type_MSK PT ESP T&O Telephone F/Up,0.0
+Appointment Type_MSK PT ESP T&O Telephone New,0.0
+Appointment Type_MSK PT F/Up,0.0
+Appointment Type_MSK PT Fitness Group F/Up,0.0
+Appointment Type_MSK PT Knee Group F/Up,0.0
+Appointment Type_MSK PT Knee Group New,0.0
+Appointment Type_MSK PT Neck Group F/Up,0.0
+Appointment Type_MSK PT Women Health Telephone F/Up,0.0
+Appointment Type_MSK PT Neurol New,0.0
+Appointment Type_MSK PT OA Knee Group F/Up,0.0
+Appointment Type_MSK PT Paed New,0.0
+Appointment Type_MSK PT Paed Video F/Up,0.0
+Appointment Type_MSK PT Telephone F/Up,0.0
+Appointment Type_MSK PT Upper Limb Group New,0.0
+Appointment Type_MSK PT ESP T&O New,0.0
+Appointment Type_MSK PT ESP Rheum Telephone New,0.0
+Appointment Type_MSK PT ESP Rheum Telephone F/Up,0.0
+Appointment Type_MSK PT Beginners Group F/Up,0.0
+Appointment Type_MSK PT ACL Group F/Up,0.0
+Appointment Type_MSK PPS Pysch Telephone New,0.0
+Appointment Type_MSK PPS Pysch Telephone F/Up,0.0
+Appointment Type_MSK PPS Pysch F/Up,0.0
+Appointment Type_MSK OT Rehab Home Visit Non Charge New,0.0
+Appointment Type_MSK OT Rehab Home Visit Non Charge F/Up,0.0
+Appointment Type_MSK OT Hand Telephone F/Up,0.0
+Appointment Type_Infectious Diseases Telephone New,0.0
+Appointment Type_Infectious Diseases Telephone F/Up,0.0
+Appointment Type_Infectious Disease New,0.0
+Appointment Type_Infectious Disease F/Up,0.0
+Appointment Type_Hepatology Urgent F/Up,0.0
+Appointment Type_Hepatology Telephone New,0.0
+Appointment Type_MSK PT Women Health New,0.0
+Appointment Type_MSK PT Women Health Telephone New,0.0
+Appointment Type_Endocrine New,0.0
+Appointment Type_Obstetrics Diabetes F/Up,0.0
+Appointment Type_Obstetrics AN Birth Options F/Up,0.0
+Appointment Type_Obstetrics Anaesthetics New,0.0
+Appointment Type_Obstetrics Antenatal Breech F/Up,0.0
+Appointment Type_Obstetrics Antenatal Breech New,0.0
+Appointment Type_Obstetrics DAU Walkin F/Up,0.0
+Appointment Type_Obstetrics DAU Walkin New,0.0
+Appointment Type_Obstetrics Endocrinology F/Up,0.0
+Appointment Type_Nephrology Telephone F/Up,0.0
+Appointment Type_Obstetrics Gestational Diabetes F/Up,0.0
+Appointment Type_Obstetrics PN Birth Reflections F/Up,0.0
+Appointment Type_Obstetrics Postnatal Gynae F/Up,0.0
+Appointment Type_Obstetrics Postnatal Gynae New,0.0
+Appointment Type_Obstetrics Postnatal New,0.0
+Appointment Type_Obstetrics VBAC New,0.0
+Appointment Type_Obstetric Telephone F/up,0.0
+Appointment Type_Obstetric Psychiatry F/up,0.0
+Appointment Type_Obstetric Postnatal Home Visit F/Up,0.0
+Appointment Type_Obstetric Diabetic Antenatal Group New,0.0
+Appointment Type_Obstetric Diabetic Antenatal F/Up,0.0
+Appointment Type_Obstetric Antenatal New,0.0
+Appointment Type_Obstetric Antenatal Joint Rheum New,0.0
+Appointment Type_Obstetric Antenatal Joint Rheum F/Up,0.0
+Appointment Type_Obstetric Antenatal Joint Haem F/Up,0.0
+Appointment Type_Obstetric Antenatal Home Visit New,0.0
+Appointment Type_Obstetric Antenatal Home Visit F/Up,0.0
+Appointment Type_Obstetric Antenatal AntiD New,0.0
+Appointment Type_Obstetric Antenatal AntiD F/Up,0.0
+Appointment Type_Neurology Video F/Up,0.0
+Appointment Type_Neurology Telephone F/Up,0.0
+Appointment Type_Neurology New,0.0
+Appointment Type_Neurology F/Up,0.0
+Appointment Type_Hepatology Telephone F/Up,0.0
+Appointment Type_Hepatology Pharmacy Tel F/Up,0.0
+Appointment Type_Hepatology Pharmacy F/Up,0.0
+Appointment Type_Geriatric Medicine Orthogeri Tel F/Up,0.0
+Appointment Type_General Surgery Vascular F/Up,0.0
+Appointment Type_General Surgery Vascular New,0.0
+Appointment Type_Geriatric Medicine F/Up,0.0
+Appointment Type_Geriatric Medicine New,0.0
+Appointment Type_Geriatric Medicine Orthogeri F/Up,0.0
+Appointment Type_Geriatric Medicine Orthogeri New,0.0
+Appointment Type_Geriatric Medicine Orthogeri Tel New,0.0
+Appointment Type_Hepatology New,0.0
+Appointment Type_Geriatric Medicine Stroke F/Up,0.0
+Appointment Type_Geriatric Medicine Stroke New,0.0
+Appointment Type_Geriatric Medicine Stroke Tel F/Up,0.0
+Appointment Type_Geriatric Medicine TIA F/Up,0.0
+Appointment Type_Geriatric Medicine TIA Tel F/Up,0.0
+Appointment Type_Geriatric Medicine TIA Tel New,0.0
+Appointment Type_General Surgery Upper GI New,0.0
+Appointment Type_General Surgery Upper GI F/Up,0.0
+Appointment Type_General Surgery New,0.0
+Appointment Type_General Surgery MDT F/Up,0.0
+Appointment Type_General Surgery F/Up,0.0
+Appointment Type_General Surgery Colorectal New,0.0
+Appointment Type_General Surgery Colorectal F/Up,0.0
+Appointment Type_Gastroenterology Telephone New,0.0
+Appointment Type_Gastroenterology Telephone F/Up,0.0
+Appointment Type_Gastroenterology New,0.0
+Appointment Type_Gastroenterology IBD Telephone F/Up,0.0
+Appointment Type_Gastroenterology IBD F/Up,0.0
+Appointment Type_Gastroenterology Endoscopy New,0.0
+Appointment Type_Gastroenterology Endoscopy F/Up,0.0
+Appointment Type_Gastroenterology BCS New,0.0
+Appointment Type_Endocrine Telephone New,0.0
+Appointment Type_Endocrine Telephone F/Up,0.0
+Appointment Type_Geriatric Medicine TIA Video New,0.0
+Appointment Type_Geriatric Medicine Tel New,0.0
+Appointment Type_Geriatric Medicine XIP Tel New,0.0
+Appointment Type_Gynae Oncology New,0.0
+Appointment Type_Hepatology Hep C Nurse New,0.0
+Appointment Type_Hepatology F/Up,0.0
+Appointment Type_Gynae Vulval New,0.0
+Appointment Type_Gynae Vulval F/Up,0.0
+Appointment Type_Gynae Telephone New,0.0
+Appointment Type_Gynae Telephone F/Up,0.0
+Appointment Type_Gynae Reproductive New,0.0
+Appointment Type_Gynae Reproductive F/Up,0.0
+Appointment Type_Gynae RMC F/Up,0.0
+Appointment Type_Gynae Pessary F/Up,0.0
+Appointment Type_Gynae Perineal F/Up,0.0
+Appointment Type_Gynae One Stop New,0.0
+Appointment Type_Gynae Oncology Telephone New,0.0
+Appointment Type_Gynae Oncology Telephone F/Up,0.0
+Appointment Type_Gynae New,0.0
+Appointment Type_Gynae Colposcopy New,0.0
+Appointment Type_Gynae Menopause New,0.0
+Appointment Type_Gynae Menopause F/Up,0.0
+Appointment Type_Gynae Infertility Scan F/Up,0.0
+Appointment Type_Gynae Hysteroscopy Telephone F/Up,0.0
+Appointment Type_Gynae Hysteroscopy New,0.0
+Appointment Type_Gynae Fibroid New,0.0
+Appointment Type_Gynae Fibroid F/Up,0.0
+Appointment Type_Gynae F/Up,0.0
+Appointment Type_Gynae Endometriosis New,0.0
+Appointment Type_Gynae Endometriosis F/Up,0.0
+Appointment Type_Gynae EPAU New,0.0
+Appointment Type_Gynae EPAU F/Up,0.0
+Appointment Type_Gynae EGU Telephone F/Up,0.0
+Appointment Type_Gynae EGU F/Up,0.0
+Commissioner Org_Southern Commissioning Group                      ,0.0
