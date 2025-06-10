@@ -17,6 +17,8 @@ Store into [BH_INFORMATION].[dbo].[WX_OP_Training_Set_Stage]
 
 */
 
+SET NOCOUNT ON;
+
 
 -- Select spells of interest
 
@@ -33,19 +35,43 @@ into #appointments
 FROM [BH_REPORTING].[main].[OPA_Daily] opa
 Where 
 	[Activity Date] > getdate()
-	and [Activity Date] < getdate() + 7
+	and [Activity Date] < getdate() + (6*7)
+	and [Attended or Did Not Attend] <> 'Cancelled'
 	--[Person Id] = '54208892'
 	--and [CDS OPA ID] = 'BR1H00698355324'
-	and opa.[Site For Reporting] = 'Whipps Cross'
+	--and opa.[Site For Reporting] = 'Whipps Cross'
 	--and [Attended or Did Not Attend Code] IN (5,6,7,3) -- Only include DNAs / Attends
 	--and Specialty = 'Ophthalmology'
 
-Drop table if exists [BH_INFORMATION].[dbo].[WX_OP_Future_Appointments]
+--Select min([Activity_Date]), max([Activity_Date]) from  #appointments
+
+
+
+
+Drop table if exists [BH_INFORMATION].[dbo].[Trust_Future_Appointments]
 
 Select * 
-into [BH_INFORMATION].[dbo].[WX_OP_Future_Appointments]
+into [BH_INFORMATION].[dbo].[Trust_Future_Appointments]
 from #appointments
-	
+
+CREATE INDEX IX_appointments_Person_Id ON [BH_INFORMATION].[dbo].[Trust_Future_Appointments] (Person_Id);
+CREATE INDEX IX_appointments_CDS_OPA_ID ON [BH_INFORMATION].[dbo].[Trust_Future_Appointments] (CDS_OPA_ID);
+
+Drop table if exists #apc_temp
+
+Select 
+	apc.[CDS APC ID],
+	apc.[Discharge Date],
+	apc.[Person ID]
+Into #apc_temp
+from [BH_REPORTING].[main].[APC_Daily] apc
+Where Exists (Select 1 from #appointments where #appointments.Person_Id = apc.[Person ID]
+	and apc.[Discharge Date] > dateadd(year,-3,getdate())
+	)	and [Last Episode Flag] = 'Y'
+
+CREATE INDEX IX_apc_Person_Id ON #apc_temp ([Person Id]);
+CREATE INDEX IX_apc_Discharge_Date ON #apc_temp ([CDS APC ID]);
+
 
 Drop table if exists #coding
 
@@ -56,6 +82,7 @@ Drop table if exists #coding
 	  ,diag.[ICD_Diagnosis_Cd]
 	  ,a.[CDS OPA ID]
 	  ,a.Person_Id
+	  ,a.Activity_Date
 	  ,CASE WHEN diag.[ICD_Diagnosis_Cd] like '*I21*'
 					or diag.[ICD_Diagnosis_Cd]  like '*I22*'
 					or diag.[ICD_Diagnosis_Cd] like '*I252*' 
@@ -247,13 +274,14 @@ Drop table if exists #coding
 	Tail.Encounter_ID
 	into #coding
     from #appointments a
-		Left Join [BH_REPORTING].[main].[APC_Daily] spell on a.Person_Id = spell.[Person Id]
-			and spell.[Discharge Date] between DATEADD(month,-24,a.Activity_Date) and a.Activity_Date
-		Left join [BH_DATAWAREHOUSE].[dbo].[CDS_APC_ICD_DIAG] diag on diag.[CDS_APC_ID] = [CDS APC ID]
-		Left join [BH_DATAWAREHOUSE].[dbo].[CDS_APC_TAIL] tail on tail.CDS_APC_ID = spell.[CDS APC ID]
-	Where [Last Episode Flag] = 'Y'
+		Left Join #apc_temp										spell	on a.Person_Id = spell.[Person Id]
+			and spell.[Discharge Date] 
+				between DATEADD(month,-24,a.Activity_Date) 
+					and a.Activity_Date
+		Left join [BH_DATAWAREHOUSE].[dbo].[CDS_APC_ICD_DIAG]	diag	on diag.[CDS_APC_ID] = spell.[CDS APC ID]
+		Left join [BH_DATAWAREHOUSE].[dbo].[CDS_APC_TAIL]		tail	on tail.CDS_APC_ID = spell.[CDS APC ID]
 
---Select * from #coding
+--Select top 100  * from #coding
 
 Drop table if exists #calcs
 
@@ -261,6 +289,7 @@ Drop table if exists #calcs
 	select 
 		[CDS_APC_ID],
 		[CDS OPA ID],
+		--Activity_Date,
 		Encounter_ID,
 		 sum(Code_Myocardial_Infarction)
 			+	sum(Code_Congestive_Heart_Failure)	
@@ -281,17 +310,24 @@ Drop table if exists #calcs
 			+	sum(Code_AIDS_HIV * 6) as Charlston_Raw
 into #calcs
 from #coding
-group by [CDS_APC_ID],Encounter_ID,[CDS OPA ID] ;
+group by [CDS_APC_ID],Encounter_ID,[CDS OPA ID];
 
---Select * from #calcs
+--Select top 20  * from #calcs
+--Select count(*) from #calcs
+
+CREATE INDEX IX_calcs_CDS_OPA_ID ON #calcs ([CDS OPA ID]);
+CREATE INDEX IX_calcs_CDS_APC_ID ON #calcs (CDS_APC_ID);
 
 
 
 Drop table if exists #historic_IP
 
--- Add on the age element tot he Charlston index
+-- Add on the age element to the Charlston index
 
-Select a.*
+Select 
+	 -- app.[CDS OPA ID] 
+	  app.Activity_Date as OP_Appointment_Date
+	  ,a.*
 	  ,apc.*
 	  ,Charlston_Raw + 
 			CASE WHEN [Age on Admission] < 50 THEN 0
@@ -300,15 +336,21 @@ Select a.*
 					WHEN  [Age on Admission]  < 80 THEN 3
 					WHEN  [Age on Admission]  > 80 THEN 4 
 				END as Charlston
-
 into #historic_IP
 from #appointments app
 	Left Join #calcs a on a.[CDS OPA ID] = app.[CDS OPA ID]
 	Left Join [BH_REPORTING].[main].[APC_Daily] apc on apc.[CDS APC ID] = a.CDS_APC_ID
 		and apc.[Last Episode Flag] = 'Y'
+Where apc.[Encounter ID] IS NOT NULL
 
+--Select  * from #historic_IP
 
-Drop table if exists [BH_INFORMATION].[dbo].[WX_OP_Future_Historic_IP];
+CREATE INDEX IX_apc_CDS_Id ON #historic_IP ([CDS APC ID]);
+CREATE INDEX IX_apc_Encounter ON #historic_IP (Encounter_ID);
+
+--select top 10 * from #historic_IP
+
+Drop table if exists [BH_INFORMATION].[dbo].[Trust_OP_Future_Historic_IP];
 
 -- Create a link between the outpatient appointment and any inpatient interaction in the last 24 months
 Select 
@@ -317,8 +359,11 @@ Select
 	  ROW_NUMBER() 
 			OVER(Partition by [CDS OPA ID]
 				ORDER BY  [Discharge Date] DESC) as n
-into [BH_INFORMATION].[dbo].[WX_OP_Future_Historic_IP]
+into [BH_INFORMATION].[dbo].[Trust_OP_Future_Historic_IP]
 From #historic_IP hist_ip
+
+
+
 
 --select * from [BH_INFORMATION].[dbo].[WX_OP_Training_Historic_IP]
 
@@ -334,45 +379,58 @@ from #historic_IP
 group by [CDS OPA ID]
 
 
-Drop table if exists [BH_INFORMATION].[dbo].[WX_OP_Future_Historic_Charlston_Score]
+Drop table if exists [BH_INFORMATION].[dbo].[Trust_OP_Future_Historic_Charlston_Score]
 
 Select * 
-INTO [BH_INFORMATION].[dbo].[WX_OP_Future_Historic_Charlston_Score]
+INTO [BH_INFORMATION].[dbo].[Trust_OP_Future_Historic_Charlston_Score]
 from #Avg_Charlston_Score
 
-
-Drop table if exists [BH_INFORMATION].[dbo].[WX_OP_Training_Future_Max_NEWS]
+Drop table if exists [BH_INFORMATION].[dbo].[Trust_OP_Future_Max_NEWS]
 
 Drop table if exists #hist_max_NEWS
 -- highest NEWS score of any inpatient spell that has occured within the last 24 months
 Select 
 	hip.[CDS OPA ID],
 	max(vital.[EWS Total]) as Max_NEWS_Last_24_Months
-into [BH_INFORMATION].[dbo].[WX_OP_Training_Future_Max_NEWS]
+into [BH_INFORMATION].[dbo].[Trust_OP_Future_Max_NEWS]
 from  #historic_IP hip
-Left join BH_INFORMATION.dbo.Vw_SBH_IP_ED_Vital_Signs_TBL vital on vital.Encounter_ID  = hip.Encounter_ID
+	Left join BH_INFORMATION.dbo.Vw_SBH_IP_ED_Vital_Signs_TBL vital on vital.Encounter_ID  = hip.Encounter_ID
 group by hip.[CDS OPA ID];
 
 
 --select * from [BH_INFORMATION].[dbo].[WX_OP_Training_Historic_Max_NEWS]
+--select count(*) from [BH_INFORMATION].[dbo].[WX_OP_Future_Historic_IP]
+
+--select top 10 * from #historic_IP
 
 drop table if exists #frailmax;
-drop table if exists [BH_INFORMATION].[dbo].WX_OP_Training_Future_Max_Frail;
+drop table if exists [BH_INFORMATION].[dbo].Trust_OP_Future_Max_Frail;
 
 --highest fraility score
 Select 
-	hip.CDS_OPA_ID,
+	hip.[CDS OPA ID] as CDS_OPA_ID,
 	MAX(CASE 
-		WHEN ISNUMERIC(CONVERT(nvarchar(12),left([EVENT_RESULT_TXT],1))) = 1 
-			THEN CONVERT(INT, left([EVENT_RESULT_TXT],1))  
+		WHEN TRY_CONVERT(INT, left([EVENT_RESULT_TXT],1)) IS NOT NULL
+			THEN TRY_CONVERT(INT, left([EVENT_RESULT_TXT],1))
 			ELSE 0 END) as Rockwood_Int_Max
-into [BH_INFORMATION].[dbo].[WX_OP_Training_Future_Max_Frail] 
-from [BH_INFORMATION].[dbo].[WX_OP_Training_Historic_IP] hip
+into [BH_INFORMATION].[dbo].[Trust_OP_Future_Max_Frail] 
+from #historic_IP hip
 Left join [BH_DATAWAREHOUSE].[dbo].[PI_CDE_CLINICAL_EVENT] ce WITH (NOLOCK) on ce.ENCNTR_ID = hip.Encounter_ID
-	and ce.[event_cd] = '487783845'
-Where  ce.[event_tag_txt] in ('1. Very fit', '2. Well', '3. Managing well', '4. Vulnerable', '5. Mildly frail'
-										, '6. Moderately frail', '7. Severely frail','8. Very severely frail', '9. Terminally ill')
-group by hip.CDS_OPA_ID;
+																				and ce.[event_cd] = '487783845'
+Where  
+	EXISTS (Select 1 from #historic_IP where #historic_IP.Encounter_ID = ce.ENCNTR_ID)
+	and ce.[event_tag_txt] in ('1. Very fit', 
+								'2. Well', 
+								'3. Managing well', 
+								'4. Vulnerable', 
+								'5. Mildly frail', 
+								'6. Moderately frail', 
+								'7. Severely frail',
+								'8. Very severely frail', 
+								'9. Terminally ill')
+group by hip.[CDS OPA ID];
+
+--- RUNNNING HERE
 
 drop table if exists #frail_last;
 
@@ -380,17 +438,18 @@ drop table if exists #frail_last;
 SELECT 
 	hip.CDS_OPA_ID,
 	ce.[CLIN_SIGNIFICANCE_DT_TM],
-	CONVERT(INT, Left([EVENT_RESULT_TXT],1)) as Rockwood_Score,
-	ROW_NUMBER() OVER(PARTITION BY Encounter_ID ORDER BY ce.[CLIN_SIGNIFICANCE_DT_TM] DESC) as rNum
+	TRY_CONVERT(INT, Left([EVENT_RESULT_TXT],1))	as Rockwood_Score,
+	ROW_NUMBER() OVER(PARTITION BY Encounter_ID 
+		ORDER BY ce.[CLIN_SIGNIFICANCE_DT_TM] DESC) as rNum
 into #frail_last
-from [BH_INFORMATION].[dbo].[WX_OP_Training_Historic_IP] hip
+from [BH_INFORMATION].[dbo].[Trust_OP_Future_Historic_IP] hip
 Left join [BH_DATAWAREHOUSE].[dbo].[PI_CDE_CLINICAL_EVENT] ce WITH (NOLOCK) on ce.ENCNTR_ID = hip.Encounter_ID
 	and ce.[event_cd] = '487783845'
 Where  ce.[event_tag_txt] in ('1. Very fit', '2. Well', '3. Managing well', '4. Vulnerable', '5. Mildly frail'
 										, '6. Moderately frail', '7. Severely frail','8. Very severely frail', '9. Terminally ill')
 
-Drop table if exists [BH_INFORMATION].[dbo].[WX_OP_Future_Historic_Last_Frail] 
-Select * into [BH_INFORMATION].[dbo].[WX_OP_Future_Historic_Last_Frail] from #frail_last
+Drop table if exists [BH_INFORMATION].[dbo].[Trust_OP_Future_Historic_Last_Frail] 
+Select * into [BH_INFORMATION].[dbo].[Trust_OP_Future_Historic_Last_Frail] from #frail_last
 
 
 
@@ -398,6 +457,7 @@ Select * into [BH_INFORMATION].[dbo].[WX_OP_Future_Historic_Last_Frail] from #fr
 --/***************HISTORIC INPATIENT DATA**********/
 
 Drop table if exists #Future_OP_Set
+Drop table if exists #Current_Training_Set
 
 SELECT 
 	app.Encounter_Id,
@@ -466,14 +526,6 @@ SELECT
       ,[Days from Booking to Appointment]
       ,[Weeks from Booking to Appointment]
       ,[Last DNA Cancel DateTime]
-	
-	-- Note that only active appointments will be included
-    --  ,[Cancellation Date]
-    --  ,[Cancellation Reason]
-    --  ,[Cancellation Days Before Appointment]
-    --  ,[Reschedule Date]
-    --  ,[Reschedule Reason]
-    --  ,[Reschedule Staff]
       ,opa.[Resident CCG]
       ,opa.[GP Code]
       ,opa.[GP Practice Code]
@@ -496,7 +548,7 @@ SELECT
       ,opa.[Patient Pathway Org Code]
       ,opa.[Commissioner Org]
       ,opa.[Commissioner Serial No]
-      ,[NHS Service Agreement No]
+      --,[NHS Service Agreement No]
       ,[Created By]
       ,[Last Updated By]
       ,[SUS Is Valid]
@@ -527,16 +579,26 @@ SELECT
 	high_NEWS.Max_NEWS_Last_24_Months,
 	max_Frail.Rockwood_Int_Max						as Highest_Rockwood_Last_24_Months
 into #Current_Training_Set
-FROM [BH_INFORMATION].[dbo].[WX_OP_Future_Appointments]   app
-	left join [BH_REPORTING].[main].[OPA_Daily]				opa							on opa.[CDS OPA ID] = app.CDS_OPA_ID
-	left join [BH_INFORMATION].[dbo].[WX_OP_Training_Historic_IP]		ld				on ld.CDS_OPA_ID = app.CDS_OPA_ID
-																								and ld.n = 1
-	Left Join [BH_INFORMATION].[dbo].[WX_OP_Training_Historic_Charlston_Score] h_c	    ON h_c.[CDS OPA ID] = app.[CDS OPA ID]
-	left join [BH_INFORMATION].[dbo].[WX_OP_Training_Historic_Max_NEWS]		high_NEWS	ON high_NEWS.[CDS OPA ID] = app.CDS_OPA_ID
-	Left join [BH_INFORMATION].[dbo].[WX_OP_Training_Historic_Max_Frail]	max_Frail	ON max_Frail.CDS_OPA_ID = app.CDS_OPA_ID;
+FROM [BH_INFORMATION].[dbo].[Trust_Future_Appointments]   								app
+	left join [BH_REPORTING].[main].[OPA_Daily]											opa			on opa.[CDS OPA ID] = app.CDS_OPA_ID
+	left join [BH_INFORMATION].[dbo].[Trust_OP_Future_Historic_IP]							ld			on ld.CDS_OPA_ID = app.CDS_OPA_ID
+																										and ld.n = 1
+	Left Join [BH_INFORMATION].[dbo].[Trust_OP_Future_Historic_Charlston_Score] 	h_c	    	ON h_c.[CDS OPA ID] = app.[CDS OPA ID]
+	left join [BH_INFORMATION].[dbo].[Trust_OP_Future_Max_NEWS]			high_NEWS	ON high_NEWS.[CDS OPA ID] = app.CDS_OPA_ID
+	Left join [BH_INFORMATION].[dbo].[Trust_OP_Future_Max_Frail]			max_Frail	ON max_Frail.CDS_OPA_ID = app.CDS_OPA_ID;
 
+--Select top 1000 Latest_IP_Enc_id from #Current_Training_Set
 
-Drop table if exists [BH_INFORMATION].[dbo].[WX_OP_Future_OP_Scores];
+CREATE INDEX IX_Current_Training_Set_Person_Id			ON #Current_Training_Set ([Person_Id]);
+CREATE INDEX IX_Current_Training_Set_CDS_OPA_ID			ON #Current_Training_Set (CDS_OPA_ID);
+CREATE INDEX IX_Current_Training_Set_Activity_Date		ON #Current_Training_Set (Activity_Date);
+CREATE INDEX IX_Current_Training_Set_MRN				ON #Current_Training_Set (MRN);
+CREATE INDEX IX_Current_Training_Set_Latest_IP_Enc_id	ON #Current_Training_Set (Latest_IP_Enc_id);
+
+Select min(Activity_Date), max(Activity_Date) from  #Current_Training_Set
+Select count(*) from #Current_Training_Set
+
+Drop table if exists [BH_INFORMATION].[dbo].[Trust_OP_Future_OP_Scores];
 
 With GAP as (
 	Select 
@@ -571,7 +633,7 @@ Select
 	SUM(CASE WHEN opa.[Attended or Did Not Attend Code] in (3,7) 
 		THEN Score  
 		else 0 end)														as DNA_Score 
-into [BH_INFORMATION].[dbo].[WX_OP_Future_OP_Scores]
+into [BH_INFORMATION].[dbo].[Trust_OP_Future_OP_Scores]
 from #Current_Training_Set ts
 Left Join [BH_REPORTING].[main].[OPA_Daily] opa on opa.[Person Id] = ts.[Person ID]
 	and opa.[Activity Date] < ts.Activity_Date
@@ -579,15 +641,15 @@ Left Join [BH_REPORTING].[main].[OPA_Daily] opa on opa.[Person Id] = ts.[Person 
 Left Join GAP on GAP.[CDS OPA ID] = opa.[CDS OPA ID]	
 Group by ts.OPA_Id
 
-Select top 10 * from [BH_INFORMATION].[dbo].[WX_OP_Future_OP_Scores] 
+--Select top 10 * from [BH_INFORMATION].[dbo].[WX_OP_Future_OP_Scores] 
 
 
-Drop table if exists [BH_INFORMATION].[dbo].[WX_OP_Future_Ambulance_Scores]
+Drop table if exists [BH_INFORMATION].[dbo].[Trust_OP_Future_Ambulance_Scores]
 
 Select 
 	ts.[CDS OPA ID] as OPA_Id,
 		sum(1/SQRT(DATEDIFF(day,ae.[Arrival Date], getdate()))) as Ambulance_Score
-into [BH_INFORMATION].[dbo].[WX_OP_Future_Ambulance_Scores]
+into [BH_INFORMATION].[dbo].[Trust_OP_Future_Ambulance_Scores]
 from #Current_Training_Set ts
 Left Join [BH_REPORTING].[main].[AE_Daily] ae on ae.[Person ID] = ts.[Person_ID]
 	and ae.[Arrival Date] >= DATEADD(year,-5,ts.Activity_Date)
@@ -597,7 +659,7 @@ Group by ts.[CDS OPA ID]
 
 
 
-Drop table if exists [BH_INFORMATION].[dbo].[WX_OP_Future_Set_Stage]	
+Drop table if exists [BH_INFORMATION].[dbo].[Trust_OP_Future_Set_Stage]	
 
 Select ts.*,
 	Ambulance_Score,
@@ -610,12 +672,14 @@ Select ts.*,
 	Hosp_Canx_Last_Five_Years,
 	Patient_Canx_Last_Five_Years,
 	op_score.Total_Appointments_Last_Five_Years
-into [BH_INFORMATION].[dbo].[WX_OP_Future_Set_Stage]
+into [BH_INFORMATION].[dbo].[Trust_OP_Future_Set_Stage]
 from #Current_Training_Set ts
-	Left Join [BH_INFORMATION].[dbo].[WX_OP_Future_OP_Scores] op_score on op_score.OPA_Id = ts.OPA_Id 
-	Left Join [BH_INFORMATION].[dbo].[WX_OP_Future_Ambulance_Scores] amb_score on amb_score.OPA_Id = ts.OPA_Id 
+	Left Join [BH_INFORMATION].[dbo].[Trust_OP_Future_OP_Scores] op_score on op_score.OPA_Id = ts.OPA_Id 
+	Left Join [BH_INFORMATION].[dbo].[Trust_OP_Future_Ambulance_Scores] amb_score on amb_score.OPA_Id = ts.OPA_Id 
 
 
+-- select top 100 * from [BH_INFORMATION].[dbo].[WX_OP_Future_Set_Stage] 
+-- Where Latest_IP_Enc_id IS NOT NULL
 
 /**************** Stage 2 of Outpatient dataset *****************/
 
@@ -642,13 +706,13 @@ Select
 	STDev(ae.[Time In Department (Mins)])	as Std_AE_Time_12Mths,
 	sum(ae.[Time In Department (Mins)])		as AE_Total_Time_12Mths
 into #Patient_History
-from [BH_INFORMATION].[dbo].[WX_OP_Future_Set_Stage] ts
+from [BH_INFORMATION].[dbo].[Trust_OP_Future_Set_Stage] ts
 	left join [BH_REPORTING].[main].[AE_Daily]						ae		on ae.[Person ID] = ts.[Person ID]
 		and ae.[Arrival Date] between DATEADD(month, -12,ts.Activity_Date) and DATEADD(day,-1,ts.Activity_Date)
 group by ts.CDS_OPA_ID;
 
-Drop table if exists [BH_INFORMATION].[dbo].[WX_OP_Future_Patient_History] 
-Select * into [BH_INFORMATION].[dbo].[WX_OP_Future_Patient_History] from #Patient_History 
+Drop table if exists [BH_INFORMATION].[dbo].[Trust_OP_Future_Patient_History] 
+Select * into [BH_INFORMATION].[dbo].[Trust_OP_Future_Patient_History] from #Patient_History 
 
 --Select * from [BH_INFORMATION].[dbo].[WX_OP_Training_Patient_History]
 
@@ -664,14 +728,14 @@ Select
 	avg(CAST([Spell LOS] as float))		as Avg_LoS_Last_12mths,
 	stdev([Spell LOS])					as StDev_LoS_12mths
 into #LoS_History
-from [BH_INFORMATION].[dbo].[WX_OP_Future_Set_Stage] ts
+from [BH_INFORMATION].[dbo].[Trust_OP_Future_Set_Stage] ts
 	left join [BH_REPORTING].[main].[APC_Daily]				ip		on ip.[Person ID] = ts.[Person ID]
 		and ip.[Admission Date] between DATEADD(month, -12,ts.Activity_Date) and DATEADD(day,-1,ts.Activity_Date)
 		and ip.[Last Episode Flag] = 'Y'
 group by ts.CDS_OPA_ID;
 
-Drop table if exists [BH_INFORMATION].[dbo].[WX_OP_Future_LoS_History]
-Select * into [BH_INFORMATION].[dbo].[WX_OP_Future_LoS_History] from #LoS_History
+Drop table if exists [BH_INFORMATION].[dbo].[Trust_OP_Future_LoS_History]
+Select * into [BH_INFORMATION].[dbo].[Trust_OP_Future_LoS_History] from #LoS_History
 
 --Select * from [BH_INFORMATION].[dbo].[WX_OP_Training_LoS_History]
 
@@ -686,7 +750,7 @@ SELECT DISTINCT
 	TRIM([Problem]) as p
 into #Distinct_Problems
 FROM [BH_DATAWAREHOUSE].[dbo].[PC_PROBLEMS] prob
-	Left Join [BH_INFORMATION].[dbo].[WX_OP_Future_Set_Stage] ts on ts.[Person ID] = prob.Person_Id
+	Left Join [BH_INFORMATION].[dbo].[Trust_OP_Future_Set_Stage] ts on ts.[Person ID] = prob.Person_Id
 Where 
 	prob.Status_Date <= ts.Activity_Date
 	and prob.Status_Lifecycle <> 'Canceled'
@@ -694,14 +758,17 @@ Where
 
 
 SELECT  
-      CDS_OPA_ID
-	  ,string_agg(p,', ') as Problem_List
+	CDS_OPA_ID
+	,string_agg(p,', ') as Problem_List
 into #Patient_Problems
 FROM #Distinct_Problems
 Group by  CDS_OPA_ID;
 
-Drop table if exists [BH_INFORMATION].[dbo].[WX_OP_Future_Problems]
-Select * into [BH_INFORMATION].[dbo].[WX_OP_Future_Problems] from #Patient_Problems 
+Drop table if exists [BH_INFORMATION].[dbo].[Trust_OP_Future_Problems]
+
+Select * 
+into [BH_INFORMATION].[dbo].[Trust_OP_Future_Problems] 
+from #Patient_Problems 
 
 
 -- Extract imaging activity
@@ -713,7 +780,7 @@ SELECT [MRNNumber],
 		count(im.Activity_Type) as im_counter
 into #imaging
 FROM [BH_IMAGING].[dbo].[Vw_BartsActivity] im
-	Left Join [BH_INFORMATION].[dbo].[WX_OP_Future_Set_Stage] ts on ts.MRN  = im.MRNNumber
+	Left Join [BH_INFORMATION].[dbo].[Trust_OP_Future_Set_Stage] ts on ts.MRN  = im.MRNNumber
 Where im.Status = 'Completed'
 	and im.ExamName in ('CT Chest/Abdomen/Pelvis + Contrast',
 		'CT Chest/Abdomen/Pelvis','CT Neck/Chest/Abdomen/Pelvis',
@@ -772,22 +839,54 @@ PIVOT
 		[CT Pelvis with contrast])
 ) AS PivotTable
 
-Drop table if exists [BH_INFORMATION].[dbo].[WX_OP_Future_Imaging]
-Select * into [BH_INFORMATION].[dbo].[WX_OP_Future_Imaging] from #imaging_pivot 
+Drop table if exists [BH_INFORMATION].[dbo].[Trust_OP_Future_Imaging]
+Select * into [BH_INFORMATION].[dbo].[Trust_OP_Future_Imaging] from #imaging_pivot 
 
 
 /******** Step 3 ****************/
-
-
 
 
 /*********************************/
 
 -- Main Load
 
-DROP TABLE IF EXISTS [BH_INFORMATION].[dbo].[WX_Outpatient_Future_Dataset];
+DROP TABLE IF EXISTS [BH_INFORMATION].[dbo].[Trust_Outpatient_Future_Dataset];
 
 --Select top 10 * from BH_DATAWAREHOUSE.dbo.PI_CDE_CLINICAL_EVENT 
+
+DROP TABLE IF EXISTS #Relevant_Clinical_Events
+
+SELECT 
+	ENCNTR_ID, 
+	EVENT_CD, 
+	EVENT_PERFORMED_DT_TM, 
+	EVENT_RESULT_TXT, 
+	EVENT_RESULT_NBR,
+	EVENT_END_DT_TM
+INTO #Relevant_Clinical_Events
+FROM BH_DATAWAREHOUSE.dbo.PI_CDE_CLINICAL_EVENT pce
+WHERE pce.EVENT_CD IN (
+		'219483877',
+		'219483968',
+		'6374207',
+		'6375378',
+		'6374572',
+		'6373335',
+		'6371884',
+		'6373053',
+		'219485268',
+		'6374132',
+		'6374209',
+		'71834754',
+		'71834943',
+		'6372304')
+AND EXISTS (
+    SELECT 1 FROM [BH_INFORMATION].[dbo].[Trust_OP_Future_Set_Stage] cs
+    WHERE cs.Latest_IP_Enc_id = pce.ENCNTR_ID
+);
+
+CREATE INDEX IX_Relevant_Clinical_Events ON #Relevant_Clinical_Events (ENCNTR_ID, EVENT_CD, EVENT_PERFORMED_DT_TM);
+
 
 
 With Weight_Measured as (	
@@ -797,8 +896,8 @@ With Weight_Measured as (
 			OVER(Partition by ENCNTR_ID 
 				ORDER BY EVENT_PERFORMED_DT_TM DESC) as n,
 		EVENT_RESULT_TXT
-	from BH_DATAWAREHOUSE.dbo.PI_CDE_CLINICAL_EVENT 
-		INNER JOIN [BH_INFORMATION].[dbo].[WX_OP_Future_Set_Stage] cs on cs.Latest_IP_Enc_id =  ENCNTR_ID
+	from #Relevant_Clinical_Events 
+		INNER JOIN [BH_INFORMATION].[dbo].[Trust_OP_Future_Set_Stage] cs on cs.Latest_IP_Enc_id =  ENCNTR_ID
 	Where 
 	--ENCNTR_ID = '228882523'
 	EVENT_CD = '71834943'
@@ -810,8 +909,8 @@ Height_Measured as (
 			OVER(Partition by ENCNTR_ID 
 				ORDER BY EVENT_PERFORMED_DT_TM DESC) as n,
 		EVENT_RESULT_TXT
-	from BH_DATAWAREHOUSE.dbo.PI_CDE_CLINICAL_EVENT
-		INNER JOIN [BH_INFORMATION].[dbo].[WX_OP_Future_Set_Stage] cs on cs.Latest_IP_Enc_id =  ENCNTR_ID
+	from #Relevant_Clinical_Events
+		INNER JOIN [BH_INFORMATION].[dbo].[Trust_OP_Future_Set_Stage] cs on cs.Latest_IP_Enc_id =  ENCNTR_ID
 	Where 
 		--ENCNTR_ID = '228882523'
 		EVENT_CD = '71834754'
@@ -820,11 +919,11 @@ Height_Measured as (
 Red_Blood_Count as (
 	Select ENCNTR_ID,
 		count(EVENT_PERFORMED_DT_TM) as n_red_blood
-	from BH_DATAWAREHOUSE.dbo.PI_CDE_CLINICAL_EVENT
-	 INNER JOIN [BH_INFORMATION].[dbo].[WX_OP_Future_Set_Stage] cs on cs.Latest_IP_Enc_id =  ENCNTR_ID
+	from #Relevant_Clinical_Events
+	INNER JOIN [BH_INFORMATION].[dbo].[Trust_OP_Future_Set_Stage] cs on cs.Latest_IP_Enc_id =  ENCNTR_ID
 	Where 
 		--ENCNTR_ID = '228882523'
-		EVENT_CD = '71834754'
+		EVENT_CD = '6372304'
 	group by ENCNTR_ID
 	),
 
@@ -835,8 +934,8 @@ C_reactive as (
 		ROW_NUMBER() 
 			OVER(Partition by ENCNTR_ID 
 				ORDER BY EVENT_PERFORMED_DT_TM ASC) as n
-	from BH_DATAWAREHOUSE.dbo.PI_CDE_CLINICAL_EVENT
-	INNER JOIN [BH_INFORMATION].[dbo].[WX_OP_Future_Set_Stage] cs on cs.Latest_IP_Enc_id =  ENCNTR_ID
+	from #Relevant_Clinical_Events
+	INNER JOIN [BH_INFORMATION].[dbo].[Trust_OP_Future_Set_Stage] cs on cs.Latest_IP_Enc_id =  ENCNTR_ID
 	Where --ENCNTR_ID = '228882523'
 		EVENT_CD = '6374209'
 		and EVENT_RESULT_TXT IS NOT NULL
@@ -849,8 +948,8 @@ Haemo as (
 		ROW_NUMBER() 
 			OVER(Partition by ENCNTR_ID 
 				ORDER BY EVENT_PERFORMED_DT_TM ASC) as n
-	from BH_DATAWAREHOUSE.dbo.PI_CDE_CLINICAL_EVENT
-	INNER JOIN [BH_INFORMATION].[dbo].[WX_OP_Future_Set_Stage] cs on cs.Latest_IP_Enc_id =  ENCNTR_ID
+	from #Relevant_Clinical_Events
+	INNER JOIN [BH_INFORMATION].[dbo].[Trust_OP_Future_Set_Stage] cs on cs.Latest_IP_Enc_id =  ENCNTR_ID
 	Where 
 	--ENCNTR_ID = '228882523'
 		EVENT_CD = '6374132'
@@ -864,8 +963,8 @@ Lactate as (
 		ROW_NUMBER() 
 			OVER(Partition by ENCNTR_ID 
 				ORDER BY EVENT_PERFORMED_DT_TM ASC) as n
-	from BH_DATAWAREHOUSE.dbo.PI_CDE_CLINICAL_EVENT
-	INNER JOIN [BH_INFORMATION].[dbo].[WX_OP_Future_Set_Stage] cs on cs.Latest_IP_Enc_id =  ENCNTR_ID
+	from #Relevant_Clinical_Events
+	INNER JOIN [BH_INFORMATION].[dbo].[Trust_OP_Future_Set_Stage] cs on cs.Latest_IP_Enc_id =  ENCNTR_ID
 	Where 
 		--ENCNTR_ID = '228882523'
 		EVENT_CD = '219485268'
@@ -880,8 +979,8 @@ White as (
 		ROW_NUMBER() 
 			OVER(Partition by ENCNTR_ID 
 				ORDER BY EVENT_PERFORMED_DT_TM ASC) as n
-	from BH_DATAWAREHOUSE.dbo.PI_CDE_CLINICAL_EVENT
-	INNER JOIN [BH_INFORMATION].[dbo].[WX_OP_Future_Set_Stage] cs on cs.Latest_IP_Enc_id =  ENCNTR_ID
+	from #Relevant_Clinical_Events
+	INNER JOIN [BH_INFORMATION].[dbo].[Trust_OP_Future_Set_Stage] cs on cs.Latest_IP_Enc_id =  ENCNTR_ID
 	Where 
 		--ENCNTR_ID = '228882523'
 		EVENT_CD = '6373053'
@@ -895,8 +994,8 @@ Alanine as (
 		ROW_NUMBER() 
 			OVER(Partition by ENCNTR_ID 
 				ORDER BY EVENT_PERFORMED_DT_TM ASC) as n
-	from BH_DATAWAREHOUSE.dbo.PI_CDE_CLINICAL_EVENT
-	INNER JOIN [BH_INFORMATION].[dbo].[WX_OP_Future_Set_Stage] cs on cs.Latest_IP_Enc_id =  ENCNTR_ID
+	from #Relevant_Clinical_Events
+	INNER JOIN [BH_INFORMATION].[dbo].[Trust_OP_Future_Set_Stage] cs on cs.Latest_IP_Enc_id =  ENCNTR_ID
 	Where 
 		--ENCNTR_ID = '228882523'
 		EVENT_CD = '6371884'
@@ -910,8 +1009,8 @@ Trop as (
 		ROW_NUMBER() 
 			OVER(Partition by ENCNTR_ID 
 				ORDER BY EVENT_PERFORMED_DT_TM ASC) as n
-	from BH_DATAWAREHOUSE.dbo.PI_CDE_CLINICAL_EVENT
-	INNER JOIN [BH_INFORMATION].[dbo].[WX_OP_Future_Set_Stage] cs on cs.Latest_IP_Enc_id =  ENCNTR_ID
+	from #Relevant_Clinical_Events
+	INNER JOIN [BH_INFORMATION].[dbo].[Trust_OP_Future_Set_Stage] cs on cs.Latest_IP_Enc_id =  ENCNTR_ID
 	Where --ENCNTR_ID = '228882523'
 		EVENT_CD = '6373335'
 		and EVENT_RESULT_TXT IS NOT NULL
@@ -924,8 +1023,8 @@ Urea as (
 		ROW_NUMBER() 
 			OVER(Partition by ENCNTR_ID 
 				ORDER BY EVENT_PERFORMED_DT_TM ASC) as n
-	from BH_DATAWAREHOUSE.dbo.PI_CDE_CLINICAL_EVENT
-	INNER JOIN [BH_INFORMATION].[dbo].[WX_OP_Future_Set_Stage] cs on cs.Latest_IP_Enc_id =  ENCNTR_ID
+	from #Relevant_Clinical_Events
+	INNER JOIN [BH_INFORMATION].[dbo].[Trust_OP_Future_Set_Stage] cs on cs.Latest_IP_Enc_id =  ENCNTR_ID
 	Where --ENCNTR_ID = '228882523'
 		EVENT_CD = '6374572'
 		and EVENT_RESULT_TXT IS NOT NULL
@@ -938,8 +1037,8 @@ Creatinine as (
 		ROW_NUMBER() 
 			OVER(Partition by ENCNTR_ID 
 				ORDER BY EVENT_PERFORMED_DT_TM ASC) as n
-	from BH_DATAWAREHOUSE.dbo.PI_CDE_CLINICAL_EVENT
-	INNER JOIN [BH_INFORMATION].[dbo].[WX_OP_Future_Set_Stage] cs on cs.Latest_IP_Enc_id =  ENCNTR_ID
+	from #Relevant_Clinical_Events
+	INNER JOIN [BH_INFORMATION].[dbo].[Trust_OP_Future_Set_Stage] cs on cs.Latest_IP_Enc_id =  ENCNTR_ID
 	Where --ENCNTR_ID = '228882523'
 		EVENT_CD = '6375378'
 		and EVENT_RESULT_TXT IS NOT NULL
@@ -953,8 +1052,8 @@ eGFR as (
 		ROW_NUMBER() 
 			OVER(Partition by ENCNTR_ID 
 				ORDER BY EVENT_PERFORMED_DT_TM ASC) as n
-	from BH_DATAWAREHOUSE.dbo.PI_CDE_CLINICAL_EVENT
-	INNER JOIN [BH_INFORMATION].[dbo].[WX_OP_Future_Set_Stage] cs on cs.Latest_IP_Enc_id =  ENCNTR_ID
+	from #Relevant_Clinical_Events
+	INNER JOIN [BH_INFORMATION].[dbo].[Trust_OP_Future_Set_Stage] cs on cs.Latest_IP_Enc_id =  ENCNTR_ID
 	Where --ENCNTR_ID = '228882523'
 		EVENT_CD = '6374207'
 		and EVENT_RESULT_TXT IS NOT NULL
@@ -972,13 +1071,14 @@ HbA1c as (
 			OVER(Partition by op.OPA_Id
 				ORDER BY EVENT_PERFORMED_DT_TM DESC) as n
 	from BH_DATAWAREHOUSE.dbo.PI_CDE_CLINICAL_EVENT ev
-		Left Join [BH_INFORMATION].[dbo].[WX_OP_Future_Set_Stage] op	on op.Latest_IP_Enc_id = ev.ENCNTR_ID
-		Left Join  [BH_REPORTING].[main].[APC_Daily] apc			on apc.[Person ID] = ev.PERSON_ID
+		Left Join [BH_INFORMATION].[dbo].[Trust_OP_Future_Set_Stage] op	on op.Latest_IP_Enc_id = ev.ENCNTR_ID
+		Left Join  [BH_REPORTING].[main].[APC_Daily] apc				on apc.[Person ID] = ev.PERSON_ID
 			and apc.[Last Episode Indicator] = 1
 			--and CAST(apc.[Discharge Date] as DATE) < getdate()
-			and CAST(apc.[Discharge Date] as DATE) < DATEADD(month,-24,op.[Activity Date])
+			and CAST(apc.[Discharge Date] as DATE) > DATEADD(month,-24,op.[Activity Date])
+			and CAST(apc.[Discharge Date] as DATE) < op.[Activity Date]
 	Where --PERSON_ID = '47013595'
-		EXISTS (Select 1 from [BH_INFORMATION].[dbo].[WX_OP_Future_Set_Stage] op where op.Person_Id = ev.Person_Id) 
+		EXISTS (Select 1 from [BH_INFORMATION].[dbo].[Trust_OP_Future_Set_Stage] op where op.Person_Id = ev.Person_Id) 
 		and EVENT_CD = '65282299' 
 		and EVENT_RESULT_TXT IS NOT NULL
 		and EVENT_END_DT_TM between DATEADD(Month,-6,apc.[Admission Date]) and COALESCE(apc.[Discharge Date], getdate())
@@ -1065,8 +1165,8 @@ POCT_02 as (
 		ROW_NUMBER() 
 			OVER(Partition by ENCNTR_ID 
 				ORDER BY EVENT_PERFORMED_DT_TM ASC) as n
-	from BH_DATAWAREHOUSE.dbo.PI_CDE_CLINICAL_EVENT
-	INNER JOIN [BH_INFORMATION].[dbo].[WX_OP_Future_Set_Stage] cs on cs.Latest_IP_Enc_id =  ENCNTR_ID
+	from #Relevant_Clinical_Events
+	INNER JOIN [BH_INFORMATION].[dbo].[Trust_OP_Future_Set_Stage] cs on cs.Latest_IP_Enc_id =  ENCNTR_ID
 	Where --ENCNTR_ID = '228882523'
 		EVENT_CD = '219483968'
 		and EVENT_RESULT_TXT IS NOT NULL
@@ -1079,8 +1179,8 @@ POCT_C02 as (
 		ROW_NUMBER() 
 			OVER(Partition by ENCNTR_ID 
 				ORDER BY EVENT_PERFORMED_DT_TM ASC) as n
-	from BH_DATAWAREHOUSE.dbo.PI_CDE_CLINICAL_EVENT
-	INNER JOIN [BH_INFORMATION].[dbo].[WX_OP_Future_Set_Stage] cs on cs.Latest_IP_Enc_id =  ENCNTR_ID
+	from #Relevant_Clinical_Events
+	INNER JOIN [BH_INFORMATION].[dbo].[Trust_OP_Future_Set_Stage] cs on cs.Latest_IP_Enc_id =  ENCNTR_ID
 	Where --ENCNTR_ID = '228882523'
 		EVENT_CD = '219483877'
 		and EVENT_RESULT_TXT IS NOT NULL
@@ -1093,9 +1193,8 @@ Antibiotics as (
 		min([Order DateTime]) as Ordered_DateTm,
 		count([Order]) as n
 	from [BH_REPORTING].[EPMA].[Medication_Orders] mo
-	INNER JOIN [BH_INFORMATION].[dbo].[WX_OP_Future_Set_Stage] cs on cs.Latest_IP_Enc_id =  mo.[Encounter Id]
+	INNER JOIN [BH_INFORMATION].[dbo].[Trust_OP_Future_Set_Stage] cs on cs.Latest_IP_Enc_id =  mo.[Encounter Id]
 	Where 
-		--[Encounter Id] = '228882523'
 		[Order Catalog] in ('trimethoprim','avibactam-ceftazidime','vancomycin',
 									'moxifloxacin','levofloxacin','amphotericin B liposomal','cefalexin',
 									'pyrazinamide','ceftriaxone','tenofovir','rifaximin','gentamicin','micafungin',
@@ -1120,7 +1219,7 @@ Aspirin as (
 		mo.[Encounter Id],
 		count([Order]) as n
 	from [BH_REPORTING].[EPMA].[Medication_Orders] mo
-	INNER JOIN [BH_INFORMATION].[dbo].[WX_OP_Future_Set_Stage] cs on cs.Latest_IP_Enc_id =  mo.[Encounter Id]
+	INNER JOIN [BH_INFORMATION].[dbo].[Trust_OP_Future_Set_Stage] cs on cs.Latest_IP_Enc_id =  mo.[Encounter Id]
 	Where [Order] = 'aspirin'
 		--and [Encounter Id] = '228882523'
 	Group by mo.[Encounter Id]
@@ -1134,14 +1233,13 @@ Analgesics as (
 		min([Order DateTime]) as Ordered_DateTm,
 		count([Order]) as n
 	from [BH_REPORTING].[EPMA].[Medication_Orders] mo
-	INNER JOIN [BH_INFORMATION].[dbo].[WX_OP_Future_Set_Stage] cs on cs.Latest_IP_Enc_id =  mo.[Encounter Id]
+	INNER JOIN [BH_INFORMATION].[dbo].[Trust_OP_Future_Set_Stage] cs on cs.Latest_IP_Enc_id =  mo.[Encounter Id]
 	Where 
 		--	
 		[Order] in ('acetaminophe','aspirin','ibuprofen','naproxen','diclofenac',
 			'ketorolac','celecoxib','meloxicam','salicylates','codeine','tramadol',
 			'morphine','oxycodone','hydrocodone','fentanyl','hydromorphone','methadone',
 			'choline salicylate','magnesium salicylate','paracetamol')
-		and mo.[Encounter Id] = '221281510'	
 		and [Route of Administration] IS NOT NULL
 	group by mo.[Encounter Id], [Route of Administration]
 	),
@@ -1152,7 +1250,7 @@ Diuretics as (
 		min([Order DateTime]) as Ordered_DateTm,
 		count([Order]) as n
 	from [BH_REPORTING].[EPMA].[Medication_Orders] mo
-	INNER JOIN [BH_INFORMATION].[dbo].[WX_OP_Future_Set_Stage] cs on cs.Latest_IP_Enc_id =  mo.[Encounter Id]
+	INNER JOIN [BH_INFORMATION].[dbo].[Trust_OP_Future_Set_Stage] cs on cs.Latest_IP_Enc_id =  mo.[Encounter Id]
 	Where 
 		--[Encounter Id] = '228882523'		
 		[Order] in ('furosemide','bumetanide','torsemide','hydrochlorothiazide',
@@ -1173,7 +1271,7 @@ Prescribed as (
 	SUM(CASE WHEN [Order] = 'rivaroxaban' THEN 1 ELSE 0 END) AS 'rivaroxaban',
 	SUM(CASE WHEN [Order] = 'dabigatran' THEN 1 ELSE 0 END) AS 'dabigatran'
   FROM [BH_REPORTING].[EPMA].[Medication_Orders] mo
-  INNER JOIN [BH_INFORMATION].[dbo].[WX_OP_Future_Set_Stage] cs on cs.Latest_IP_Enc_id =  mo.[Encounter Id]
+  INNER JOIN [BH_INFORMATION].[dbo].[Trust_OP_Future_Set_Stage] cs on cs.Latest_IP_Enc_id =  mo.[Encounter Id]
   Where [order] in ('aspirin','clopidogrel',
 					'ticagrelor','atorvastatin',
 					'apixaban','rivaroxaban','dabigatran')
@@ -1186,7 +1284,7 @@ Max_Vitals as (
 		 max(a.[Temperature Tympanic])	as Max_Temp,
 		max(a.[Oxygen Flow Rate])		as Max_O2_Flow 
 	FROM [BH_INFORMATION].[dbo].[Vw_SBH_IP_ED_Vital_Signs_TBL] a
-	INNER JOIN [BH_INFORMATION].[dbo].[WX_OP_Future_Set_Stage] cs on cs.Latest_IP_Enc_id =  a.Encounter_ID
+	INNER JOIN [BH_INFORMATION].[dbo].[Trust_OP_Future_Set_Stage] cs on cs.Latest_IP_Enc_id =  a.Encounter_ID
 	Where --a.Encounter_ID = '228882523'
 		[EWS Status Complete Ct] = 1
 	group by a.Encounter_ID
@@ -1200,7 +1298,7 @@ Pathway as (
 			ROW_NUMBER() 
 				OVER(Partition by ts.Latest_IP_Enc_id
 					ORDER BY ctr.[Discharge Date] DESC) as n
-	from [BH_INFORMATION].[dbo].[WX_OP_Future_Set_Stage] ts
+	from [BH_INFORMATION].[dbo].[Trust_OP_Future_Set_Stage] ts
 	left Join [BH_INFORMATION].[dbo].[CRITERIA_TO_RESIDE_ADS_LATEST_METRICS] ctr	
 		on ctr.MRN = ts.MRN
 			and ctr.[Discharge Date] < ts.[Activity Date]
@@ -1209,12 +1307,11 @@ Where [Pathway when discharged] <> ''),
 Avg_Delay as (
 	Select ctr.MRN,
 		Avg([Total days the patient DID NOT meet the criteria to reside and not discharged]) as Avg_Delay
-	from [BH_INFORMATION].[dbo].[WX_OP_Future_Set_Stage] ts
+	from [BH_INFORMATION].[dbo].[Trust_OP_Future_Set_Stage] ts
 	left Join [BH_INFORMATION].[dbo].[CRITERIA_TO_RESIDE_ADS_LATEST_METRICS] ctr	
 		on ctr.MRN = ts.MRN
 			and ctr.[Discharge Date] < ts.[Activity Date]
 	Group by ctr.MRN)
-
 Select 
 	ts.OPA_ID as CDS_OPA_ID,
 	ts.[Person ID],
@@ -1316,7 +1413,7 @@ Select
       ,ts.[Patient Pathway Org Code]
       ,ts.[Commissioner Org]
       ,ts.[Commissioner Serial No]
-      ,[NHS Service Agreement No]
+     -- ,[NHS Service Agreement No]
       ,[Created By]
       ,[Last Updated By]
       ,[SUS Is Valid]
@@ -1421,7 +1518,7 @@ Select
 	pres.rivaroxaban,
 	pres.ticagrelor,
 
-	'>>>>>>>>>> Imaging >>>>>>>>>'					as '>>>>>>>>>> Imaging >>>>>>>>>',
+	'>>>>>>>>>> Imaging >>>>>>>>>'	as '>>>>>>>>>> Imaging >>>>>>>>>',
 
 	im.*,
 
@@ -1437,8 +1534,8 @@ Select
 	pw.Delay_Days					as Latest_Discharge_Delay_Days,
 	ad.Avg_Delay,	
 	1								as Counter_Flag
-into [BH_INFORMATION].[dbo].[WX_Outpatient_Future_Dataset]
-from [BH_INFORMATION].[dbo].[WX_OP_Training_Set_Stage] ts
+into [BH_INFORMATION].[dbo].[Trust_Outpatient_Future_Dataset]
+from [BH_INFORMATION].[dbo].[Trust_OP_Future_Set_Stage] ts
 	Left Join [BH_REPORTING].[main].[PMI]								pmi			on pmi.[Person Id]			= ts.[Person ID]
 	left Join [BH_REFERENCE].[dbo].[LKP_Postcode_IMD_2019_Deciles]		grid		on grid.[Postcode Varchar]	= pmi.PostCode
 	left Join Weight_Measured											wm			on wm.ENCNTR_ID				= ts.Latest_IP_Enc_id
@@ -1449,9 +1546,9 @@ from [BH_INFORMATION].[dbo].[WX_OP_Training_Set_Stage] ts
 	Left join Red_Blood_Count											rb			on rb.ENCNTR_ID				= ts.Latest_IP_Enc_id
 	Left join [BH_REPORTING].[main].[APC_Daily]							ip			on ip.[Encounter ID]		= ts.Latest_IP_Enc_id
 																						and ip.[Last Episode Flag] = 'Y'
-	Left Join [BH_INFORMATION].[dbo].[WX_OP_Training_Patient_History]	ph			on ph.CDS_OPA_ID			= ts.[CDS OPA ID]
-	Left Join [BH_INFORMATION].[dbo].[WX_OP_Training_LoS_History]		lh			on lh.CDS_OPA_ID			= ts.CDS_OPA_ID
-	Left Join [BH_INFORMATION].[dbo].[WX_OP_Training_Problems] 			pp			on pp.CDS_OPA_ID			= ts.[CDS OPA ID]
+	Left Join [BH_INFORMATION].[dbo].[Trust_OP_Future_Patient_History]		ph			on ph.CDS_OPA_ID			= ts.[CDS OPA ID]
+	Left Join [BH_INFORMATION].[dbo].[Trust_OP_Future_LoS_History]			lh			on lh.CDS_OPA_ID			= ts.CDS_OPA_ID
+	Left Join [BH_INFORMATION].[dbo].[Trust_OP_Future_Problems] 			pp			on pp.CDS_OPA_ID			= ts.[CDS OPA ID]
 	Left Join C_reactive												cr			on cr.ENCNTR_ID				= ts.Latest_IP_Enc_id
 																						and cr.n = 1
 	Left Join Haemo																	on Haemo.ENCNTR_ID			= ts.Latest_IP_Enc_id
@@ -1491,16 +1588,38 @@ from [BH_INFORMATION].[dbo].[WX_OP_Training_Set_Stage] ts
 	Left Join Analgesics													ianalgesics	on ianalgesics.[Encounter Id] = ts.Latest_IP_Enc_id
 																						and ianalgesics.[Route of Administration] = 'intraVENOUS' 
 	Left Join Diuretics																on Diuretics.[Encounter Id] = ts.Latest_IP_Enc_id
-	Left Join Prescribed													pres	on pres.[Encounter Id] = ts.Latest_IP_Enc_id
-	Left Join [BH_INFORMATION].[dbo].[WX_OP_Future_Imaging]					im		on im.OPA_ID = ts.Latest_IP_Enc_id
-	Left Join Max_Vitals													mv		on mv.Encounter_ID = ts.Latest_IP_Enc_id
-	Left Join [BH_INFORMATION].[dbo].[WX_IP_Training_Latest_Blood_Culture]	lbc		on lbc.[Encounter ID] = ts.Latest_IP_Enc_id
-	Left Join [BH_INFORMATION].[dbo].[WX_IP_Training_Latest_Urea_Culture]	luc		on luc.[Encounter ID]	= ts.Latest_IP_Enc_id
-	Left Join Pathway														pw		on pw.Latest_IP_Enc_id = ts.Latest_IP_Enc_id
+	Left Join Prescribed													pres	on pres.[Encounter Id] 		= ts.Latest_IP_Enc_id
+	Left Join [BH_INFORMATION].[dbo].[Trust_OP_Future_Imaging]					im		on im.OPA_ID 				= ts.CDS_OPA_ID
+	Left Join Max_Vitals													mv		on mv.Encounter_ID 			= ts.Latest_IP_Enc_id
+	Left Join [BH_INFORMATION].[dbo].[WX_IP_Training_Latest_Blood_Culture]	lbc		on lbc.[Encounter ID] 		= ts.Latest_IP_Enc_id --needs creating for the future dataset
+	Left Join [BH_INFORMATION].[dbo].[WX_IP_Training_Latest_Urea_Culture]	luc		on luc.[Encounter ID]		= ts.Latest_IP_Enc_id --needs creating for the future dataset
+	Left Join Pathway														pw		on pw.Latest_IP_Enc_id		= ts.Latest_IP_Enc_id
 																						and pw.n=1
 	Left Join Avg_Delay														ad		on ad.MRN = ts.MRN
 --Where ts.[Encounter ID] = '221281510'
 
 
-Select top 10 * from [BH_INFORMATION].[dbo].[WX_OP_Future_Imaging]	
-select top 10 * from [BH_REPORTING].[main].[PMI]
+--Select top 10 * from [BH_INFORMATION].[dbo].[WX_OP_Future_Imaging]	
+-- select top 10 * from [BH_REPORTING].[main].[PMI]
+-- Select  count(*) from  [BH_INFORMATION].[dbo].[WX_Outpatient_Future_Dataset]
+
+-- Select min([Activity_Date]), max([Activity_Date]) from [BH_INFORMATION].[dbo].[WX_Outpatient_Future_Dataset]
+-- Select min([Activity_Date]), max([Activity_Date]) from [BH_INFORMATION].[dbo].[WX_OP_Future_Set_Stage]
+
+-- Select Problem_List from [BH_INFORMATION].[dbo].[WX_Outpatient_Future_Dataset] 
+-- Where Problem_List is not null
+--select Reporting_Site, count(*) from [BH_INFORMATION].[dbo].[Trust_Outpatient_Future_Dataset] Group by Reporting_Site
+
+
+
+--Select top 100 * from [BH_INFORMATION].[dbo].[WX_Outpatient_Future_Dataset] where Latest_IP_Enc_id is not null 
+
+--Select top 100 * from [BH_INFORMATION].[dbo].[WX_Outpatient_Future_Dataset]
+--Select top 10 * from [BH_REPORTING].[main].[PMI]
+--Date of Death - Traced
+--NULL
+
+
+Select top 10 * from [BH_INFORMATION].[dbo].[WX_Outpatient_Future_Dataset]
+
+
