@@ -48,14 +48,14 @@ Where
 
 
 
-Drop table if exists [BH_INFORMATION].[dbo].[Trust_Future_Appointments]
+Drop table if exists [BH_INFORMATION].[dbo].[Trust_OP_Future_Appointments]
 
 Select * 
-into [BH_INFORMATION].[dbo].[Trust_Future_Appointments]
+into [BH_INFORMATION].[dbo].[Trust_OP_Future_Appointments]
 from #appointments
 
-CREATE INDEX IX_appointments_Person_Id ON [BH_INFORMATION].[dbo].[Trust_Future_Appointments] (Person_Id);
-CREATE INDEX IX_appointments_CDS_OPA_ID ON [BH_INFORMATION].[dbo].[Trust_Future_Appointments] (CDS_OPA_ID);
+CREATE INDEX IX_appointments_Person_Id ON [BH_INFORMATION].[dbo].[Trust_OP_Future_Appointments] (Person_Id);
+CREATE INDEX IX_appointments_CDS_OPA_ID ON [BH_INFORMATION].[dbo].[Trust_OP_Future_Appointments] (CDS_OPA_ID);
 
 Drop table if exists #apc_temp
 
@@ -291,23 +291,23 @@ Drop table if exists #calcs
 		[CDS OPA ID],
 		--Activity_Date,
 		Encounter_ID,
-		 sum(Code_Myocardial_Infarction)
-			+	sum(Code_Congestive_Heart_Failure)	
-			+	sum(Code_Peripheral_Vascular_Disease)	
-			+	sum(Code_Cerebrovascular_Disease)	
-			+	sum(Code_Dementia)	
-			+	sum(Code_Chronic_Pulmonary_Disease)	
-			+	sum(Code_Rheumatic_Disease)	
-			+	sum(Code_Peptic_Ulcer_Disease)	
-			+	sum(Code_Mild_Liver_Disease)	
-			+	sum(Code_Diabetes_Without_Chronic_Complication)	
-			+	sum(Code_Diabetes_With_Chronic_Complication * 2)	
-			+	sum(Code_Hemiplegia_Or_Paraplegia * 2)	
-			+	sum(Code_Renal_Disease * 2)	
-			+	sum(Code_Any_Malignancy_Except_Malignant_Neoplasm_Of_Skin * 2)	
-			+	sum(Code_Moderate_or_Severe_Liver_Disease * 3)	
-			+	sum(Code_Metastatic_Solid_Tumour * 6)	
-			+	sum(Code_AIDS_HIV * 6) as Charlston_Raw
+		 max(Code_Myocardial_Infarction)
+			+	max(Code_Congestive_Heart_Failure)	
+			+	max(Code_Peripheral_Vascular_Disease)	
+			+	max(Code_Cerebrovascular_Disease)	
+			+	max(Code_Dementia)	
+			+	max(Code_Chronic_Pulmonary_Disease)	
+			+	max(Code_Rheumatic_Disease)	
+			+	max(Code_Peptic_Ulcer_Disease)	
+			+	max(Code_Mild_Liver_Disease)	
+			+	max(Code_Diabetes_Without_Chronic_Complication)	
+			+	max(Code_Diabetes_With_Chronic_Complication * 2)	
+			+	max(Code_Hemiplegia_Or_Paraplegia * 2)	
+			+	max(Code_Renal_Disease * 2)	
+			+	max(Code_Any_Malignancy_Except_Malignant_Neoplasm_Of_Skin * 2)	
+			+	max(Code_Moderate_or_Severe_Liver_Disease * 3)	
+			+	max(Code_Metastatic_Solid_Tumour * 6)	
+			+	max(Code_AIDS_HIV * 6) as Charlston_Raw
 into #calcs
 from #coding
 group by [CDS_APC_ID],Encounter_ID,[CDS OPA ID];
@@ -334,7 +334,7 @@ Select
 					WHEN  [Age on Admission]  < 60 THEN 1
 					WHEN  [Age on Admission]  < 70 THEN 2
 					WHEN  [Age on Admission]  < 80 THEN 3
-					WHEN  [Age on Admission]  > 80 THEN 4 
+					WHEN  [Age on Admission]  >= 80 THEN 4 
 				END as Charlston
 into #historic_IP
 from #appointments app
@@ -412,7 +412,7 @@ Select
 	MAX(CASE 
 		WHEN TRY_CONVERT(INT, left([EVENT_RESULT_TXT],1)) IS NOT NULL
 			THEN TRY_CONVERT(INT, left([EVENT_RESULT_TXT],1))
-			ELSE 0 END) as Rockwood_Int_Max
+			ELSE NULL END) as Rockwood_Int_Max
 into [BH_INFORMATION].[dbo].[Trust_OP_Future_Max_Frail] 
 from #historic_IP hip
 Left join [BH_DATAWAREHOUSE].[dbo].[PI_CDE_CLINICAL_EVENT] ce WITH (NOLOCK) on ce.ENCNTR_ID = hip.Encounter_ID
@@ -579,13 +579,13 @@ SELECT
 	high_NEWS.Max_NEWS_Last_24_Months,
 	max_Frail.Rockwood_Int_Max						as Highest_Rockwood_Last_24_Months
 into #Current_Training_Set
-FROM [BH_INFORMATION].[dbo].[Trust_Future_Appointments]   								app
-	left join [BH_REPORTING].[main].[OPA_Daily]											opa			on opa.[CDS OPA ID] = app.CDS_OPA_ID
-	left join [BH_INFORMATION].[dbo].[Trust_OP_Future_Historic_IP]							ld			on ld.CDS_OPA_ID = app.CDS_OPA_ID
+FROM [BH_INFORMATION].[dbo].[Trust_OP_Future_Appointments]   						app
+	left join [BH_REPORTING].[main].[OPA_Daily]										opa			on opa.[CDS OPA ID] = app.CDS_OPA_ID
+	left join [BH_INFORMATION].[dbo].[Trust_OP_Future_Historic_IP]					ld			on ld.CDS_OPA_ID = app.CDS_OPA_ID
 																										and ld.n = 1
 	Left Join [BH_INFORMATION].[dbo].[Trust_OP_Future_Historic_Charlston_Score] 	h_c	    	ON h_c.[CDS OPA ID] = app.[CDS OPA ID]
-	left join [BH_INFORMATION].[dbo].[Trust_OP_Future_Max_NEWS]			high_NEWS	ON high_NEWS.[CDS OPA ID] = app.CDS_OPA_ID
-	Left join [BH_INFORMATION].[dbo].[Trust_OP_Future_Max_Frail]			max_Frail	ON max_Frail.CDS_OPA_ID = app.CDS_OPA_ID;
+	left join [BH_INFORMATION].[dbo].[Trust_OP_Future_Max_NEWS]						high_NEWS	ON high_NEWS.[CDS OPA ID] = app.CDS_OPA_ID
+	Left join [BH_INFORMATION].[dbo].[Trust_OP_Future_Max_Frail]					max_Frail	ON max_Frail.CDS_OPA_ID = app.CDS_OPA_ID;
 
 --Select top 1000 Latest_IP_Enc_id from #Current_Training_Set
 
@@ -600,46 +600,35 @@ Select count(*) from #Current_Training_Set
 
 Drop table if exists [BH_INFORMATION].[dbo].[Trust_OP_Future_OP_Scores];
 
-With GAP as (
-	Select 
-	opa.[CDS OPA ID],
-	opa.[activity date],
-	DATEDIFF(day,opa.[Activity Date], 
-		getdate()) as Days_Between_Appointment_and_Today,
-	1/SQRT(DATEDIFF(day,opa.[Activity Date], getdate())) as Score
-	from [BH_REPORTING].[main].[OPA_Daily] opa
-	Where EXISTS (Select [Person Id] from #Current_Training_Set ts where ts.[Person Id] = opa.[Person Id])
-		and opa.[Activity Date] < getdate()-1
-		and opa.[Activity Date] >= DATEADD(year,-5,getdate())
-		and opa.[Attended or Did Not Attend Code] in (2,3,4,5,6,7)
-		and opa.[Site For Reporting] = 'Whipps Cross'
-	)
-Select 
-	ts.OPA_Id,
+Select ts.OPA_Id,
 	count(opa.[Attended or Did Not Attend Code])									as Total_Appointments_Last_Five_Years,
-	SUM(CASE WHEN opa.[Attended or Did Not Attend Code] = 2 THEN 1 else 0 end) 		as Patient_Canx_Last_Five_Years,
-	SUM(CASE WHEN opa.[Attended or Did Not Attend Code] = 4 THEN 1 else 0 end) 		as Hosp_Canx_Last_Five_Years,
+
+	SUM(CASE WHEN opa.[Attended or Did Not Attend Code] = 2 THEN 1 else 0 end)		as Patient_Canx_Last_Five_Years,
+	SUM(CASE WHEN opa.[Attended or Did Not Attend Code] = 4 THEN 1 else 0 end)		as Hosp_Canx_Last_Five_Years,
 	SUM(CASE WHEN opa.[Attended or Did Not Attend Code] in (5,6) THEN 1 else 0 end) as Attend_Last_Five_Years,
 	SUM(CASE WHEN opa.[Attended or Did Not Attend Code] in (3,7) THEN 1 else 0 end) as DNA_Last_Five_Years,
+
 	SUM(CASE WHEN opa.[Attended or Did Not Attend Code] = 2 
-		THEN Score  
+		THEN 1/SQRT(DATEDIFF(day,opa.[Activity Date], ts.Activity_Date)+1) 
 		else 0 end)														as Patient_Canx_Score,
 	SUM(CASE WHEN opa.[Attended or Did Not Attend Code] = 4 
-		THEN Score  
+		THEN 1/SQRT(DATEDIFF(day,opa.[Activity Date], ts.Activity_Date)+1) 
 		else 0 end)														as Hosp_Canx_Score,
 	SUM(CASE WHEN opa.[Attended or Did Not Attend Code]  in (5,6) 
-		THEN Score  
+		THEN 1/SQRT(DATEDIFF(day,opa.[Activity Date], ts.Activity_Date)+1) 
 		else 0 end)														as Attend_Score,
 	SUM(CASE WHEN opa.[Attended or Did Not Attend Code] in (3,7) 
-		THEN Score  
-		else 0 end)														as DNA_Score 
+		THEN 1/SQRT(DATEDIFF(day,opa.[Activity Date], ts.Activity_Date)+1) 
+		else 0 end)														as DNA_Score
 into [BH_INFORMATION].[dbo].[Trust_OP_Future_OP_Scores]
 from #Current_Training_Set ts
 Left Join [BH_REPORTING].[main].[OPA_Daily] opa on opa.[Person Id] = ts.[Person ID]
 	and opa.[Activity Date] < ts.Activity_Date
 	and opa.[Activity Date] >= DATEADD(year,-5,ts.Activity_Date)
-Left Join GAP on GAP.[CDS OPA ID] = opa.[CDS OPA ID]	
 Group by ts.OPA_Id
+
+
+
 
 --Select top 10 * from [BH_INFORMATION].[dbo].[WX_OP_Future_OP_Scores] 
 
@@ -648,7 +637,7 @@ Drop table if exists [BH_INFORMATION].[dbo].[Trust_OP_Future_Ambulance_Scores]
 
 Select 
 	ts.[CDS OPA ID] as OPA_Id,
-		sum(1/SQRT(DATEDIFF(day,ae.[Arrival Date], getdate()))) as Ambulance_Score
+		sum(1/SQRT(DATEDIFF(day,ae.[Arrival Date], ts.Activity_Date)+1.0)) as Ambulance_Score
 into [BH_INFORMATION].[dbo].[Trust_OP_Future_Ambulance_Scores]
 from #Current_Training_Set ts
 Left Join [BH_REPORTING].[main].[AE_Daily] ae on ae.[Person ID] = ts.[Person_ID]
@@ -676,6 +665,24 @@ into [BH_INFORMATION].[dbo].[Trust_OP_Future_Set_Stage]
 from #Current_Training_Set ts
 	Left Join [BH_INFORMATION].[dbo].[Trust_OP_Future_OP_Scores] op_score on op_score.OPA_Id = ts.OPA_Id 
 	Left Join [BH_INFORMATION].[dbo].[Trust_OP_Future_Ambulance_Scores] amb_score on amb_score.OPA_Id = ts.OPA_Id 
+
+
+
+Drop table if exists [BH_INFORMATION].[dbo].[WX_OP_Future_Distance_Scores]
+
+Select  
+	ts.[CDS OPA ID] as CDS_OPA_ID,
+	REPLACE(CONVERT(varchar, TRIM(cds.[Usual_Address_PostCode])),' ','') as Usual_Post_Code,
+	ROUND(SQRT(SQUARE(gg.[OSEAST1m] - ccw.[OSEAST1m])+SQUARE(gg.[OSNRTH1M] - ccw.[OSNRTH1M]))/100,0)*100 as Distance_To_Apppointment
+into [BH_INFORMATION].[dbo].[WX_OP_Future_Distance_Scores]
+FROM #Current_Training_Set ts
+Left Join [BH_DATAWAREHOUSE].[dbo].[CDS_OP_ALL] cds						on cds.[CDS_OPA_ID] = ts.[CDS OPA ID]
+left join [BH_REFERENCE].[dbo].[Lkp_Grid_All] gg		
+	on REPLACE(CONVERT(varchar, TRIM(cds.[Usual_Address_PostCode])),' ','') = REPLACE(CONVERT(varchar, TRIM(gg.PostCode_Varchar)),' ','') 
+left join [BH_INFORMATION].[LIVE\TopuriaJ].[Clinic_Coordinates] ccw		on ccw.Site_CD = CASE WHEN cds.Locn_Site_Cd = 'R8T1Q' THEN 'R1HKH'
+																								ELSE cds.Locn_Site_Cd end
+
+
 
 
 -- select top 100 * from [BH_INFORMATION].[dbo].[WX_OP_Future_Set_Stage] 
@@ -1334,6 +1341,8 @@ Select
 	pmi.[Date of Death – Discovery],
 	pmi.[NOK Relation],
 	pmi.[NOK PostCode],
+	pmi.[Mobile Telephone],
+	pmi.[Mobile Telephone – Discovery],
 	pmi.[NOK Mobile Telephone],
 	grid.[IMD Decile],
 	wm.EVENT_RESULT_TXT								as Latest_Measured_Weight_This_Spell, 
@@ -1430,7 +1439,9 @@ Select
 	DNA_Last_Five_Years,
 	Hosp_Canx_Last_Five_Years,
 	Patient_Canx_Last_Five_Years,
-	Total_Appointments_Last_Five_Years
+	Total_Appointments_Last_Five_Years,
+	ds.Distance_To_Apppointment,
+	ds.Usual_Post_Code
 	
 	,'>>>> Last Admission - Service Factors >>>>>'					as '>>>> Last Admission - Service Factors >>>>>',
 	ae.[Arrival Mode CDS],
@@ -1549,6 +1560,7 @@ from [BH_INFORMATION].[dbo].[Trust_OP_Future_Set_Stage] ts
 	Left Join [BH_INFORMATION].[dbo].[Trust_OP_Future_Patient_History]		ph			on ph.CDS_OPA_ID			= ts.[CDS OPA ID]
 	Left Join [BH_INFORMATION].[dbo].[Trust_OP_Future_LoS_History]			lh			on lh.CDS_OPA_ID			= ts.CDS_OPA_ID
 	Left Join [BH_INFORMATION].[dbo].[Trust_OP_Future_Problems] 			pp			on pp.CDS_OPA_ID			= ts.[CDS OPA ID]
+	Left Join [BH_INFORMATION].[dbo].[WX_OP_Future_Distance_Scores]	 	ds			on ds.CDS_OPA_ID				= ts.[CDS OPA ID]
 	Left Join C_reactive												cr			on cr.ENCNTR_ID				= ts.Latest_IP_Enc_id
 																						and cr.n = 1
 	Left Join Haemo																	on Haemo.ENCNTR_ID			= ts.Latest_IP_Enc_id
@@ -1620,6 +1632,6 @@ from [BH_INFORMATION].[dbo].[Trust_OP_Future_Set_Stage] ts
 --NULL
 
 
-Select top 10 * from [BH_INFORMATION].[dbo].[WX_Outpatient_Future_Dataset]
+--Select top 10 * from [BH_INFORMATION].[dbo].[WX_Outpatient_Future_Dataset]
 
 
