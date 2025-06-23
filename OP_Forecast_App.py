@@ -2,6 +2,8 @@ import streamlit as st
 import pandas as pd
 from sqlalchemy import create_engine
 import plotly.express as px
+import matplotlib
+from matplotlib.colors import to_hex
 
 st.set_page_config(page_title="Outpatient DNA Forecast", layout="wide")
 
@@ -66,7 +68,7 @@ st.markdown(
 # Database connection details
 server = '***REMOVED-SQL-SERVER***'
 database = 'BH_INFORMATION'
-table_name = 'Trust_Future_OP_Forecast'
+table_name = 'v_Combined_Future_OP_Forecast'
 
 # Construct the SQLAlchemy connection string
 connection_string = f"mssql+pyodbc://@{server}/{database}?driver=ODBC+Driver+17+for+SQL+Server&Trusted_Connection=yes"
@@ -91,9 +93,19 @@ def DNA_Risk(prob):
         return "High"
     else:
         return "Very High"
+
+def Confidence_Score_Txt(confidence):
+    if confidence < 0.5:
+        return "Low"
+    elif confidence < 0.8:
+        return "Medium"
+    elif confidence < 0.9:
+        return "High"
+    else:
+        return "Very High"
     
-def High_Risk_DNA(prob):
-    if prob > 0.8:
+def High_Risk_DNA(prob, conf):
+    if prob > 0.8 and conf > 0.8:
         return 1
     return 0
 
@@ -109,8 +121,14 @@ data = load_data()
 #st.write("Data loaded successfully!")
 
 data['Risk'] = data['DNA_Prob_Forecast'].apply(DNA_Risk)
-data['High_Risk_DNA'] = data['DNA_Prob_Forecast'].apply(High_Risk_DNA)
-data['Confidence Score'] = data['DNA_Prob_Forecast'] * 100
+data['Confidence'] = data['Confidence_Score'].apply(Confidence_Score_Txt)
+
+condition = (data['DNA_Prob_Forecast'] > 0.7) & (data['Confidence_Score'] > 0.7)
+data['High_Risk_DNA'] = condition.astype(int)
+
+#data['High_Risk_DNA'] = data['DNA_Prob_Forecast','Confidence_Score'].apply(High_Risk_DNA)
+data['Probabilty'] = data['DNA_Prob_Forecast'] * 100
+
 
 
 # Filters
@@ -156,6 +174,16 @@ selected_dna_risk = st.sidebar.selectbox("Select DNA Risk", options=["All"] + av
 if selected_dna_risk != "All":
     filtered_data = filtered_data[filtered_data['Risk'] == selected_dna_risk]
 
+
+# --- NEW: Filter for Confidence Level ---
+confidence_options = ["Low", "Medium", "High", "Very High"]
+available_confidences = [c for c in confidence_options if c in filtered_data['Confidence'].unique()]
+selected_confidence = st.sidebar.selectbox("Select Confidence Level", options=["All"] + available_confidences)
+
+if selected_confidence != "All":
+    filtered_data = filtered_data[filtered_data['Confidence'] == selected_confidence]
+# --- END of new filter ---
+
 # Date filter (from filtered data)
 min_date = pd.to_datetime(filtered_data['Activity_Date']).min()
 max_date = pd.to_datetime(filtered_data['Activity_Date']).max()
@@ -178,9 +206,9 @@ filtered_data['DNA_Forecast_Text'] = filtered_data['DNA_Forecast'].replace({1: "
 # Display filtered data
 st.write("Filtered Data Count:",
          len(filtered_data), 
-         "      |       Expected DNAs:" ,
+         "      |       Forecasted DNAs:" ,
          sum(filtered_data['DNA_Forecast']),
-         "      |       Expected DNA Rate (High Risk) %:" ,
+         "      |       DNA Rate - (High Confidence & High Risk) %:" ,
          round(sum(filtered_data['High_Risk_DNA']) / len(filtered_data) * 100, 2),
          )
 
@@ -188,30 +216,27 @@ st.write("Filtered Data Count:",
 fields_to_display = [
     'Activity_Date', 
     'MRN',
-    'Mobile_Number',
-    'GP_Record_Mobile_Number',
+    'Mobile Telephone',
     'Fin Number',
     'Specialty',  
     'Appointment Location Text', 
     'Appointment Type',
     'DNA_Forecast_Text',
-    #'DNA_Prob_Forecast',
-    'Confidence Score'
+    'Confidence',
+    'Probabilty'
 ]
 
-filtered_data = filtered_data[fields_to_display]
+display_df = filtered_data[fields_to_display]
 
-filtered_data_renamed = filtered_data.rename(columns={
+filtered_data_renamed = display_df.rename(columns={
     'Activity_Date': 'Appointment Date',
     'MRN': 'MRN',
-    'Mobile_Number': 'Mobile Number',
-    'GP_Record_Mobile_Number': 'Mobile Number (GP Record)',
+    'Mobile Telephone': 'Mobile Number',
     'Fin Number': 'Fin Number',
     'Specialty': 'Specialty',  
     'Appointment Location Text': 'Location', 
     'Appointment Type': 'Appointment Type',
     'DNA_Forecast_Text': 'Expected DNA',
-    #'DNA_Prob_Forecast': 'DNA Probability Forecast'
 })
 
 # # Display filtered data
@@ -228,21 +253,107 @@ st.dataframe(filtered_data_renamed,
                  ),
                  'MRN': st.column_config.TextColumn(),
                  'Mobile Number': st.column_config.TextColumn(),
-                 'Mobile Number (GP Record)': st.column_config.TextColumn(),
+                 #'Mobile Number (GP Record)': st.column_config.TextColumn(),
                  'Fin Number': st.column_config.TextColumn(),
                  'Specialty': st.column_config.TextColumn(),
                  'Location': st.column_config.TextColumn(),
                  'Appointment Type': st.column_config.TextColumn(),
                  'Expected DNA': st.column_config.TextColumn(),
-                 'Confidence Score': st.column_config.NumberColumn(
-                        "Confidence Score",      
+                 'Confidence':st.column_config.TextColumn(),
+                 'Probabilty': st.column_config.NumberColumn(
+                        "DNA Risk",      
                         format="%.2f%%",
-                        help="Confidentce level of DNA forecast"
+                        help="Probability of DNA"
                  )
              })
 
 
+st.subheader("Weekly Forecast Summary")
+st.markdown("Appointments | DNAs (Forecast DNA Rate %). Below 8% = Green over 20% = Red")
 
+# Prevent errors if filters result in no data
+if not filtered_data.empty:
+    # Create a copy to avoid SettingWithCopyWarning
+    pivot_df = filtered_data.copy()
 
+    # Ensure the Activity_Date column is a datetime type
+    pivot_df['Activity_Date'] = pd.to_datetime(pivot_df['Activity_Date'])
+
+    # Create 'Day of Week' and 'Weekending' (Sunday) columns for pivoting
+    pivot_df['Day of Week'] = pivot_df['Activity_Date'].dt.day_name()
+    pivot_df['Weekending'] = pivot_df['Activity_Date'].dt.to_period('W-SUN').apply(lambda r: r.end_time).dt.strftime('%d-%b-%Y')
+
+    # Define the correct order for the days of the week
+    days_of_week = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
+    pivot_df['Day of Week'] = pd.Categorical(pivot_df['Day of Week'], categories=days_of_week, ordered=True)
+
+    # Create the pivot table
+    pivot_table = pd.pivot_table(
+        pivot_df,
+        values='High_Risk_DNA',
+        index='Weekending',
+        columns='Day of Week',
+        aggfunc=['count', 'sum']
+    )
+
+    # Extract the 'count' (total appointments) and 'sum' (DNA count) tables
+    counts = pivot_table.get('count', pd.DataFrame()).reindex(columns=days_of_week, fill_value=0).fillna(0).astype(int)
+    sums = pivot_table.get('sum', pd.DataFrame()).reindex(columns=days_of_week, fill_value=0).fillna(0).astype(int)
+
+    # Calculate DNA rate, handling division by zero
+    dna_rate = (sums / counts).fillna(0)
+
+    # --- Styling Logic ---
+    def style_dna_rate(val):
+        cmap = matplotlib.cm.get_cmap('RdYlGn_r')
+        norm = matplotlib.colors.Normalize(vmin=0.08, vmax=0.20)
+        
+        font_color = 'black'  # Default font color
+        bg_color = 'white'    # Default background color
+
+        if pd.isna(val) or val == 0:
+            return f'background-color: {bg_color}; color: {font_color};'
+        
+        # Condition for dark green background where white text is needed
+        if val < 0.08:
+            bg_color = '#198754'  # A darker, high-contrast green
+            font_color = 'white'
+        # *** CHANGE HERE: Use dark red for high rates and set font to white ***
+        elif val > 0.20:
+            bg_color = '#dc3545'  # A darker, high-contrast red
+            font_color = 'white'
+        else:
+            bg_color = to_hex(cmap(norm(val)))
+            
+        return f'background-color: {bg_color}; color: {font_color};'
+
+    # Create a DataFrame of styles by applying the function to the DNA rate data
+    style_df = dna_rate.applymap(style_dna_rate)
+
+    # Create the text to display in the table using the new format
+    # Using a loop for clarity, performance is fine for this small table
+    formatted_table = pd.DataFrame('', index=counts.index, columns=counts.columns)
+    for r in formatted_table.index:
+        for c in formatted_table.columns:
+            count = counts.loc[r, c]
+            dna_sum = sums.loc[r, c]
+            rate = dna_rate.loc[r, c]
+            if count > 0:
+                formatted_table.loc[r, c] = f"{count} | {dna_sum} ({rate:.0%})"
+            else:
+                 formatted_table.loc[r, c] = "0 | 0 (0%)"
+
+    # Sort index to have the most recent week at the top
+    formatted_table = formatted_table.sort_index(ascending=False)
+    # Ensure style df matches the sorted index
+    style_df = style_df.loc[formatted_table.index]
+
+    # Apply the styles to the formatted text table
+    styler = formatted_table.style.apply(lambda x: style_df, axis=None)
+
+    st.dataframe(styler, use_container_width=True)
+else:
+    st.info("No appointment data available for the selected filters.")
+# --- END of finalized visualization ---
 # Close the database connection
 engine.dispose()
