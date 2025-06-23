@@ -10,5 +10,9 @@
 #Forecast Outputs
 /Results
 
+#Forecast Outputs
+/Old_Scripts
+
+
 #All log files
 *.log
