@@ -198,6 +198,8 @@ encode_differently = [
   # Extract latest extract from SQL Server and save to parquet files
 def extract_data_from_sql(site_name):
 
+    #site_name = 'St Barts'
+
     server = 'BH2VMDWRL1,5002'
     database = 'BH_INFORMATION'
     params = urllib.parse.quote_plus(
@@ -211,16 +213,29 @@ def extract_data_from_sql(site_name):
     else:
         safe_site = site_name
 
+    #print(safe_site)
+
     safe_site = safe_site.replace("'", "''")  # Escape single quotes for SQL
+    
     query = f"""
         SELECT *
         FROM [BH_INFORMATION].[dbo].[OP_Future_Dataset]
         WHERE Reporting_Site = '{safe_site}'
     """
+
+    print(query)
+
     df = pd.read_sql(query, engine)
     table = pa.Table.from_pandas(df)
 
-    save_path = f'Data/OP_Future_Dataset_{safe_site}.parquet'
+    #df.head()
+    #df.count()
+    #print(df['Activity_Date'].min())
+
+    #print(save_path)
+
+    save_path = f'//Lnasv5/cafe$/01 Whipps Cross BI/4 Projects/Outpatient DNAs/Data/OP_Future_Dataset_{site_name}.parquet'
+    
     pq.write_table(table, save_path)
     engine.dispose()
     return f"Copied {len(df)} rows to {save_path}"
@@ -230,10 +245,13 @@ def extract_data_from_sql(site_name):
 def process_data(site):
 
     site = site
-
-    df = pq.read_table(f"Data/OP_Future_Dataset_{site}.parquet").to_pandas()
-    #base_df = df.copy()   
+    #site = site_name
+    print(f"Processing data for {site}...")
     
+    df = pq.read_table(f"//Lnasv5/cafe$/01 Whipps Cross BI/4 Projects/Outpatient DNAs/Data/OP_Future_Dataset_{site}.parquet").to_pandas()
+    
+    #df.count()
+
     df['drug_flag'] = (df[drugs].ne(0) & df[drugs].notna()).any(axis=1).astype(int)
     df['img_flag'] = df[imaging].notna().any(axis=1).astype(int)
     df['last_admission_flag'] = (df[last_admission].ne(0) & df[last_admission].notna()).any(axis=1).astype(int)
@@ -284,7 +302,7 @@ def process_data(site):
         if col in df.columns:
             df[col] = df[col].fillna('missing').astype(str).str.strip().str.lower()
 
-    import pickle
+    
     encoderFile = "//Lnasv5/cafe$/01 Whipps Cross BI/4 Projects/Outpatient DNAs/Data/ordinal_encoder_all_sites.pkl"
     with open(encoderFile, 'rb') as f:
         loaded_encoder = pickle.load(f)
@@ -448,7 +466,7 @@ def predict_dna(df, site):
     df_with_forecast = df_processed.copy()
     df_with_forecast = pd.concat([df_with_forecast, forecast_df, forecast_prob_df, forecast_certainty_df], axis=1)
 
-    base_data = pq.read_table(f'Data/OP_Future_Dataset_{site}.parquet').to_pandas()
+    base_data = pq.read_table(f'//Lnasv5/cafe$/01 Whipps Cross BI/4 Projects/Outpatient DNAs/Data/OP_Future_Dataset_{site}.parquet').to_pandas()
     base_data = base_data[[
                     'Reporting_Site',
                     'MRN', 
@@ -470,7 +488,7 @@ def predict_dna(df, site):
     
     table = pa.Table.from_pandas(base_data_with_forecast)
 
-    forecast_file = f'Data/OP_Forecast_{site}.parquet'
+    forecast_file = f'//Lnasv5/cafe$/01 Whipps Cross BI/4 Projects/Outpatient DNAs/Data/OP_Forecast_{site}.parquet'
     pq.write_table(table, forecast_file)
 
     return base_data_with_forecast
@@ -514,6 +532,7 @@ def store_to_sql(site, base_data_with_forecast):
 
 
 def main(): #site = "Newham"
+    #["St Barts"]: #
     for site in ["Whipps Cross","Newham", "St Bart's", "Royal London"]:  
         
         print(f"Extracting data for {site}...")
@@ -571,3 +590,13 @@ def emailFailure():
 if __name__ == "__main__":
     main()
 
+
+file_location = f"R:/01 Whipps Cross BI/4 Projects/Outpatient DNAs/Data/OP_Future_Dataset_St Bart's.parquet"
+
+df = pq.read_table(file_location).to_pandas()
+
+
+print(df['Activity_Date'].min())
+
+print(df.head())
+# %%
