@@ -1,16 +1,6 @@
 
-#Load required libraries
 import pandas as pd
-# import numpy as np
 import pyodbc
-# from sklearn.preprocessing import LabelEncoder
-# from collections import Counter
-# from xgboost import XGBClassifier
-# from joblib import load
-# from sklearn.preprocessing import LabelEncoder
-# import win32com.client
-# import inspect
-# import sys
 from sqlalchemy import create_engine
 import urllib
 import pickle

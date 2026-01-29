@@ -17,3 +17,50 @@ Select
 	CAST(sum(DNA_Forecast) as Float) / CAST(count(*) as Float) as Forecast_Rate
 from Trust_Future_OP_Forecast
 Group by Reporting_Site
+
+
+SELECT [Reporting_Site]
+      ,count([MRN]) as n
+      ,min([Activity_Date]) as Min_Date
+	  ,max([Activity_Date]) as Max_Date
+FROM [BH_INFORMATION].[dbo].[vw_Combined_Future_OP_Forecast]
+Group by [Reporting_Site]
+
+
+SELECT [Reporting_Site]
+      ,count([MRN]) as n
+      ,min([Activity_Date]) as Min_Date
+	  ,max([Activity_Date]) as Max_Date
+FROM [BH_INFORMATION].[dbo].[Newham_Future_OP_Forecast]
+Group by [Reporting_Site]
+
+
+SELECT [Reporting_Site]
+      ,count([MRN]) as n
+      ,min([Activity_Date]) as Min_Date
+	  ,max([Activity_Date]) as Max_Date
+FROM [BH_INFORMATION].[dbo].[Royal London_Future_OP_Forecast]
+Group by [Reporting_Site]
+
+
+SELECT [Reporting_Site]
+      ,count([MRN]) as n
+      ,min([Activity_Date]) as Min_Date
+	  ,max([Activity_Date]) as Max_Date
+FROM [BH_INFORMATION].[dbo].[Whipps Cross_Future_OP_Forecast]
+Group by [Reporting_Site]
+
+SELECT [Reporting_Site]
+      ,count([MRN]) as n
+      ,min([Activity_Date]) as Min_Date
+	  ,max([Activity_Date]) as Max_Date
+FROM [BH_INFORMATION].[dbo].[St Barts_Future_OP_Forecast]
+Group by [Reporting_Site]
+
+
+Select * from [BH_INFORMATION].[dbo].[Whipps Cross_Future_OP_Forecast] where MRN = '***REMOVED-MRN***'
+
+SELECT top 10  * FROM [BH_INFORMATION].[dbo].[OP_Future_Dataset] where MRN = '***REMOVED-MRN***'
+
+
+

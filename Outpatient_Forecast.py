@@ -1,9 +1,3 @@
-#!/usr/bin/env python
-# coding: utf-8
-
-# In[ ]:
-
-
 import pandas as pd
 import numpy as np
 import pyodbc
@@ -21,6 +15,7 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 sys.path.insert(1, '***REMOVED-SHARE***/P&I/Central BIU New/Team Admin and Misc/Automation/HardsD/pythonProjects/Utilities/Snippets/')
 import startEndLogDateTime as log
+
 
 #Set up field handling
 
@@ -164,8 +159,6 @@ label_encode = [
 ]
 
 
-
-
 encode_differently = [
     'Activity_Date',
     'Appointment_Date',
@@ -195,10 +188,15 @@ encode_differently = [
 ]
 
 
-  # Extract latest extract from SQL Server and save to parquet files
+# Extract latest extract from SQL Server and save to parquet files
 def extract_data_from_sql(site_name):
 
-    #site_name = 'St Barts'
+    localFunction = inspect.stack()[0][3]
+    callerFunction = inspect.stack()[1][3]
+    endFunction = log.startText(localFunction, callerFunction)
+
+
+    #site_name = 'Whipps Cross'
 
     server = '***REMOVED-SQL-SERVER***'
     database = 'BH_INFORMATION'
@@ -218,9 +216,11 @@ def extract_data_from_sql(site_name):
     safe_site = safe_site.replace("'", "''")  # Escape single quotes for SQL
     
     query = f"""
-        SELECT *
-        FROM [BH_INFORMATION].[dbo].[OP_Future_Dataset]
+        SELECT op.*
+        FROM [BH_INFORMATION].[dbo].[OP_Future_Dataset] op
+        Left Join BH_REPORTING.[main].[OPA_Daily] opa on opa.[CDS OPA ID] = CDS_OPA_ID
         WHERE Reporting_Site = '{safe_site}'
+         and opa.[Cancellation Date] IS NULL
     """
 
     print(query)
@@ -232,20 +232,27 @@ def extract_data_from_sql(site_name):
     #df.count()
     #print(df['Activity_Date'].min())
 
+    save_path = f'***REMOVED-SHARE***/01 Whipps Cross BI/4 Projects/Outpatient DNAs/Data/OP_Future_Dataset_{site_name}.parquet'
     #print(save_path)
 
-    save_path = f'***REMOVED-SHARE***/01 Whipps Cross BI/4 Projects/Outpatient DNAs/Data/OP_Future_Dataset_{site_name}.parquet'
-    
     pq.write_table(table, save_path)
     engine.dispose()
+
+    log.endText(endFunction)
+
     return f"Copied {len(df)} rows to {save_path}"
 
 
 # Loop through all of the sites and save the data into parquet files
 def process_data(site):
 
+    localFunction = inspect.stack()[0][3]
+    callerFunction = inspect.stack()[1][3]
+    endFunction = log.startText(localFunction, callerFunction)
+
     site = site
-    #site = site_name
+    #site = safe_site
+    #site = 'Whipps Cross'
     print(f"Processing data for {site}...")
     
     df = pq.read_table(f"***REMOVED-SHARE***/01 Whipps Cross BI/4 Projects/Outpatient DNAs/Data/OP_Future_Dataset_{site}.parquet").to_pandas()
@@ -405,7 +412,7 @@ def process_data(site):
 
     df = df[df.columns.intersection(required_columns)]
 
-       # Check if all required columns are present in the DataFrame
+    # Check if all required columns are present in the DataFrame
     missing_columns = [col for col in required_columns if col not in df.columns]
     extra_columns = [col for col in df.columns if col not in required_columns]
 
@@ -418,6 +425,7 @@ def process_data(site):
         if extra_columns:
             print("Extra columns in the DataFrame:", extra_columns)
 
+    log.endText(endFunction)
     return df
 
     # table = pa.Table.from_pandas(df)
@@ -433,6 +441,11 @@ def prediction_certainty(model, X):
 
 
 def predict_dna(df, site):
+    
+    localFunction = inspect.stack()[0][3]
+    callerFunction = inspect.stack()[1][3]
+    endFunction = log.startText(localFunction, callerFunction)
+
     #df_processed = pq.read_table(f'/Data/OP_Future_{site}.parquet').to_pandas()
 
     safe_site = site.replace("'", "")  # Replace spaces with underscores for file naming
@@ -491,13 +504,18 @@ def predict_dna(df, site):
     forecast_file = f'***REMOVED-SHARE***/01 Whipps Cross BI/4 Projects/Outpatient DNAs/Data/OP_Forecast_{site}.parquet'
     pq.write_table(table, forecast_file)
 
+    log.endText(endFunction)
     return base_data_with_forecast
 
 def store_to_sql(site, base_data_with_forecast):
     
+    localFunction = inspect.stack()[0][3]
+    callerFunction = inspect.stack()[1][3]
+    endFunction = log.startText(localFunction, callerFunction)
+
     from sqlalchemy import create_engine
     from sqlalchemy.orm import sessionmaker
-
+    
     site_name = site.replace("'", "")
 
     server = '***REMOVED-SQL-SERVER***'
@@ -529,9 +547,33 @@ def store_to_sql(site, base_data_with_forecast):
         # Dispose of the engine
         engine.dispose()
 
+    log.endText(endFunction)
+
+def combine_parquet_files():
+    localFunction = inspect.stack()[0][3]
+    callerFunction = inspect.stack()[1][3]
+    endFunction = log.startText(localFunction, callerFunction)
+
+    # Combine all parquet files into one
+    import glob
+
+    file_pattern = '***REMOVED-SHARE***/01 Whipps Cross BI/4 Projects/Outpatient DNAs/Data/OP_Future_Dataset_*.parquet'
+    all_files = glob.glob(file_pattern)
+
+    if not all_files:
+        print("No parquet files found.")
+        return
+
+    combined_df = pd.concat([pq.read_table(file).to_pandas() for file in all_files], ignore_index=True)
+    
+    combined_file_path = '***REMOVED-SHARE***/01 Whipps Cross BI/4 Projects/Outpatient DNAs/Data/Combined_OP_Future_Dataset.parquet'
+    pq.write_table(pa.Table.from_pandas(combined_df), combined_file_path)
+
+    log.endText(endFunction)
 
 
 def main(): #site = "Newham"
+        
     #["St Barts"]: #
     for site in ["Whipps Cross","Newham", "St Bart's", "Royal London"]:  
         
@@ -549,17 +591,13 @@ def main(): #site = "Newham"
         print(f"Storing data for {site}...")
         store_to_sql(site,df)
 
-
     print("All sites processed successfully.")
-    
-
-
-
 
 def emailFailure():
     localFunction = inspect.stack()[0][3]
     callerFunction = inspect.stack()[1][3]
     endFunction = log.startText(localFunction, callerFunction)
+    
     outlook = win32com.client.Dispatch('outlook.application')
     mail = outlook.CreateItem(0)
     mail.SentOnBehalfOfName = '***REMOVED-EMAIL***'
@@ -585,18 +623,15 @@ def emailFailure():
     del outlook
     log.endText(endFunction)
 
-    # In[ ]:
-
 if __name__ == "__main__":
     main()
 
+#file_location = f"R:/01 Whipps Cross BI/4 Projects/Outpatient DNAs/Data/OP_Future_Dataset_St Bart's.parquet"
 
-file_location = f"R:/01 Whipps Cross BI/4 Projects/Outpatient DNAs/Data/OP_Future_Dataset_St Bart's.parquet"
-
-df = pq.read_table(file_location).to_pandas()
+#df = pq.read_table(file_location).to_pandas()
 
 
-print(df['Activity_Date'].min())
+# print(df['Activity_Date'].min())
 
-print(df.head())
+# print(df.head())
 # %%
