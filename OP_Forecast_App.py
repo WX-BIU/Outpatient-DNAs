@@ -73,13 +73,16 @@ table_name = 'v_Combined_Future_OP_Forecast'
 # Construct the SQLAlchemy connection string
 connection_string = f"mssql+pyodbc://@{server}/{database}?driver=ODBC+Driver+17+for+SQL+Server&Trusted_Connection=yes"
 
+#print(f"Connection String: {connection_string}")
+
 # Create the SQLAlchemy engine
 engine = create_engine(connection_string)
 
 # Load data from the database
 @st.cache_data
 def load_data():
-    query = f"SELECT * FROM {table_name}"
+    #query = f"SELECT * FROM {table_name}"
+    query = r"SELECT * FROM [***REMOVED-LOGIN***].[v_Combined_Future_OP_Forecast]"
     with engine.connect() as connection:
         data = pd.read_sql(query, connection)
     return data
