@@ -124,9 +124,8 @@ data = load_data()
 #st.write("Data loaded successfully!")
 
 #Create dummy data for presentation
-data['MRN'] = ['MRN' + str(i).zfill(6) for i in range(1, len(data) + 1)]
-data['Mobile Telephone'] = ['07' + str(100000000 + i)[1:] for i in range(1, len(data) + 1)]
-
+#data['MRN'] = ['MRN' + str(i).zfill(6) for i in range(1, len(data) + 1)]
+#data['Mobile Telephone'] = ['07' + str(100000000 + i)[1:] for i in range(1, len(data) + 1)]
 
 data['Risk'] = data['DNA_Prob_Forecast'].apply(DNA_Risk)
 data['Confidence'] = data['Confidence_Score'].apply(Confidence_Score_Txt)

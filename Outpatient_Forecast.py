@@ -358,7 +358,7 @@ def process_data(site):
     for col in boolean_cols:
         if col in df.columns:
             try: 
-                df[col] = df[col].replace({'Y': 1, 'Y': 0})
+                df[col] = df[col].replace({'Y': 1, 'N': 0})
             except Exception as e:
                 print(f'Error converting column {col}: {e}')
         else :

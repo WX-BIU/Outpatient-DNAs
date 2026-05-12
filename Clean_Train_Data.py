@@ -420,16 +420,6 @@ with open(encoderFile, 'rb') as f:
 df[label_encode] = loaded_encoder.transform(df[label_encode].astype(str))
 
 
-   
-
-    # Extract required fields for forecast
-
-    # In[25]:
-
-
-   
-
-    # In[26]:
 
 df['Problem_List_Flag'] = df['Problem_List'].notnull().astype(int)
 
