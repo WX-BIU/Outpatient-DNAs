@@ -740,7 +740,7 @@ for col in df.columns: # type: ignore
 
 table = pa.Table.from_pandas(df)
 
-     # Write the PyArrow Table to a Parquet file
+# Write the PyArrow Table to a Parquet file
 pq.write_table(table, f'***REMOVED-PATH***/OP_Training_Data__Processed_{site_name}.parquet')
 
     # Set the column that is the target variable

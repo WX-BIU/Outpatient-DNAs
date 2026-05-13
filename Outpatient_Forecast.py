@@ -309,7 +309,8 @@ def process_data(site):
         if col in df.columns:
             df[col] = df[col].fillna('missing').astype(str).str.strip().str.lower()
 
-    
+    df = df.drop(columns='RTT Status_Did not attend', errors='ignore')
+
     encoderFile = "***REMOVED-SHARE***/01 Whipps Cross BI/4 Projects/Outpatient DNAs/Data/ordinal_encoder_all_sites.pkl"
     with open(encoderFile, 'rb') as f:
         loaded_encoder = pickle.load(f)
