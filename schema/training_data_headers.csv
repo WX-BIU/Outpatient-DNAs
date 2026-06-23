@@ -1,0 +1,302 @@
+column,dtype
+Age on Appointment,int32
+Language_Spoken,double
+Religion,double
+Safeguarding Alert,bool
+In Care Home,bool
+Is Homeless,bool
+Local Authority Code,double
+NOK Relation,double
+NOK PostCode,string
+NOK Mobile Telephone,string
+IMD Decile,int32
+Latest_Measured_Weight_This_Spell,double
+Latest_Measured_Height_This_Spell,double
+Appointment Type,double
+Appointment Location,double
+Slot Duration Mins,int32
+Slot Status,int32
+Consultant Code,double
+Days from Booking to Appointment,int32
+GP Practice Code,double
+Overseas Visitor Status Code,double
+Days Wait from Referral,int32
+Referring Consultant Code,double
+Patient Pathway Org Code,double
+Ambulance_Score,double
+Patient_Canx_Score,double
+Hosp_Canx_Score,double
+DNA_Score,double
+Attend_Score,double
+Distance_To_Apppointment,int32
+Arrival Mode CDS,int32
+Time To Treatment (Mins),int32
+Last Location,int32
+Presenting Complaint,int32
+Chief Complaint,double
+Number_of_Red_Blood_Cell_Counts,int32
+AE_Decisions_to_Admit_12mths,int32
+Avg_AE_Time_12Mths,double
+Std_AE_Time_12Mths,double
+Total_Admissions,int32
+Avg_LoS_Last_12mths,double
+StDev_LoS_12mths,double
+Days_Between_Discharge_and_Appointment,int32
+Latest_Discharge_Destination,int32
+Latest_Discharge_CDS_APC_ID,string
+Admin_Type,double
+Ward,double
+Last_IP_HRG,double
+Last_IP_Proc,double
+Avg_Charlston_Score_Last_24_Months,double
+Patient_Died,bool
+IP_Diag_1,double
+IP_Spec,double
+IP_LoS,int32
+Max_NEWS_Last_24_Months,int32
+First_C_reactive_protein,int32
+First_Haemoglobin_Result,int32
+First_White_Blood_Count,int32
+First_Alanine_Aminotransferase,int32
+First_Troponin_Result,int32
+First_Urea_Result,int32
+First_Creatinine_Result,int32
+First_Estimated_GFR,int32
+Latest_Folate_Result,int32
+Latest_T4_Result,int32
+Oral_Antibiotics,int32
+Oral_Antibiotics_Order_DateTm,timestamp[ns]
+IV_Antibiotics,bool
+IV_Analgesicis,bool
+Diuretics,bool
+apixaban,int32
+aspirin,int32
+atorvastatin,int32
+clopidogrel,int32
+dabigatran,int32
+rivaroxaban,int32
+ticagrelor,int32
+Latest_Discharge_Pathway,double
+dna_flag,bool
+drug_flag,bool
+img_flag,bool
+last_ae_flag,bool
+service_usage_flag,bool
+bloods_flag,bool
+UBRN_flag,bool
+Pathway_flag,bool
+Has_Slot_Template_flag,bool
+Slot_Time,int32
+Day_of_Week,int32
+Month,int32
+Has_Mobile_Number,bool
+Gender_Female,bool
+Gender_Indeterminate (unable to be classified as either male or female),bool
+Gender_Male,bool
+Gender_Not Known,bool
+Gender_Not Known (PERSON STATED GENDER CODE not recorded),bool
+Gender_Not Specified,bool
+Ethnicity_,bool
+Ethnicity_Asian - Any Other Asian Background,bool
+Ethnicity_Asian or Asian British - Bangladeshi,bool
+Ethnicity_Asian or Asian British - Indian,bool
+Ethnicity_Asian or Asian British - Pakistani,bool
+Ethnicity_Black - Any Other Black Background,bool
+Ethnicity_Black or Black British - African,bool
+Ethnicity_Black or Black British - Caribbean,bool
+Ethnicity_Mixed - Any Other Mixed Background,bool
+Ethnicity_Mixed - White and Asian,bool
+Ethnicity_Mixed - White and Black African,bool
+Ethnicity_Mixed - White and Black Caribbean,bool
+Ethnicity_Other - Any Other Ethnic Group,bool
+Ethnicity_Other - Chinese,bool
+Ethnicity_Other - Not Stated,bool
+Ethnicity_Patient Refused,bool
+Ethnicity_White - Any Other White Background,bool
+Ethnicity_White - British,bool
+Ethnicity_White - Irish,bool
+Site Responsible_Whipps Cross,bool
+Physical_Site_Whipps Cross,bool
+Specialty_Adult Cystic Fibrosis,bool
+Specialty_Anaesthetics,bool
+Specialty_Breast Surgery,bool
+Specialty_Clinical Pharmacology,bool
+Specialty_Colorectal Surgery,bool
+Specialty_Community Paediatrics,bool
+Specialty_Dermatology,bool
+Specialty_Diabetic Medicine,bool
+Specialty_Dietetics,bool
+Specialty_Drama Therapy,bool
+Specialty_Ear Nose and Throat,bool
+Specialty_Emergency Medicine,bool
+Specialty_Endocrinology and Diabetes,bool
+Specialty_Gastroenterology,bool
+Specialty_General Internal Medicine,bool
+Specialty_General Surgery,bool
+Specialty_Geriatric Medicine,bool
+Specialty_Gynaecological Oncology,bool
+Specialty_Gynaecology,bool
+Specialty_Hepatology,bool
+Specialty_Infectious Diseases,bool
+Specialty_Intensive Care Medicine,bool
+Specialty_Interventional Radiology,bool
+Specialty_Liaison Psychiatry,bool
+Specialty_Medical Psychotherapy,bool
+Specialty_Midwifery,bool
+Specialty_Neonatology,bool
+Specialty_Neurology,bool
+Specialty_Neurosurgery,bool
+Specialty_Obstetrics,bool
+Specialty_Occupational Therapy,bool
+Specialty_Ophthalmology,bool
+Specialty_Optometry,bool
+Specialty_Orthoptics,bool
+Specialty_Orthotics,bool
+Specialty_Paediatric Clinical Haematology,bool
+Specialty_Paediatric Dermatology,bool
+Specialty_Paediatric Diabetic Medicine,bool
+Specialty_Paediatric Ear Nose And Throat,bool
+Specialty_Paediatric Endocrinology,bool
+Specialty_Paediatric Epilepsy,bool
+Specialty_Paediatric Gastroenterology Service,bool
+Specialty_Paediatric Infectious Diseases,bool
+Specialty_Paediatric Nephrology,bool
+Specialty_Paediatric Neurology,bool
+Specialty_Paediatric Ophthalmology,bool
+Specialty_Paediatric Pain Management,bool
+Specialty_Paediatric Respiratory Medicine,bool
+Specialty_Paediatric Rheumatology,bool
+Specialty_Paediatric Surgery,bool
+Specialty_Paediatric Trauma And Orthopaedics,bool
+Specialty_Paediatric Urology,bool
+Specialty_Paediatrics,bool
+Specialty_Pain Management,bool
+Specialty_Palliative Medicine,bool
+Specialty_Physiotherapy,bool
+Specialty_Rehabilitation Medicine,bool
+Specialty_Respiratory Medicine,bool
+Specialty_Respiratory Physiology,bool
+Specialty_Rheumatology,bool
+Specialty_Speech And Language Therapy,bool
+Specialty_Spinal Surgery Service,bool
+Specialty_Stroke Medicine,bool
+Specialty_Thoracic Surgery,bool
+Specialty_Transient Ischaemic Attack,bool
+Specialty_Transplantation Surgery,bool
+Specialty_Trauma & Orthopaedics,bool
+Specialty_Unknown,bool
+Specialty_Upper Gastrointestinal Surgery Service,bool
+Specialty_Urology,bool
+Specialty_Vascular Surgery,bool
+Specialty_Well Babies,bool
+Administrative Category_Amenity Patient,bool
+Administrative Category_Category II Patient,bool
+Administrative Category_NHS Patient,bool
+Administrative Category_Private Patient,bool
+First Attendance_First Attendance Face to Face,bool
+First Attendance_First Telephone or Telemedicine consultation,bool
+First Attendance_Follow-up Attendance Face to Face,bool
+First Attendance_Follow-up Telephone or Telemedicine consultation,bool
+Communication Method_Face to Face,bool
+Communication Method_Telephone,bool
+Communication Method_Video,bool
+Resource Type_AHP,bool
+Resource Type_Antenatal,bool
+Resource Type_Consultant,bool
+Resource Type_GP with Specialist interest,bool
+Resource Type_Medical,bool
+Resource Type_Midwife,bool
+Resource Type_Multi Disciplinary Team,bool
+Resource Type_Nurse,bool
+Resource Type_Optometrist,bool
+Resource Type_Orthoptist,bool
+Resource Type_Other,bool
+Resource Type_Pharmacy,bool
+Resource Type_Psych,bool
+Resource Type_Tech,bool
+Resource Type_Telephone,bool
+Resource Type_Therapist,bool
+Referral Source_Consultant to Consultant Referral,bool
+Referral Source_Following an A&E attendance,bool
+Referral Source_GP Referral,bool
+Referral Source_Other,bool
+Referral Source_Self Referral,bool
+Referral Priority_Routine,bool
+Referral Priority_Two Week Wait,bool
+Referral Priority_Urgent,bool
+CDS Record Type_020,bool
+CDS Record Type_021,bool
+Attendance Mode_Face to Face,bool
+Attendance Mode_Virtual,bool
+RTT Status_Active Monitoring,bool
+RTT Status_After First Definitive Treatment,bool
+RTT Status_Consultant referral,bool
+RTT Status_Decision not to treat made,bool
+RTT Status_Did not attend,bool
+RTT Status_End of Active Monitoring,bool
+RTT Status_First activity in a RTT Period,bool
+RTT Status_Not applicable,bool
+RTT Status_Not yet known,bool
+RTT Status_Not yet referred for treatment,bool
+RTT Status_Patient declined offered treatment,bool
+RTT Status_Patient died before treatment,bool
+RTT Status_Start of Active Monitoring - Care Professional initiated,bool
+RTT Status_Start of Active Monitoring - Patient initiated,bool
+RTT Status_Start of First Definitive Treatment.,bool
+RTT Status_Subsequent activity during a RTT Period,bool
+RTT Status_Transfer to another Health Care Provider,bool
+Lead Clinician Type_Consultant,bool
+Lead Clinician Type_Midwife,bool
+Lead Clinician Type_Nurse,bool
+Lead Clinician Type_Other health care professional,bool
+Problem_List_Flag,bool
+Problem_BMI 30+ - obesity,bool
+Problem_Non-smoker,bool
+Problem_At risk of falls,bool
+Problem_No Chronic Problems,bool
+Problem_Ex-smoker,bool
+Problem_Current smoker,bool
+Problem_Hypertension,bool
+Problem_Referral to smoking cessation service declined,bool
+Problem_Asthma,bool
+Problem_Pregnancy.,bool
+Problem_Underweight,bool
+Problem_Body mass index 40+ - severely obese,bool
+Problem_Back pain,bool
+Problem_BMI (body mass index) 40+ - severely obese,bool
+Problem_Referral to stop-smoking clinic,bool
+Problem_Type 2 diabetes mellitus,bool
+Problem_Depression,bool
+Problem_HTN - Hypertension,bool
+Problem_Gestational diabetes,bool
+Problem_Hypercholesterolaemia,bool
+Problem_Obesity,bool
+Problem_Nicotine replacement therapy refused,bool
+Problem_Hypothyroidism,bool
+Problem_COVID-19,bool
+Problem_Migraine,bool
+Problem_Recurrent falls,bool
+Problem_Anaemia,bool
+Problem_ESBL Escherichia coli,bool
+Problem_MRSA,bool
+Problem_Diabetes mellitus type 2,bool
+Problem_NAD - No abnormality detected,bool
+Problem_Anxiety disorder,bool
+Problem_Osteoarthritis,bool
+Problem_Caesarean delivery,bool
+Problem_Essential hypertension,bool
+Problem_Anxiety,bool
+Problem_Iron deficiency anaemia,bool
+Problem_Atrial fibrillation,bool
+Problem_COPD - Chronic obstructive pulmonary disease,bool
+Problem_Vitamin D deficiency,bool
+Problem_Exposure to viral disease,bool
+Problem_Abdominal pain,bool
+Problem_Dementia,bool
+Problem_Frailty,bool
+Problem_Type 1 diabetes mellitus,bool
+Problem_Diabetes mellitus,bool
+Problem_No abnormality detected,bool
+Problem_Escherichia coli,bool
+Problem_Safeguarding,bool
+Problem_Chest pain,bool
