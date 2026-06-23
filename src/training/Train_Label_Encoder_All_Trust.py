@@ -2,12 +2,14 @@ import pandas as pd
 from sklearn.preprocessing import OrdinalEncoder
 import pickle
 
+from config import DATA_DIR
+
 # List of files
 files = [
-    r'***REMOVED-PATH***\OP_Training_Data_Royal London.parquet',
-    r'***REMOVED-PATH***\OP_Training_Data_St Barts.parquet',
-    r'***REMOVED-PATH***\OP_Training_Data_Newham.parquet',
-    r'***REMOVED-PATH***\OP_Training_Data_Whipps Cross.parquet'
+    f'{DATA_DIR}/OP_Training_Data_Royal London.parquet',
+    f'{DATA_DIR}/OP_Training_Data_St Barts.parquet',
+    f'{DATA_DIR}/OP_Training_Data_Newham.parquet',
+    f'{DATA_DIR}/OP_Training_Data_Whipps Cross.parquet'
 ]
 
 # Your label_encode list
@@ -77,6 +79,6 @@ encoder = OrdinalEncoder(handle_unknown='use_encoded_value', unknown_value=-1)
 encoder.fit(df_unique[label_encode])
 
 # Save the encoder to a pickle file
-with open('Data/ordinal_encoder_all_sites.pkl', 'wb') as f:
+with open(f'{DATA_DIR}/ordinal_encoder_all_sites.pkl', 'wb') as f:
     pickle.dump(encoder, f)
 

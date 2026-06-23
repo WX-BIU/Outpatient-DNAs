@@ -58,9 +58,9 @@ FROM [BH_INFORMATION].[dbo].[St Barts_Future_OP_Forecast]
 Group by [Reporting_Site]
 
 
-Select * from [BH_INFORMATION].[dbo].[Whipps Cross_Future_OP_Forecast] where MRN = '***REMOVED-MRN***'
+Select * from [BH_INFORMATION].[dbo].[Whipps Cross_Future_OP_Forecast] where MRN = @example_mrn
 
-SELECT top 10  * FROM [BH_INFORMATION].[dbo].[OP_Future_Dataset] where MRN = '***REMOVED-MRN***'
+SELECT top 10  * FROM [BH_INFORMATION].[dbo].[OP_Future_Dataset] where MRN = @example_mrn
 
 
 

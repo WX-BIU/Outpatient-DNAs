@@ -1,0 +1,14 @@
+column,dtype
+Reporting_Site,string
+MRN,string
+Activity_Date,date32[day]
+Specialty,string
+Fin Number,string
+Appointment Type,string
+Appointment Location Text,string
+Mobile Telephone,string
+Resource,string
+Attended or Did Not Attend,string
+DNA_Forecast,int32
+DNA_Prob_Forecast,float
+Confidence_Score,float

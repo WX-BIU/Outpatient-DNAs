@@ -1,0 +1,227 @@
+column,dtype
+CDS_OPA_ID,string
+Person ID,string
+Encounter_Id,string
+MRN,string
+>>>> DEMOGRAPHICS >>>>>,string
+Age on Appointment,double
+Gender,string
+Ethnicity,string
+Language_Spoken,string
+Religion,string
+Safeguarding Alert,string
+In Care Home,string
+Is Homeless,string
+Local Authority Code,string
+Resident CCG Code,string
+Date of Death - Traced,timestamp[ns]
+Date of Death – Discovery,timestamp[ns]
+NOK Relation,string
+NOK PostCode,string
+NOK Mobile Telephone,string
+Mobile Telephone,string
+IMD Decile,double
+Latest_Measured_Weight_This_Spell,string
+Latest_Measured_Height_This_Spell,string
+>>>> OUTPATIENT DETAILS >>>>>>,string
+Activity_Date,date32[day]
+Appointment_Date,date32[day]
+Reporting_Site,string
+Physical_Site,string
+Physical_Site_not_Reporting_Site,int64
+Specialty,string
+Attendance Id,string
+Episode Id,string
+Fin Number,string
+Visit Id,string
+CDS Record Type,string
+Activity Date,date32[day]
+Site for Reporting,string
+Site Physical,string
+Site Responsible,string
+Site Original,string
+Division,string
+Sub-Division 1,string
+Spec,string
+Administrative Category,string
+Appointment Type,string
+Appointment Location Text,string
+Appointment Location,string
+First Attendance,string
+Attendance Mode,string
+Communication Method,string
+Slot Type,string
+Slot Template,string
+Slot Template Calculated,string
+Slot Start DateTime,timestamp[ns]
+Slot Duration Mins,double
+Slot Status,string
+Resource,string
+Resource Type,string
+Attended or Did Not Attend Code,int64
+Attended or Did Not Attend,string
+Attendance Outcome,string
+Consultant Code,string
+Consultant,string
+Lead Clinician Type,string
+Main Specialty,string
+Treatment Function,string
+Local Sub Specialty Code,string
+Local Sub Specialty,string
+Booking Date,timestamp[ns]
+Booking Staff,string
+Days from Booking to Appointment,double
+Weeks from Booking to Appointment,double
+Last DNA Cancel DateTime,timestamp[ns]
+Resident CCG,string
+GP Code,string
+GP Practice Code,string
+Responsible CCG,string
+Overseas Visitor Status Code,string
+Referral Received Datetime,timestamp[ns]
+Referral Source,string
+Referral Priority Code,double
+Referral Priority,string
+UBRN,string
+Referral Service Type Request,string
+Days Wait from Referral,double
+Referring Consultant Code,string
+Provider Org Code,string
+Provider Org,string
+RTT Status Code,string
+RTT Status,string
+RTT Status Group,string
+Patient Pathway Id,string
+Patient Pathway Org Code,string
+Commissioner Org,string
+Commissioner Serial No,null
+Created By,string
+Last Updated By,string
+SUS Is Valid,bool
+Record Update Date,timestamp[ns]
+>>>>>>>> Outpatient Scores >>>>>>>>>>>>,string
+Ambulance_Score,double
+Patient_Canx_Score,double
+Hosp_Canx_Score,double
+DNA_Score,double
+Attend_Score,double
+Attend_Last_Five_Years,int64
+DNA_Last_Five_Years,int64
+Hosp_Canx_Last_Five_Years,int64
+Patient_Canx_Last_Five_Years,int64
+Total_Appointments_Last_Five_Years,int64
+Distance_To_Apppointment,null
+Usual_Post_Code,null
+>>>> Last Admission - Service Factors >>>>>,string
+Arrival Mode CDS,string
+Time To Initial Assessment (Mins),double
+Time To Treatment (Mins),double
+Time In Department (Mins),double
+Last Location,string
+Presenting Complaint,string
+Chief Complaint,string
+Mental Health Status,null
+Alcohol Drug Involvement 1,string
+Number_of_Red_Blood_Cell_Counts,double
+Deceased Date,null
+>>>> SERVICE USAGE >>>>>,string
+AE_Attended_All_Types_12mths,int64
+AE_Decisions_to_Admit_12mths,int64
+AE_Total_Time_12Mths,double
+Avg_AE_Time_12Mths,double
+Std_AE_Time_12Mths,double
+Total_Admissions,int64
+Total_Bed_Days_12mths,double
+Avg_LoS_Last_12mths,double
+StDev_LoS_12mths,double
+Problem_List,string
+>>>>>>>> IP DATA >>>>>>>>,string
+Latest_IP_Enc_id,string
+Latest_Discharge_Date,date32[day]
+Days_Between_Discharge_and_Appointment,double
+Latest_Discharge_Destination,string
+Latest_Discharge_CDS_APC_ID,string
+Admin_Type,string
+Ward,string
+Last_IP_HRG,string
+Last_IP_Proc,string
+Avg_Charlston_Score_Last_24_Months,double
+Patient_Died,int64
+IP_Diag_1,string
+IP_Spec,string
+IP_LoS,double
+Max_NEWS_Last_24_Months,double
+Highest_Rockwood_Last_24_Months,double
+>>>>>> BLOOD RESULTS >>>>>,string
+First_C_reactive_protein,string
+First_Haemoglobin_Result,string
+First_Lactate_Result,string
+First_White_Blood_Count,string
+First_Alanine_Aminotransferase,string
+First_Troponin_Result,string
+First_Urea_Result,string
+First_Creatinine_Result,string
+First_Estimated_GFR,string
+Latest_Folate_Result,string
+Latest_Vitamin_D_Result,null
+Latest_T4_Result,string
+First_POCT_02_Result,string
+First_POCT_C02_Result,string
+>>>>>>>> DRUG CHART >>>>>>,string
+Oral_Antibiotics,int64
+Oral_Antibiotics_Order_DateTm,timestamp[ns]
+IV_Antibiotics,int64
+IV_Antibiotics_Order_DateTm,timestamp[ns]
+Oral_Analgesicis,int64
+Oral_Analgesicis_Order_DateTm,timestamp[ns]
+IV_Analgesicis,int64
+IV_Analgesicis_Order_DateTm,timestamp[ns]
+Diuretics,int64
+Diuretics_Order_DateTm,timestamp[ns]
+apixaban,double
+aspirin,double
+atorvastatin,double
+clopidogrel,double
+dabigatran,double
+rivaroxaban,double
+ticagrelor,double
+>>>>>>>>>> Imaging >>>>>>>>>,string
+OPA_ID,string
+CT Chest/Abdomen/Pelvis + Contrast,double
+CT Chest/Abdomen/Pelvis,double
+CT Neck/Chest/Abdomen/Pelvis,double
+CT Neck/Chest/Abdomen/Pelvis + Contrast,double
+CT Chest/Abdomen + Contrast,double
+CT Chest and abdomen,double
+CT Abdomen and pelvis,double
+CT Abdomen and pelvis with contrast,double
+CT Neck/Chest/Abdomen,double
+CT Neck/Chest/Abdomen + Contrast,double
+CT Angiogram aorta,double
+CT Chest,double
+CT Chest with contrast,double
+CT Chest low dose,double
+CT Chest high resolution,double
+US Cardiac Echo Transthoracic,double
+US Cardiac Echo Complex Congenital,double
+US Cardiac Echo Stress,double
+CT Angiogram pulmonary,double
+CT Angiogram lower limb Both,double
+CT Abdomen,double
+CT Pelvis,double
+CT Abdomen with contrast,double
+CT Guided Biopsy Abdomen,double
+CT Guided Drainage Abdomen,double
+US Cardiac Echo Transoesophageal,double
+CT Guided Biopsy Pelvis,double
+CT Pelvis with contrast,double
+>>>>>>>> Cultures >>>>>>>,string
+Latest_Blood_Culture_Result,string
+Date_of_Latest_Blood_Culture,timestamp[ns]
+Latest_Urea_Culture_Result,null
+Date_of_Latest_Urea_Culture,timestamp[ns]
+>>>>>> Social Care >>>>>>,string
+Latest_Discharge_Pathway,string
+Latest_Discharge_Delay_Days,double
+Avg_Delay,double
+Counter_Flag,int64

@@ -16,11 +16,13 @@ import pickle
 import pyarrow as pa
 import pyarrow.parquet as pq
 
+from config import DATA_DIR
+
 site_name = 'Royal London'
 
 #df = base_df.copy()
 
-file_for_processing = f'***REMOVED-PATH***/OP_Training_Data_{site_name}.parquet'
+file_for_processing = f'{DATA_DIR}/OP_Training_Data_{site_name}.parquet'
 
 df = pd.read_parquet(file_for_processing)
 
@@ -413,7 +415,7 @@ for col in label_encode:
 #         pickle.dump(encoder, f)
 
 import pickle
-encoderFile = "***REMOVED-SHARE***/01 Whipps Cross BI/4 Projects/Outpatient DNAs/Data/ordinal_encoder_all_sites.pkl"
+encoderFile = f"{DATA_DIR}/ordinal_encoder_all_sites.pkl"
 with open(encoderFile, 'rb') as f:
     loaded_encoder = pickle.load(f)
 
@@ -683,7 +685,7 @@ df.drop(columns=['Site Responsible',
 #df = base_df.copy()
 #df_test = df[['Safeguarding Alert']]
 
-correct_types = pd.read_csv('***REMOVED-SHARE***/01 Whipps Cross BI/4 Projects/Outpatient DNAs/Data/Corrected_Column_Types.csv', header=None)
+correct_types = pd.read_csv(f'{DATA_DIR}/Corrected_Column_Types.csv', header=None)
 
 numeric_cols = correct_types[correct_types[1].isin(['int64', 'int32'])][0].tolist()
 boolean_cols = correct_types[correct_types[1] == 'bool'][0].tolist()
@@ -741,7 +743,7 @@ for col in df.columns: # type: ignore
 table = pa.Table.from_pandas(df)
 
 # Write the PyArrow Table to a Parquet file
-pq.write_table(table, f'***REMOVED-PATH***/OP_Training_Data__Processed_{site_name}.parquet')
+pq.write_table(table, f'{DATA_DIR}/OP_Training_Data__Processed_{site_name}.parquet')
 
     # Set the column that is the target variable
 target = 'dna_flag'
@@ -750,7 +752,7 @@ target = 'dna_flag'
 column_headers = df.columns.tolist()
 
 column_headers = pd.DataFrame(column_headers)
-column_headers.to_csv('Data/Input_Headers.csv', index=False, header=False)
+column_headers.to_csv(f'{DATA_DIR}/Input_Headers.csv', index=False, header=False)
 
-print(f"Data processing complete. Processed data saved to '***REMOVED-PATH***/OP_Training_Data__Processed_{site_name}.parquet'.")
+print(f"Data processing complete. Processed data saved to '{DATA_DIR}/OP_Training_Data__Processed_{site_name}.parquet'.")
 # %%

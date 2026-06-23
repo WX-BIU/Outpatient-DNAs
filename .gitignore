@@ -16,3 +16,17 @@
 
 #All log files
 *.log
+
+# Secrets / local environment
+.env
+
+# Python bytecode
+__pycache__/
+*.pyc
+
+# OS junk
+Thumbs.db
+
+# Trained model / encoder artifacts (private, regenerate via training scripts)
+*.pkl
+/xgboost_*.json

@@ -1,0 +1,391 @@
+column
+Age on Appointment
+Language_Spoken
+Religion
+Safeguarding Alert
+In Care Home
+Is Homeless
+Local Authority Code
+NOK Relation
+NOK PostCode
+NOK Mobile Telephone
+IMD Decile
+Latest_Measured_Weight_This_Spell
+Latest_Measured_Height_This_Spell
+Appointment Type
+Appointment Location
+Slot Duration Mins
+Slot Status
+Consultant Code
+Days from Booking to Appointment
+GP Practice Code
+Overseas Visitor Status Code
+Days Wait from Referral
+Referring Consultant Code
+Patient Pathway Org Code
+Ambulance_Score
+Patient_Canx_Score
+Hosp_Canx_Score
+DNA_Score
+Attend_Score
+Distance_To_Apppointment
+Arrival Mode CDS
+Time To Treatment (Mins)
+Last Location
+Presenting Complaint
+Chief Complaint
+Number_of_Red_Blood_Cell_Counts
+AE_Decisions_to_Admit_12mths
+Avg_AE_Time_12Mths
+Std_AE_Time_12Mths
+Total_Admissions
+Avg_LoS_Last_12mths
+StDev_LoS_12mths
+Days_Between_Discharge_and_Appointment
+Latest_Discharge_Destination
+Latest_Discharge_CDS_APC_ID
+Admin_Type
+Ward
+Last_IP_HRG
+Last_IP_Proc
+Avg_Charlston_Score_Last_24_Months
+Patient_Died
+IP_Diag_1
+IP_Spec
+IP_LoS
+Max_NEWS_Last_24_Months
+First_C_reactive_protein
+First_Haemoglobin_Result
+First_White_Blood_Count
+First_Alanine_Aminotransferase
+First_Troponin_Result
+First_Urea_Result
+First_Creatinine_Result
+First_Estimated_GFR
+Latest_Folate_Result
+Latest_T4_Result
+Oral_Antibiotics
+Oral_Antibiotics_Order_DateTm
+IV_Antibiotics
+IV_Analgesicis
+Diuretics
+apixaban
+aspirin
+atorvastatin
+clopidogrel
+dabigatran
+rivaroxaban
+ticagrelor
+Latest_Discharge_Pathway
+dna_flag
+drug_flag
+img_flag
+last_ae_flag
+service_usage_flag
+bloods_flag
+UBRN_flag
+Pathway_flag
+Has_Slot_Template_flag
+Slot_Time
+Day_of_Week
+Month
+Has_Mobile_Number
+Gender_Female
+Gender_Indeterminate (unable to be classified as either male or female)
+Gender_Male
+Gender_Not Known
+Gender_Not Known (PERSON STATED GENDER CODE not recorded)
+Gender_Not Specified
+Ethnicity_Asian - Any Other Asian Background
+Ethnicity_Asian or Asian British - Bangladeshi
+Ethnicity_Asian or Asian British - Indian
+Ethnicity_Asian or Asian British - Pakistani
+Ethnicity_Black - Any Other Black Background
+Ethnicity_Black or Black British - African
+Ethnicity_Black or Black British - Caribbean
+Ethnicity_Mixed - Any Other Mixed Background
+Ethnicity_Mixed - White and Asian
+Ethnicity_Mixed - White and Black African
+Ethnicity_Mixed - White and Black Caribbean
+Ethnicity_Other - Any Other Ethnic Group
+Ethnicity_Other - Chinese
+Ethnicity_Other - Not Stated
+Ethnicity_Patient Refused
+Ethnicity_White - Any Other White Background
+Ethnicity_White - British
+Ethnicity_White - Irish
+Ethnicity_White British - ethnic category 2001 census
+Site Responsible_Royal London
+Physical_Site_Newham
+Physical_Site_Royal London
+Physical_Site_St Bart's
+Physical_Site_Whipps Cross
+Specialty_Adult Mental Illness
+Specialty_Allergy
+Specialty_Anaesthetics
+Specialty_Anticoagulant Service
+Specialty_Audio Vestibular Medicine
+Specialty_Audiology Service
+Specialty_Breast Surgery
+Specialty_Cardiac Surgery
+Specialty_Child And Adolescent Psychiatry
+Specialty_Clinical Genetics
+Specialty_Clinical Haematology
+Specialty_Clinical Immunology
+Specialty_Clinical Neurophysiology
+Specialty_Clinical Psychology
+Specialty_Colorectal Surgery
+Specialty_Dental Medicine
+Specialty_Dermatology
+Specialty_Diabetic Education Service
+Specialty_Diabetic Medicine
+Specialty_Diagnostic Imaging
+Specialty_Dietetics
+Specialty_Ear Nose and Throat
+Specialty_Emergency Medicine
+Specialty_Endocrinology and Diabetes
+Specialty_Gastroenterology
+Specialty_General Internal Medicine
+Specialty_General Surgery
+Specialty_Genitourinary Medicine
+Specialty_Geriatric Medicine
+Specialty_Gynaecological Oncology
+Specialty_Gynaecology
+Specialty_Haemophilia
+Specialty_Hepatobiliary & Pancreatic Surgery
+Specialty_Hepatology
+Specialty_Infectious Diseases
+Specialty_Intensive Care Medicine
+Specialty_Interventional Radiology
+Specialty_Learning Disability
+Specialty_Maxillo-Facial Surgery
+Specialty_Midwifery
+Specialty_Neonatology
+Specialty_Neurology
+Specialty_Neurosurgery
+Specialty_Obstetrics
+Specialty_Occupational Therapy
+Specialty_Ophthalmology
+Specialty_Optometry
+Specialty_Oral Surgery
+Specialty_Orthodontics
+Specialty_Orthoptics
+Specialty_Orthotics
+Specialty_Paediatric Audiological Medicine
+Specialty_Paediatric Cardiology
+Specialty_Paediatric Clinical Haematology
+Specialty_Paediatric Cystic Fibrosis
+Specialty_Paediatric Dentistry
+Specialty_Paediatric Dermatology
+Specialty_Paediatric Diabetic Medicine
+Specialty_Paediatric Ear Nose And Throat
+Specialty_Paediatric Endocrinology
+Specialty_Paediatric Epilepsy
+Specialty_Paediatric Gastroenterology Service
+Specialty_Paediatric Gastrointestinal Surgery
+Specialty_Paediatric Infectious Diseases
+Specialty_Paediatric Intensive Care
+Specialty_Paediatric Maxillo-Facial Surgery
+Specialty_Paediatric Medical Oncology
+Specialty_Paediatric Nephrology
+Specialty_Paediatric Neurology
+Specialty_Paediatric Neurosurgery
+Specialty_Paediatric Ophthalmology
+Specialty_Paediatric Plastic Surgery
+Specialty_Paediatric Respiratory Medicine
+Specialty_Paediatric Rheumatology
+Specialty_Paediatric Surgery
+Specialty_Paediatric Trauma And Orthopaedics
+Specialty_Paediatric Urology
+Specialty_Paediatrics
+Specialty_Pain Management
+Specialty_Physiotherapy
+Specialty_Plastic Surgery
+Specialty_Podiatry
+Specialty_Rehabilitation Medicine
+Specialty_Renal Medicine
+Specialty_Respiratory Medicine
+Specialty_Restorative Dentistry
+Specialty_Rheumatology
+Specialty_Speech And Language Therapy
+Specialty_Spinal Surgery Service
+Specialty_Stroke Medicine
+Specialty_Thoracic Surgery
+Specialty_Transient Ischaemic Attack
+Specialty_Transplantation Surgery
+Specialty_Trauma & Orthopaedics
+Specialty_Trauma Surgery Service
+Specialty_Unknown
+Specialty_Upper Gastrointestinal Surgery Service
+Specialty_Urology
+Specialty_Vascular Surgery
+Specialty_Well Babies
+Administrative Category_Amenity Patient
+Administrative Category_Category II Patient
+Administrative Category_NHS Patient
+Administrative Category_Not known: a validation error
+Administrative Category_Private Patient
+First Attendance_First Attendance Face to Face
+First Attendance_First Telephone or Telemedicine consultation
+First Attendance_Follow-up Attendance Face to Face
+First Attendance_Follow-up Telephone or Telemedicine consultation
+Communication Method_Face to Face
+Communication Method_Telephone
+Communication Method_Video
+Resource Type_AHP
+Resource Type_Antenatal
+Resource Type_Consultant
+Resource Type_Dietician
+Resource Type_MDT
+Resource Type_Medical
+Resource Type_Midwife
+Resource Type_Multi Disciplinary Team
+Resource Type_Nurse
+Resource Type_Orthoptist
+Resource Type_Other
+Resource Type_Pharmacy
+Resource Type_Tech
+Resource Type_Telephone
+Resource Type_Therapist
+Referral Source_Consultant to Consultant Referral
+Referral Source_Following an A&E attendance
+Referral Source_GP Referral
+Referral Source_Other
+Referral Source_Self Referral
+Referral Priority_Routine
+Referral Priority_Two Week Wait
+Referral Priority_Urgent
+CDS Record Type_020
+CDS Record Type_021
+Attendance Mode_Face to Face
+Attendance Mode_Virtual
+RTT Status_Active Monitoring
+RTT Status_After First Definitive Treatment
+RTT Status_Consultant referral
+RTT Status_Decision not to treat made
+RTT Status_Did not attend
+RTT Status_End of Active Monitoring
+RTT Status_First activity in a RTT Period
+RTT Status_Not applicable
+RTT Status_Not yet known
+RTT Status_Not yet referred for treatment
+RTT Status_Patient declined offered treatment
+RTT Status_Patient died before treatment
+RTT Status_Start of Active Monitoring - Care Professional initiated
+RTT Status_Start of Active Monitoring - Patient initiated
+RTT Status_Start of First Definitive Treatment.
+RTT Status_Subsequent activity during a RTT Period
+RTT Status_Transfer to another Health Care Provider
+Lead Clinician Type_Consultant
+Lead Clinician Type_Midwife
+Lead Clinician Type_Nurse
+Lead Clinician Type_Other health care professional
+Problem_List_Flag
+Problem_BMI 30+ - obesity
+Problem_Non-smoker
+Problem_No Chronic Problems
+Problem_Hypertension
+Problem_At risk of falls
+Problem_Pregnancy.
+Problem_Current smoker
+Problem_Ex-smoker
+Problem_Referral to smoking cessation service declined
+Problem_Underweight
+Problem_Asthma
+Problem_Gestational diabetes
+Problem_Depression
+Problem_Body mass index 40+ - severely obese
+Problem_Type 2 diabetes mellitus
+Problem_Referral to stop-smoking clinic
+Problem_BMI (body mass index) 40+ - severely obese
+Problem_Hypercholesterolaemia
+Problem_Back pain
+Problem_Migraine
+Problem_Hypothyroidism
+Problem_Coordinated support plan
+Problem_MRSA
+Problem_Nicotine replacement therapy refused
+Problem_Vitamin D deficiency
+Problem_Obesity
+Problem_Anaemia
+Problem_Essential hypertension
+Problem_Diabetes mellitus type 2
+Problem_HTN - Hypertension
+Problem_COVID-19
+Problem_ESBL Escherichia coli
+Problem_Osteoarthritis
+Problem_Anxiety
+Problem_Iron deficiency anaemia
+Problem_Caesarean delivery
+Problem_GDM - Gestational diabetes mellitus
+Problem_COPD - Chronic obstructive pulmonary disease
+Problem_HLA (human leucocyte antigen) B5701
+Problem_Epilepsy
+Problem_Diabetes mellitus
+Problem_Urinary incontinence
+Problem_Chronic viral hepatitis B
+Problem_Anxiety disorder
+Problem_Recurrent falls
+Problem_Atrial fibrillation
+Problem_Rheumatoid arthritis
+Problem_Safeguarding
+Problem_Learning disability
+Problem_Hypercholesterolemia
+Ethnicity_
+Ethnicity_Ethnic category not stated - 2001 census
+Site Responsible_St Bart's
+Specialty_Cardiac Rehabilitation
+Specialty_Cardiology
+Specialty_Cardiothoracic Surgery
+Specialty_Clinical Oncology
+Specialty_Clinical Pharmacology
+Specialty_Congenital Heart Disease
+Specialty_Medical Oncology
+Specialty_Paediatric Pain Management
+Specialty_Palliative Medicine
+Specialty_Podiatric Surgery
+Specialty_Respiratory Physiology
+Resource Type_Radiographer
+Problem_Breast cancer
+Problem_AF - Atrial fibrillation
+Problem_IHD - Ischaemic heart disease
+Problem_Heart failure
+Problem_Nicotine replacement therapy
+Problem_CAD - Coronary artery disease
+Problem_High cholesterol
+Problem_Chemotherapy
+Problem_Coronary artery disease
+Problem_Chest pain
+Problem_Ischaemic heart disease
+Problem_CKD - chronic kidney disease
+Problem_At risk of venous thromboembolus
+Problem_OSA - Obstructive sleep apnoea
+Problem_Gout
+Ethnicity_Other White background - ethnic category 2001 census
+Site Responsible_Newham
+Specialty_Liaison Psychiatry
+Problem_Gestational diabetes mellitus
+Problem_NAD - No abnormality detected
+Problem_Delivery by emergency caesarean section
+Problem_No abnormality detected
+Problem_Osteoarthritis of knee
+Problem_Miscarriage
+Problem_Hyperthyroidism
+Problem_Hospital admission
+Problem_emergency
+Problem_direct
+Problem_Pregnancy and type 2 diabetes mellitus
+Site Responsible_Whipps Cross
+Specialty_Adult Cystic Fibrosis
+Specialty_Community Paediatrics
+Specialty_Drama Therapy
+Specialty_Medical Psychotherapy
+Resource Type_GP with Specialist interest
+Resource Type_Optometrist
+Resource Type_Psych
+Problem_Exposure to viral disease
+Problem_Abdominal pain
+Problem_Dementia
+Problem_Frailty
+Problem_Type 1 diabetes mellitus
+Problem_Escherichia coli

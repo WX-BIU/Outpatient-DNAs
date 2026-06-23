@@ -19,8 +19,8 @@ import urllib
 import pickle
 import pyarrow as pa
 import pyarrow.parquet as pq
-#sys.path.insert(1, '***REMOVED-SHARE***/P&I/Central BIU New/Team Admin and Misc/Automation/HardsD/pythonProjects/Utilities/Snippets/')
-#import startEndLogDateTime as log
+
+from config import DATA_DIR, sql_connection_string
 
 
 #Set up field handling
@@ -201,13 +201,7 @@ def extract_data_from_sql(site_name):
 
    #site_name = 'St Barts'
 
-    server = '***REMOVED-SQL-SERVER***'
-    database = 'BH_INFORMATION'
-    params = urllib.parse.quote_plus(
-        f"DRIVER={{ODBC Driver 17 for SQL Server}};SERVER={server};DATABASE={database};Trusted_Connection=yes"
-    )
-    
-    engine = create_engine(f"mssql+pyodbc:///?odbc_connect={params}")
+    engine = create_engine(sql_connection_string())
 
     query = f"""
         SELECT *
@@ -283,7 +277,7 @@ def extract_data_from_sql(site_name):
             df[col] = df[col].fillna('missing').astype(str).str.strip().str.lower()
 
     
-    encoderFile = "***REMOVED-SHARE***/01 Whipps Cross BI/4 Projects/Outpatient DNAs/Data/ordinal_encoder_all_sites.pkl"
+    encoderFile = f"{DATA_DIR}/ordinal_encoder_all_sites.pkl"
     with open(encoderFile, 'rb') as f:
         loaded_encoder = pickle.load(f)
 
@@ -295,7 +289,7 @@ def extract_data_from_sql(site_name):
 
   # Replace spaces with underscores for file naming
 
-    csvFile = f"***REMOVED-SHARE***/01 Whipps Cross BI/4 Projects/Outpatient DNAs/Data/xgboost_DNA_{site}_features.csv"
+    csvFile = f"{DATA_DIR}/xgboost_DNA_{site}_features.csv"
     required_features_df = pd.read_csv(csvFile)
     required_columns = required_features_df['feature'].tolist()
     
@@ -325,7 +319,7 @@ def extract_data_from_sql(site_name):
 
     df.drop(columns=extra_columns, inplace=True, errors='ignore')
 
-    correct_types = pd.read_csv('***REMOVED-SHARE***/01 Whipps Cross BI/4 Projects/Outpatient DNAs/Data/Corrected_Column_Types.csv', header=None)
+    correct_types = pd.read_csv(f'{DATA_DIR}/Corrected_Column_Types.csv', header=None)
 
     numeric_cols = correct_types[correct_types[1].isin(['int64', 'int32'])][0].tolist()
     boolean_cols = correct_types[correct_types[1] == 'bool'][0].tolist()
@@ -421,7 +415,7 @@ def predict_dna(df, site):
 
     df_processed = df.copy()
 
-    jsonFile = f"***REMOVED-SHARE***/01 Whipps Cross BI/4 Projects/Outpatient DNAs/Data/xgboost_DNA_{safe_site}.json"
+    jsonFile = f"{DATA_DIR}/xgboost_DNA_{safe_site}.json"
     model = XGBClassifier()
     model.load_model(jsonFile)
 

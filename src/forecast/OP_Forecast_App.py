@@ -5,6 +5,8 @@ import plotly.express as px
 import matplotlib
 from matplotlib.colors import to_hex
 
+from config import SQL_VIEW_SCHEMA, sql_connection_string
+
 st.set_page_config(page_title="Outpatient DNA Forecast", layout="wide")
 
 # NHS styling
@@ -66,33 +68,26 @@ st.markdown(
 
 
 # Database connection details
-server = '***REMOVED-SQL-SERVER***'
-database = 'BH_INFORMATION'
-table_name = 'v_Combined_Future_OP_Forecast'
-
-# Construct the SQLAlchemy connection string
-connection_string = f"mssql+pyodbc://@{server}/{database}?driver=ODBC+Driver+17+for+SQL+Server&Trusted_Connection=yes"
-
-#print(f"Connection String: {connection_string}")
+table_name = "v_Combined_Future_OP_Forecast"
 
 # Create the SQLAlchemy engine
-engine = create_engine(connection_string)
+engine = create_engine(sql_connection_string())
+
 
 # Load data from the database
 @st.cache_data
 def load_data():
-    #query = f"SELECT * FROM {table_name}"
-    query = r"SELECT * FROM [***REMOVED-LOGIN***].[v_Combined_Future_OP_Forecast]"
+    query = f"SELECT * FROM [{SQL_VIEW_SCHEMA}].[{table_name}]"
     with engine.connect() as connection:
         data = pd.read_sql(query, connection)
     return data
 
 def DNA_Risk(prob):
-    if prob < 0.5:
+    if prob < 0.15:
         return "Low"
-    elif prob < 0.8:
+    elif prob < 0.50:
         return "Medium"
-    elif prob < 0.9:
+    elif prob < 0.80:
         return "High"
     else:
         return "Very High"

@@ -13,7 +13,11 @@ import urllib
 import pickle
 import pyarrow as pa
 import pyarrow.parquet as pq
-sys.path.insert(1, '***REMOVED-SHARE***/P&I/Central BIU New/Team Admin and Misc/Automation/HardsD/pythonProjects/Utilities/Snippets/')
+
+from config import DATA_DIR, NOTIFY_EMAIL_CC, NOTIFY_EMAIL_SENDER, NOTIFY_EMAIL_TO, UTILITIES_PATH, sql_connection_string
+
+if UTILITIES_PATH:
+    sys.path.insert(1, UTILITIES_PATH)
 import startEndLogDateTime as log
 
 
@@ -198,13 +202,7 @@ def extract_data_from_sql(site_name):
 
     #site_name = 'Whipps Cross'
 
-    server = '***REMOVED-SQL-SERVER***'
-    database = 'BH_INFORMATION'
-    params = urllib.parse.quote_plus(
-        f"DRIVER={{ODBC Driver 17 for SQL Server}};SERVER={server};DATABASE={database};Trusted_Connection=yes"
-    )
-    
-    engine = create_engine(f"mssql+pyodbc:///?odbc_connect={params}")
+    engine = create_engine(sql_connection_string())
 
     if site_name == "St Barts":
         safe_site = "St Bart's"
@@ -232,7 +230,7 @@ def extract_data_from_sql(site_name):
     #df.count()
     #print(df['Activity_Date'].min())
 
-    save_path = f'***REMOVED-SHARE***/01 Whipps Cross BI/4 Projects/Outpatient DNAs/Data/OP_Future_Dataset_{site_name}.parquet'
+    save_path = f'{DATA_DIR}/OP_Future_Dataset_{site_name}.parquet'
     #print(save_path)
 
     pq.write_table(table, save_path)
@@ -255,7 +253,7 @@ def process_data(site):
     #site = 'Whipps Cross'
     print(f"Processing data for {site}...")
     
-    df = pq.read_table(f"***REMOVED-SHARE***/01 Whipps Cross BI/4 Projects/Outpatient DNAs/Data/OP_Future_Dataset_{site}.parquet").to_pandas()
+    df = pq.read_table(f"{DATA_DIR}/OP_Future_Dataset_{site}.parquet").to_pandas()
     
     #df.count()
 
@@ -311,7 +309,7 @@ def process_data(site):
 
     df = df.drop(columns='RTT Status_Did not attend', errors='ignore')
 
-    encoderFile = "***REMOVED-SHARE***/01 Whipps Cross BI/4 Projects/Outpatient DNAs/Data/ordinal_encoder_all_sites.pkl"
+    encoderFile = f"{DATA_DIR}/ordinal_encoder_all_sites.pkl"
     with open(encoderFile, 'rb') as f:
         loaded_encoder = pickle.load(f)
 
@@ -319,7 +317,7 @@ def process_data(site):
 
     site = site.replace("'", "")  # Replace spaces with underscores for file naming
 
-    csvFile = f"***REMOVED-SHARE***/01 Whipps Cross BI/4 Projects/Outpatient DNAs/Data/xgboost_DNA_{site}_features.csv"
+    csvFile = f"{DATA_DIR}/xgboost_DNA_{site}_features.csv"
     required_features_df = pd.read_csv(csvFile)
     required_columns = required_features_df['feature'].tolist()
     
@@ -349,7 +347,7 @@ def process_data(site):
 
     df.drop(columns=extra_columns, inplace=True, errors='ignore')
 
-    correct_types = pd.read_csv('***REMOVED-SHARE***/01 Whipps Cross BI/4 Projects/Outpatient DNAs/Data/Corrected_Column_Types.csv', header=None)
+    correct_types = pd.read_csv(f'{DATA_DIR}/Corrected_Column_Types.csv', header=None)
 
     numeric_cols = correct_types[correct_types[1].isin(['int64', 'int32'])][0].tolist()
     boolean_cols = correct_types[correct_types[1] == 'bool'][0].tolist()
@@ -453,7 +451,7 @@ def predict_dna(df, site):
 
     df_processed = df.copy()
 
-    jsonFile = f"***REMOVED-SHARE***/01 Whipps Cross BI/4 Projects/Outpatient DNAs/Data/xgboost_DNA_{safe_site}.json"
+    jsonFile = f"{DATA_DIR}/xgboost_DNA_{safe_site}.json"
     model = XGBClassifier()
     model.load_model(jsonFile)
 
@@ -480,7 +478,7 @@ def predict_dna(df, site):
     df_with_forecast = df_processed.copy()
     df_with_forecast = pd.concat([df_with_forecast, forecast_df, forecast_prob_df, forecast_certainty_df], axis=1)
 
-    base_data = pq.read_table(f'***REMOVED-SHARE***/01 Whipps Cross BI/4 Projects/Outpatient DNAs/Data/OP_Future_Dataset_{site}.parquet').to_pandas()
+    base_data = pq.read_table(f'{DATA_DIR}/OP_Future_Dataset_{site}.parquet').to_pandas()
     base_data = base_data[[
                     'Reporting_Site',
                     'MRN', 
@@ -502,7 +500,7 @@ def predict_dna(df, site):
     
     table = pa.Table.from_pandas(base_data_with_forecast)
 
-    forecast_file = f'***REMOVED-SHARE***/01 Whipps Cross BI/4 Projects/Outpatient DNAs/Data/OP_Forecast_{site}.parquet'
+    forecast_file = f'{DATA_DIR}/OP_Forecast_{site}.parquet'
     pq.write_table(table, forecast_file)
 
     log.endText(endFunction)
@@ -519,15 +517,10 @@ def store_to_sql(site, base_data_with_forecast):
     
     site_name = site.replace("'", "")
 
-    server = '***REMOVED-SQL-SERVER***'
-    database = 'BH_INFORMATION'
     table_name = f'{site_name}_Future_OP_Forecast'
 
-    # Construct the SQLAlchemy connection string
-    connection_string = f"mssql+pyodbc://@{server}/{database}?driver=ODBC+Driver+17+for+SQL+Server&Trusted_Connection=yes"
-
     # Create the SQLAlchemy engine
-    engine = create_engine(connection_string)
+    engine = create_engine(sql_connection_string())
 
     #Store the DataFrame into the SQL table
     try:
@@ -558,7 +551,7 @@ def combine_parquet_files():
     # Combine all parquet files into one
     import glob
 
-    file_pattern = '***REMOVED-SHARE***/01 Whipps Cross BI/4 Projects/Outpatient DNAs/Data/OP_Future_Dataset_*.parquet'
+    file_pattern = f'{DATA_DIR}/OP_Future_Dataset_*.parquet'
     all_files = glob.glob(file_pattern)
 
     if not all_files:
@@ -566,8 +559,8 @@ def combine_parquet_files():
         return
 
     combined_df = pd.concat([pq.read_table(file).to_pandas() for file in all_files], ignore_index=True)
-    
-    combined_file_path = '***REMOVED-SHARE***/01 Whipps Cross BI/4 Projects/Outpatient DNAs/Data/Combined_OP_Future_Dataset.parquet'
+
+    combined_file_path = f'{DATA_DIR}/Combined_OP_Future_Dataset.parquet'
     pq.write_table(pa.Table.from_pandas(combined_df), combined_file_path)
 
     log.endText(endFunction)
@@ -601,19 +594,12 @@ def emailFailure():
     
     outlook = win32com.client.Dispatch('outlook.application')
     mail = outlook.CreateItem(0)
-    mail.SentOnBehalfOfName = '***REMOVED-EMAIL***'
+    mail.SentOnBehalfOfName = NOTIFY_EMAIL_SENDER
     now = log.getTimeStampUK()
     nowData = log.getTimeStampSQL()
-    # mail.To = """
-    #     HARDS, David (BARTS HEALTH NHS TRUST) <***REMOVED-EMAIL***>
-    # """
-    mail.To = """
-        ***REMOVED-EMAIL***
-    """
-    mail.Cc = """
-        BUSINESS.INTELLIGENCEUNIT (BARTS HEALTH NHS TRUST) <***REMOVED-EMAIL***>
-    """
-    mail.Subject = f"""Outpatient DNA Forecast: Failure. {now}""" 
+    mail.To = NOTIFY_EMAIL_TO
+    mail.Cc = NOTIFY_EMAIL_CC
+    mail.Subject = f"""Outpatient DNA Forecast: Failure. {now}"""
     
     mail.Body =f"""Outpatient DNA Forecast failed.
     Failed at {nowData}.
