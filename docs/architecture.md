@@ -52,6 +52,9 @@ Streamlit app (OP_Forecast_App.py)
 `schema/` contains header-only stubs of every file in this flow so the shape
 of inputs/outputs is documented without publishing real patient data.
 
+For the detailed table-by-table / script-by-script ins-and-outs (including the SQL layer and a
+full pipeline diagram), see [pipeline_data_flow.md](pipeline_data_flow.md).
+
 ## Configuration
 
 All Trust-specific values (SQL Server hostname, schema names, data

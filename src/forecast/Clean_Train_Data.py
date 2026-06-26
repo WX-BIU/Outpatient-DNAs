@@ -435,9 +435,21 @@ problem_counts = Counter(problem_series)
 top_50_problems = [problem for problem, count in problem_counts.most_common(50)]
 
     # Step 4: One-hot encode these top 50 problems
-for problem in top_50_problems:
-    df[f'Problem_{problem}'] = p_df.apply(lambda x: int(problem in x.split(', ')) \
-                                            if pd.notna(x) else 0)
+    # Build all Problem_* columns in one pass and concat once, rather than assigning
+    # each column individually (avoids fragmenting the DataFrame - see pandas
+    # PerformanceWarning - and is much faster for 50 columns).
+problem_sets = p_df.apply(lambda x: set(x.split(', ')) if pd.notna(x) else set())
+problem_cols = pd.DataFrame(
+    {
+        f'Problem_{problem}': problem_sets.apply(lambda s, problem=problem: int(problem in s))
+        for problem in top_50_problems
+    },
+    index=df.index,
+)
+# Drop any same-named columns first so concat can't create duplicate column
+# labels (pd.concat does not overwrite like df[col] = ... would).
+df = df.drop(columns=problem_cols.columns, errors='ignore')
+df = pd.concat([df, problem_cols], axis=1)
 
 #drop the problem list column
 

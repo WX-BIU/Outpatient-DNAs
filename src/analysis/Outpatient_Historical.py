@@ -534,10 +534,11 @@ def store_to_sql(site, base_data_with_forecast):
     try:
         with engine.begin() as connection:
             base_data_with_forecast.to_sql(
-                    table_name, 
-                    connection, 
-                    if_exists='replace', 
-                    index=False, 
+                    table_name,
+                    connection,
+                    schema='dbo',
+                    if_exists='replace',
+                    index=False,
                     chunksize=10000)
         print(f"DataFrame successfully stored in the table '{table_name}' in batches of 5000 rows.")
         # emailSuccess()

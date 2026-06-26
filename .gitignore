@@ -30,3 +30,9 @@ Thumbs.db
 # Trained model / encoder artifacts (private, regenerate via training scripts)
 *.pkl
 /xgboost_*.json
+
+# Debug/monitoring scripts that catalogue the full DB layout in one place -
+# kept locally, not published in this public repo.
+/sql/Debug_Scripts.sql
+/sql/debug_current_stored_proc.sql
+/sql/Archived_SQL/
