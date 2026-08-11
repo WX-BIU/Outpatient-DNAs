@@ -11,8 +11,19 @@
 # This column is more populated in historical data than future data and
 # was flagged as the feature with the biggest gain.
 
+# 11/08/2026
+# Removed Slot Status for the same reason: crosstabbing it against the DNA outcome
+# showed Slot Status = "Removed" carries a ~90% DNA rate vs a ~9-10% baseline for
+# Active/NULL - almost certainly a status the slot is moved to as part of the DNA
+# workflow itself, not something knowable ahead of a future appointment. It was
+# dominating gain in Feature_Importance_Analysis.py (see feature_importance_universal.md
+# note / MEMORY.md "Slot Status leakage").
+
 
 import os
+import sys
+from pathlib import Path
+
 import pyarrow.parquet as pq
 import numpy as np
 import pandas as pd
@@ -21,7 +32,6 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import seaborn as sns
-import shap
 from sklearn.model_selection import train_test_split
 from sklearn.metrics import (
     accuracy_score,
@@ -36,12 +46,16 @@ from sklearn.metrics import (
 )
 from xgboost import XGBClassifier
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "analysis"))
+import shap_utils
+
 DROP_COLS = [
     "NOK PostCode",
     "NOK Mobile Telephone",
     "Oral_Antibiotics_Order_DateTm",
     "Latest_Discharge_CDS_APC_ID",
     "RTT Status_Did not attend",
+    "Slot Status",
 ]
 
 
@@ -98,7 +112,12 @@ def evaluate_model_performance(
     Outputs are written to Data/<site_name>/:
     metrics_summary.csv, confusion_matrix.png, roc_curve.png,
     feature_importance.csv, feature_importance.png,
-    shap_summary_plot.png, shap_bar_plot.png, shap_force_plot.png
+    shap_summary_plot.png, shap_grouped_importance.png/.csv,
+    shap_categorical_breakdown.png, shap_high_risk_drivers.png,
+    observed_dna_rate_by_category.png/.csv, plus the persisted SHAP sample
+    (shap_X_sample.parquet, shap_values.npy, shap_y_proba_sample.npy,
+    shap_meta.json) that Feature_Importance_Analysis.py and
+    Specialty_SHAP_Analysis.py reuse rather than recomputing.
     """
     out_dir = os.path.join("Data", site_name)
     os.makedirs(out_dir, exist_ok=True)
@@ -192,34 +211,54 @@ def evaluate_model_performance(
     plt.close(fig)
 
     # --- SHAP explanations ---
-    # print(f"[{site_name}] Computing SHAP values (this may take a moment)...")
-    # explainer = shap.TreeExplainer(model)
-    # shap_values = explainer.shap_values(X_test)
+    print(f"[{site_name}] Sampling rows for SHAP computation...")
+    X_shap = shap_utils.sample_for_shap(X_test)
+    y_proba_shap = model.predict_proba(X_shap)[:, 1]
 
-    # # Summary (beeswarm)
-    # shap.summary_plot(shap_values, X_test, show=False)
-    # plt.title(f"SHAP Summary — {site_name}")
-    # plt.tight_layout()
-    # plt.savefig(os.path.join(out_dir, 'shap_summary_plot.png'), dpi=150, bbox_inches='tight')
-    # plt.close()
+    print(f"[{site_name}] Computing SHAP values on {len(X_shap):,} rows...")
+    shap_values, expected_value = shap_utils.compute_shap_values(model, X_shap)
 
-    # # Bar (mean |SHAP|)
-    # shap.summary_plot(shap_values, X_test, plot_type='bar', show=False)
-    # plt.title(f"SHAP Feature Importance — {site_name}")
-    # plt.tight_layout()
-    # plt.savefig(os.path.join(out_dir, 'shap_bar_plot.png'), dpi=150, bbox_inches='tight')
-    # plt.close()
+    shap_utils.save_shap_artifacts(
+        out_dir, X_shap, shap_values, y_proba_shap, expected_value,
+        feature_names=list(X_shap.columns),
+    )
 
-    # # Force plot for first test sample
-    # shap.force_plot(
-    #     explainer.expected_value,
-    #     shap_values[0],
-    #     X_test.iloc[0],
-    #     matplotlib=True,
-    #     show=False,
-    # )
-    # plt.savefig(os.path.join(out_dir, 'shap_force_plot.png'), dpi=150, bbox_inches='tight')
-    # plt.close()
+    decode_map = shap_utils.load_label_decode_map()
+    X_plot, shap_plot = shap_utils.subsample_for_plot(X_shap, shap_values)
+
+    # Widened, decode-aware beeswarm - "what matters overall"
+    shap_utils.plot_shap_beeswarm(
+        shap_plot, X_plot, os.path.join(out_dir, "shap_summary_plot.png"), site_name,
+    )
+
+    # Grouped (one-hot-aggregated) importance - doesn't undercount fields
+    # fragmented across many one-hot dummy columns
+    grouped_df = shap_utils.grouped_mean_abs_shap(shap_values, list(X_shap.columns), decode_map)
+    grouped_df.to_csv(os.path.join(out_dir, "shap_grouped_importance.csv"), index=False)
+    shap_utils.plot_grouped_importance_bar(
+        grouped_df, os.path.join(out_dir, "shap_grouped_importance.png"), site_name,
+    )
+
+    # Which decoded category is driving each label-encoded feature's force
+    shap_utils.plot_categorical_shap_breakdown(
+        shap_plot, X_plot, list(X_shap.columns), decode_map,
+        os.path.join(out_dir, "shap_categorical_breakdown.png"), site_name,
+    )
+
+    # What's driving the highest-risk predictions specifically
+    shap_utils.plot_high_risk_drivers(
+        shap_values, X_shap, y_proba_shap,
+        os.path.join(out_dir, "shap_high_risk_drivers.png"), site_name,
+    )
+
+    # Plain observed DNA-rate-by-category - non-SHAP, stakeholder-friendly.
+    # Uses the full X_test/y_test (cheap groupby-mean), not the SHAP sample,
+    # for a more statistically stable rate.
+    shap_utils.plot_observed_dna_rate_panel(
+        X_test, y_test, decode_map, grouped_df,
+        os.path.join(out_dir, "observed_dna_rate_by_category.png"),
+        site_name, csv_path=os.path.join(out_dir, "observed_dna_rate_by_category.csv"),
+    )
 
     print(f"[{site_name}] Evaluation outputs saved to: {out_dir}/")
 

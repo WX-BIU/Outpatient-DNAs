@@ -20,181 +20,28 @@ import pickle
 import pyarrow as pa
 import pyarrow.parquet as pq
 
-from config import DATA_DIR, sql_connection_string
+from pathlib import Path as _Path
+sys.path.insert(0, str(_Path(__file__).resolve().parent.parent / "forecast"))
 
+from config import DATA_DIR, sql_connection_string
+from feature_lists import (
+    system_fields as system,
+    demographics,
+    oupatient_base,
+    outpatient_scores,
+    last_ae,
+    service_factors,
+    service_usage,
+    last_admission,
+    bloods,
+    drugs,
+    imaging,
+    label_encode,
+    one_hot_encode,
+    encode_differently,
+)
 
 #Set up field handling
-
-system = ['OPA_ID', 'Person ID', 'Encounter_Id', 
-        'MRN','Attendance Id', 'Episode Id','Fin Number', 
-        'Visit Id', 'CDS Record Type', 'UBRN','Patient Pathway Id',
-        'SUS Is Valid', 
-        'Record Update Date',
-        'Patient Pathway Id',
-        'Latest_IP_Enc_id',
-        'Admission_Encounter_Id']
-
-demographics =  ['Age on Appointment', 
-                'Gender', 'Ethnicity', 'Language_Spoken',
-'Religion', 'Safeguarding Alert', 'In Care Home', 'Is Homeless', 'Local Authority Code', 
-'Resident CCG Code', 'Date of Death - Traced', 'Date of Death – Discovery', 'NOK Relation',
-    'NOK PostCode', 'NOK Mobile Telephone', 'IMD Decile', 'Latest_Measured_Weight_This_Spell', 
-    'Latest_Measured_Height_This_Spell','Latest_Discharge_Pathway',
-'Latest_Discharge_Delay_Days', 'Avg_Delay']
-
-oupatient_base = ['Activity_Date', 'Appointment_Date', 'Reporting_Site', 
-'Physical_Site', 'Physical_Site_not_Reporting_Site', 'Specialty', 
-'Activity Date', 'Site for Reporting', 
-'Site Physical', 'Site Responsible', 'Site Original', 'Division', 'Sub-Division 1', 
-'Spec', 'Administrative Category', 'Appointment Type', 'Appointment Location Text', 
-'Appointment Location', 'First Attendance', 'Attendance Mode', 'Communication Method', 
-'Slot Type', 'Slot Template', 'Slot Template Calculated', 'Slot Start DateTime', 
-'Slot Duration Mins', 'Slot Status', 'Resource', 'Resource Type', 'Attended or Did Not Attend Code', 
-'Attended or Did Not Attend', 'Attendance Outcome', 'Consultant Code', 'Consultant', 
-'Lead Clinician Type', 'Main Specialty', 'Treatment Function', 'Local Sub Specialty Code', 
-'Local Sub Specialty', 'Booking Date', 'Booking Staff', 'Days from Booking to Appointment', 
-'Weeks from Booking to Appointment', 'Last DNA Cancel DateTime', 'Resident CCG', 'GP Code', 
-'GP Practice Code', 'Responsible CCG', 'Overseas Visitor Status Code', 'Referral Received Datetime', 
-'Referral Source', 'Referral Priority Code', 'Referral Priority', 'UBRN', 
-'Referral Service Type Request', 'Days Wait from Referral', 'Referring Consultant Code', 
-'Provider Org Code', 'Provider Org', 'RTT Status Code', 'RTT Status', 'RTT Status Group', 
-'Patient Pathway Org Code', 'Commissioner Org', 'Commissioner Serial No', 
-'NHS Service Agreement No', 'Created By', 'Last Updated By', 'SUS Is Valid', 'Record Update Date' ]
-
-outpatient_scores = ['Ambulance_Score', 'Patient_Canx_Score', 
-'Hosp_Canx_Score', 'DNA_Score', 'Attend_Score', 'Attend_Last_Five_Years', 'DNA_Last_Five_Years',
-'Hosp_Canx_Last_Five_Years', 'Patient_Canx_Last_Five_Years', 'Total_Appointments_Last_Five_Years']
-
-
-last_ae = ['Arrival Mode CDS', 'Time To Initial Assessment (Mins)',
-'Time To Treatment (Mins)', 'Time In Department (Mins)', 'Last Location', 'Presenting Complaint',
-'Chief Complaint', 'Mental Health Status', 'Alcohol Drug Involvement 1']
-
-
-service_factors = ['Number_of_Red_Blood_Cell_Counts', 'Deceased Date', 
-'AE_Attended_All_Types_12mths', 'AE_Decisions_to_Admit_12mths', 'AE_Total_Time_12Mths',
-'Avg_AE_Time_12Mths', 'Std_AE_Time_12Mths', 'Total_Admissions', 'Total_Bed_Days_12mths', 
-'Avg_LoS_Last_12mths', 'StDev_LoS_12mths','Problem_List']
-
-service_usage = ['AE_Attended_All_Types_12mths',
-                'AE_Decisions_to_Admit_12mths',
-                'AE_Total_Time_12Mths',
-                'Avg_AE_Time_12Mths',
-                'Std_AE_Time_12Mths',
-                'Total_Admissions',
-                'Total_Bed_Days_12mths',
-                'Avg_LoS_Last_12mths',
-                'StDev_LoS_12mths',
-                'Problem_List']
-
-last_admission = ['Latest_Discharge_Date', 
-'Days_Between_Discharge_and_Appointment', 'Latest_Discharge_Destination',
-'Latest_Discharge_CDS_APC_ID', 'Admin_Type', 'Ward', 'Last_IP_HRG', 'Last_IP_Proc', 
-'Avg_Charlston_Score_Last_24_Months', 'Patient_Died', 'IP_Diag_1', 'IP_Spec', 'IP_LoS', 
-'Max_NEWS_Last_24_Months', 'Highest_Rockwood_Last_24_Months']
-
-bloods = ['First_C_reactive_protein',
-'First_Haemoglobin_Result', 'First_Lactate_Result', 'First_White_Blood_Count',
-'First_Alanine_Aminotransferase', 'First_Troponin_Result', 'First_Urea_Result', 
-'First_Creatinine_Result', 'First_Estimated_GFR', 'Latest_Folate_Result', 
-'Latest_Vitamin_D_Result', 'Latest_T4_Result', 'First_POCT_02_Result', 
-'First_POCT_C02_Result',
-'Latest_Blood_Culture_Result', 'Date_of_Latest_Blood_Culture', 
-'Latest_Urea_Culture_Result', 'Date_of_Latest_Urea_Culture',]
-
-drugs = ['Oral_Antibiotics', 'Oral_Antibiotics_Order_DateTm', 'IV_Antibiotics',
-'IV_Antibiotics_Order_DateTm', 'Oral_Analgesicis', 'Oral_Analgesicis_Order_DateTm',
-'IV_Analgesicis', 'IV_Analgesicis_Order_DateTm', 'Diuretics', 'Diuretics_Order_DateTm',
-'apixaban', 'aspirin', 'atorvastatin', 'clopidogrel', 'dabigatran', 'rivaroxaban', 
-'ticagrelor']
-
-imaging = ['CT Chest/Abdomen/Pelvis + Contrast', 'CT Chest/Abdomen/Pelvis', 'CT Neck/Chest/Abdomen/Pelvis', 
-'CT Neck/Chest/Abdomen/Pelvis + Contrast', 'CT Chest/Abdomen + Contrast', 'CT Chest and abdomen', 
-'CT Abdomen and pelvis', 'CT Abdomen and pelvis with contrast', 'CT Neck/Chest/Abdomen',
-'CT Neck/Chest/Abdomen + Contrast', 'CT Angiogram aorta', 'CT Chest', 'CT Chest with contrast', 
-'CT Chest low dose', 'CT Chest high resolution', 'US Cardiac Echo Transthoracic',
-'US Cardiac Echo Complex Congenital', 'US Cardiac Echo Stress', 'CT Angiogram pulmonary', 
-'CT Angiogram lower limb Both', 'CT Abdomen', 'CT Pelvis', 'CT Abdomen with contrast', 
-'CT Guided Biopsy Abdomen', 'CT Guided Drainage Abdomen', 'US Cardiac Echo Transoesophageal',
-'CT Guided Biopsy Pelvis', 'CT Pelvis with contrast']
-
-label_encode = [
-    'Referring Consultant Code',
-    # 'NHS Service Agreement No',
-    #'Created By',
-    'Last Location',
-    'Presenting Complaint',
-    'Chief Complaint',
-    'Latest_Discharge_Destination',
-    'Admin_Type',
-    'Ward',
-    'Last_IP_HRG',
-    'Last_IP_Proc',
-    'Language_Spoken',
-    'Religion',
-    'IP_Diag_1',
-    'IP_Spec',
-    'Latest_Discharge_Pathway',
-    'Day_of_Week',
-    'Month',
-    'Overseas Visitor Status Code',
-    'Slot_Time',
-    'Local Authority Code',
-    'Resident CCG Code',
-    'Responsible CCG',
-    'Arrival Mode CDS',
-    'NOK Relation',
-    'Appointment Type',
-    'Appointment Location',
-    'Division',
-    'Sub-Division 1',
-    'Slot Template Calculated',
-    'Last Updated By',
-    'Resource',
-    'GP Code',
-    'Referral Service Type Request',
-    #'Consultant',
-    'Commissioner Org',
-    'GP Practice Code',
-    'Patient Pathway Org Code',
-    'Consultant Code',
-# 'Responsible CCG',
-# 'Slot Type',
-    'Slot Status',
-    'Booking Staff'
-]
-
-
-
-
-encode_differently = [
-    'Activity_Date',
-    'Appointment_Date',
-    'Activity Date',
-    'Site Physical',
-    'Slot Template Calculated',
-    #'Resource',
-    'Main Specialty',
-    'GP Code',
-    'Referral Received Datetime',
-    'Provider Org',
-    'Last Updated By',
-    'Problem_List',
-    'Latest_Discharge_Date',
-    #'First_C_reactive_protein',
-    #'First_Haemoglobin_Result',
-    #'First_White_Blood_Count',
-    #'First_Urea_Result',
-    #'First_Creatinine_Result',
-    #'First_Estimated_GFR',
-    'Oral_Antibiotics_Order_DateTm',
-    'IV_Antibiotics_Order_DateTm',
-    'Diuretics_Order_DateTm',
-    'IV_Analgesicis_Order_DateTm',
-    'Mobile Telephone'
-    #'Slot_Time' 
-]
-
 
   # Extract latest extract from SQL Server and save to parquet files
 def extract_data_from_sql(site_name):
@@ -244,29 +91,13 @@ def extract_data_from_sql(site_name):
     df['Month'] = df['Activity_Date'].dt.month_name()
     df['Has_Mobile_Number'] = df['Mobile Telephone'].notnull().astype(int)
 
-    #one hot encode 
-    
-    one_hot_encode = [
-    'Gender',
-    'Ethnicity',
-    'Site Responsible',
-    'Physical_Site',
-    'Specialty',
-    'Administrative Category',
-    'First Attendance',
-    'Communication Method',
-    'Resource Type',
-    'Referral Source',
-    'Referral Priority',
-    'CDS Record Type',
-    'Attendance Mode',
-    'RTT Status',
-    'Lead Clinician Type'
-    ]
-    
-    one_hot_encode = [col for col in one_hot_encode if col in df.columns]
-    one_hot = pd.get_dummies(df[one_hot_encode])
-    df = df.drop(one_hot_encode, axis=1)
+    #one hot encode (one_hot_encode imported from feature_lists at module level;
+    #filtered to a local name here, not reassigned, to avoid shadowing the
+    #module-level import within this function's scope)
+
+    active_one_hot_cols = [col for col in one_hot_encode if col in df.columns]
+    one_hot = pd.get_dummies(df[active_one_hot_cols])
+    df = df.drop(active_one_hot_cols, axis=1)
     # Combine the one-hot encoded columns with the original DataFrame
     df = df.join(one_hot)
     

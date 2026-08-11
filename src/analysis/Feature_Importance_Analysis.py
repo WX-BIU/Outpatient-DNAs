@@ -1,9 +1,18 @@
+import os
+import sys
+from pathlib import Path
+
 import xgboost as xgb
 import pandas as pd
+import matplotlib
+
+matplotlib.use("Agg")  # headless - plt.show() below would otherwise block/hang
 import matplotlib.pyplot as plt
 import matplotlib.ticker as mticker
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from config import DATA_DIR
+import shap_utils
 
 TOP_N = 20
 
@@ -125,5 +134,45 @@ fig.suptitle(
 plt.tight_layout()
 plt.savefig(output_path + "feature_importance_by_site.png", dpi=150)
 plt.show()
+
+# ── 8. SHAP-based grouped importance per site (from persisted artifacts) ──────
+# Reads what Train_XGBoost_Site.py "<site>" --evaluate already computed and
+# saved to Data/<site>/ - never recomputes SHAP itself, so this section is
+# cheap and degrades gracefully if not every site has been re-evaluated yet.
+
+decode_map = shap_utils.load_label_decode_map(DATA_DIR)
+site_grouped = {}
+
+for site in sites:
+    site_out_dir = os.path.join(DATA_DIR, site)
+    try:
+        artifacts = shap_utils.load_shap_artifacts(site_out_dir)
+    except FileNotFoundError:
+        print(
+            f'[{site}] No SHAP artifacts found - run '
+            f'Train_XGBoost_Site.py "{site}" --evaluate first. Skipping.'
+        )
+        continue
+    site_grouped[site] = shap_utils.grouped_mean_abs_shap(
+        artifacts["shap_values"], artifacts["feature_names"], decode_map
+    )
+
+# ── 9. Cross-site "universal SHAP drivers" — mirrors the gain-based view ──────
+# Lets leads see the gain-ranking (sections 1-7) and the SHAP-ranking agree
+# side by side, rather than presenting SHAP as a black-box replacement.
+
+if len(site_grouped) == len(sites):
+    universal_shap_df = shap_utils.universal_grouped_importance(site_grouped, top_n=TOP_N)
+    universal_shap_df.to_csv(f"{DATA_DIR}/shap_importance_universal.csv", index=False)
+    shap_utils.plot_universal_grouped_importance(
+        universal_shap_df, f"{DATA_DIR}/shap_importance_universal.png",
+        title=f"Features in Top {TOP_N} Across All Sites (SHAP)",
+    )
+    print(f"Cross-site SHAP comparison saved to {DATA_DIR}/")
+else:
+    print(
+        f"Skipping cross-site SHAP comparison - only "
+        f"{len(site_grouped)}/{len(sites)} sites have SHAP artifacts."
+    )
 
 print("Done.")

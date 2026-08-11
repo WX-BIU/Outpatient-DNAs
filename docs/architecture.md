@@ -16,7 +16,8 @@ Newham, Royal London, St Bart's).
    `Train_Label_Encoder_All_Trust.py`) — fits one `XGBClassifier` per site and
    a shared `OrdinalEncoder` across all sites; saves model/encoder artifacts
    to `Data/` (gitignored — see `schema/encoder_artifact_readme.md` for their
-   structure).
+   structure). `--evaluate` also computes and persists a SHAP explanation
+   sample per site — see [shap_explainability.md](shap_explainability.md).
 4. **Forecast** (`src/forecast/Outpatient_Forecast.py`) — for each site:
    extracts future appointments, applies the same feature pipeline, scores
    them with the trained model, and writes results back to SQL Server and to
@@ -25,8 +26,10 @@ Newham, Royal London, St Bart's).
    reads the combined forecast view from SQL Server and lets users filter by
    site, specialty, risk, and date.
 6. **Analyse** (`src/analysis/`) — ad hoc scripts comparing model performance
-   against a baseline, feature importance, and risk scores vs. actual
-   attendance outcomes. Not part of the production pipeline.
+   against a baseline, feature importance (gain- and SHAP-based, including a
+   per-specialty breakdown via `Specialty_SHAP_Analysis.py`), and risk scores
+   vs. actual attendance outcomes. Not part of the production pipeline — see
+   [shap_explainability.md](shap_explainability.md) for the SHAP layer.
 
 ## Data flow
 
