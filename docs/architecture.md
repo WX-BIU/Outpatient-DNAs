@@ -22,9 +22,22 @@ Newham, Royal London, St Bart's).
    extracts future appointments, applies the same feature pipeline, scores
    them with the trained model, and writes results back to SQL Server and to
    `Data/OP_Forecast_<site>.parquet`.
-5. **Serve** (`src/forecast/OP_Forecast_App.py`) — a Streamlit dashboard that
-   reads the combined forecast view from SQL Server and lets users filter by
-   site, specialty, risk, and date.
+5. **Serve** (`src/forecast/OP_Forecast_App.py`) — a Streamlit app built
+   around a Prioritised Calling List (not a filter-and-browse dashboard):
+   sidebar filters (site, specialty, clinic, resource, appointment type,
+   risk, confidence, date) narrow a paginated, risk-sorted list read from
+   the combined SQL Server forecast view, plus a daily impact banner and
+   KPI cards (`src/forecast/ui_theme.py`). Each patient row has two
+   actions: **Contact** (a logging-only dialog — a quick outcome
+   radio+submit, or the full NHS call-script form, both writing to a local
+   DuckDB `patient_contact_log` via `src/forecast/contact_log.py`) and
+   **Explain** (a separate dialog showing the SHAP top factors and
+   waterfall for that one appointment via `src/analysis/patient_shap.py`,
+   plus a "Disagree with this forecast" input writing to DuckDB
+   `model_feedback_log`). Headlines/Weekly Summary/Raw Data-Export are
+   secondary tabs below the list. See `src/forecast/constants.py` for the
+   shared risk threshold and outcome/barrier option lists, and
+   `src/forecast/call_scripts.py` for the suggested-script content.
 6. **Analyse** (`src/analysis/`) — ad hoc scripts comparing model performance
    against a baseline, feature importance (gain- and SHAP-based, including a
    per-specialty breakdown via `Specialty_SHAP_Analysis.py`), and risk scores
@@ -49,7 +62,13 @@ Data/xgboost_DNA_<site>.json + ordinal_encoder_all_sites.pkl
 Data/OP_Forecast_<site>.parquet  →  SQL Server (<site>_Future_OP_Forecast)
    │
    ▼
-Streamlit app (OP_Forecast_App.py)
+Streamlit app (OP_Forecast_App.py) - Prioritised Calling List
+   │  Contact / Explain actions
+   ▼
+DuckDB (patient_contact_log, model_feedback_log)
+   - Data/patient_contact_log.duckdb by default, OP_CONTACT_LOG_DB in
+     production - a shared network path, since this is one Streamlit
+     instance the whole team opens, not a per-user local file.
 ```
 
 `schema/` contains header-only stubs of every file in this flow so the shape
