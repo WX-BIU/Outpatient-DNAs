@@ -128,7 +128,7 @@ flowchart TD
 
 | Script | Reads | Writes |
 |---|---|---|
-| `src/forecast/OP_Forecast_App.py` (Streamlit) | `vw_Combined_Future_OP_Forecast` (or `Trust_Future_OP_Forecast`) | Nothing — read-only dashboard with site/specialty/risk/date filters |
+| `src/forecast/OP_Forecast_App.py` (Streamlit) | `vw_Combined_Future_OP_Forecast` | Nothing — read-only dashboard with site/specialty/risk/date filters |
 
 ### 6. Monitoring
 

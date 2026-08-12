@@ -10,12 +10,12 @@ Select count(*) from [BH_INFORMATION].[dbo].[OP_Training_Set_Stage]
 Select count(*) from [BH_INFORMATION].[dbo].[OP_Training_Distance_Scores]
 
 
-Select 
+Select
 	Reporting_Site,
 	count(*) as n,
 	sum(DNA_Forecast) as DNA,
 	CAST(sum(DNA_Forecast) as Float) / CAST(count(*) as Float) as Forecast_Rate
-from Trust_Future_OP_Forecast
+from [BH_INFORMATION].[dbo].[vw_Combined_Future_OP_Forecast]
 Group by Reporting_Site
 
 

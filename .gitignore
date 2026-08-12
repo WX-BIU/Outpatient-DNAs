@@ -13,6 +13,9 @@
 #Forecast Outputs
 /Old_Scripts
 
+#Pilot results
+/Pilot Results
+
 
 #All log files
 *.log
