@@ -192,21 +192,27 @@ def load_contact_log(cds_opa_ids=None, db_path: str = None) -> pd.DataFrame:
     """Full contact log, or filtered to a set of CDS_OPA_IDs (used to join
     'last contacted' onto the calling list). One row per session_id; if a
     patient's been contacted more than once, the calling list join in
-    OP_Forecast_App.py takes the most recent by submitted_at."""
+    OP_Forecast_App.py takes the most recent by submitted_at.
+
+    Always reads the whole table and filters in pandas rather than building
+    a SQL IN(...) clause with one placeholder per id - the contact log stays
+    small regardless (bounded by actual call volume, not by the size of the
+    forecast dataset), so this is cheap either way, and it avoids a query
+    with tens/hundreds of thousands of placeholders. Confirmed to cause a
+    DuckDB out-of-memory crash on every rerun once the calling list's "Show
+    only 70%+ risk" toggle is switched off and cds_opa_ids covers close to
+    the full ~145k-row unfiltered forecast - this was also why buttons
+    looked unresponsive: every interaction reruns the script, which hit
+    this same crash immediately."""
     init_schema(db_path)
     con = get_connection(db_path)
     try:
-        if cds_opa_ids is not None and len(cds_opa_ids) > 0:
-            placeholders = ", ".join("?" for _ in cds_opa_ids)
-            df = con.execute(
-                f"SELECT * FROM patient_contact_log WHERE cds_opa_id IN ({placeholders})",
-                list(cds_opa_ids),
-            ).fetchdf()
-        else:
-            df = con.execute("SELECT * FROM patient_contact_log").fetchdf()
-        return df
+        df = con.execute("SELECT * FROM patient_contact_log").fetchdf()
     finally:
         con.close()
+    if cds_opa_ids is not None:
+        df = df[df["cds_opa_id"].isin(set(cds_opa_ids))]
+    return df
 
 
 def todays_impact_stats(site: str = None, db_path: str = None) -> dict:
