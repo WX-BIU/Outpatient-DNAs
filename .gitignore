@@ -13,9 +13,9 @@
 #Forecast Outputs
 /Old_Scripts
 
-#Pilot results
+#Pilot Results
 /Pilot Results
-
+/Pilot_Results
 
 #All log files
 *.log
@@ -39,3 +39,4 @@ Thumbs.db
 /sql/Debug_Scripts.sql
 /sql/debug_current_stored_proc.sql
 /sql/Archived_SQL/
+/Pilot Results/Check_Outcomes.sql
