@@ -1,22 +1,50 @@
-import io
+"""Fast, single-purpose Prioritised Calling List - the primary app.
+
+Core workflow: filter to a service, see the prioritised list, record a
+contact outcome at the speed of picking a dropdown value. This replaced an
+earlier version of this file (kept as OP_Forecast_App_Legacy.py for
+reference/rollback - not run in production) that had become too slow for
+that workflow - not because Streamlit itself is too slow, but because that
+version recomputed derived columns, re-read the whole DuckDB contact log,
+and re-ran three analytics tabs on *every* rerun (every filter change, every
+button click, every dialog open/close). See the plan this was built from
+(the-responsiveness-of-the-swirling-possum) for the full diagnosis.
+
+What's different here, structurally, vs. OP_Forecast_App_Legacy.py:
+- The forecast dataset and its derived columns (Risk, Confidence, ...) are
+  loaded/computed once per process (@st.cache_resource), not per rerun.
+- Everything below the sidebar filters - KPI cards, the calling list,
+  pagination, and per-row contact recording - lives inside a single
+  @st.fragment, so submitting a contact only reruns that fragment, not the
+  sidebar filters or a fresh SQL/DuckDB read.
+- Recording an outcome is an inline selectbox that saves on change, not a
+  modal dialog behind a Submit button.
+- Per-row "Details" (the full 20-question form) and "Explain" (SHAP) are
+  toggles gated by a plain `if`, not `st.expander` - an expander's body still
+  executes every rerun regardless of collapsed/expanded state (it only hides
+  the DOM), which would mean building the detail form and/or running SHAP
+  for all 50 rows on every fragment rerun. A plain `if` genuinely skips the
+  work when a toggle is off.
+- `patient_shap` (SHAP explainability - xgboost/sklearn/matplotlib/seaborn/
+  shap) is imported lazily, inside the Explain toggle's own code path, not
+  at module load - so this app's baseline memory footprint doesn't carry
+  those libraries unless someone actually clicks Explain.
+- No analytics tabs, no Excel export (~36s for the full dataset via
+  openpyxl in the legacy file) - not part of the core workflow. If deeper
+  analysis/export is needed, run OP_Forecast_App_Legacy.py locally.
+"""
+
 import sys
 from pathlib import Path
 
-import matplotlib
 import pandas as pd
-import plotly.express as px
-import plotly.graph_objects as go
 import streamlit as st
-from matplotlib.colors import to_hex
 from sqlalchemy import create_engine
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "analysis"))
-# This file's own directory isn't guaranteed to be on sys.path under every
-# Streamlit script-runner invocation (confirmed via streamlit.testing.v1.AppTest,
-# which doesn't add it) - explicit insert, same defensive pattern shap_utils.py
-# and patient_shap.py already use, needed here now this file imports siblings
-# (ui_theme, contact_log, call_scripts, constants) rather than only `config`.
+# Same defensive insert OP_Forecast_App_Legacy.py uses - this file's own
+# directory isn't guaranteed to be on sys.path under every Streamlit invocation.
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import call_scripts
@@ -31,99 +59,383 @@ from constants import (
 
 from config import SQL_VIEW_SCHEMA, sql_connection_string
 
-try:
-    import patient_shap
-
-    _SHAP_AVAILABLE = True
-except (
-    Exception
-) as _shap_import_error:  # pragma: no cover - degrade gracefully
-    _SHAP_AVAILABLE = False
-    _SHAP_IMPORT_ERROR = _shap_import_error
-
-st.set_page_config(page_title="Outpatient DNA Calling List", layout="wide")
-
+st.set_page_config(
+    page_title="Outpatient DNA Calling List - Fast", layout="wide"
+)
 ui_theme.inject_css()
-contact_log.init_schema()
 
-# Database connection details
-table_name = "vw_Combined_Future_OP_Forecast"
-engine = create_engine(sql_connection_string())
+TABLE_NAME = "vw_Combined_Future_OP_Forecast"
+CALLING_LIST_PAGE_SIZE = 50
 
 
-@st.cache_data
-def load_data():
-    query = f"SELECT * FROM [{SQL_VIEW_SCHEMA}].[{table_name}]"
+# ── Process-wide resources - created once, survive every rerun and session ─
+@st.cache_resource
+def get_engine():
+    return create_engine(sql_connection_string())
+
+
+@st.cache_resource
+def ensure_schema():
+    contact_log.init_schema()
+    return True
+
+
+@st.cache_resource(ttl=1800, show_spinner="Loading forecast data...")
+def load_calling_data():
+    """Whole forecast dataset, read once per 30 minutes per process, with
+    every derived column computed once here (vectorized) instead of via
+    row-by-row .apply() on every rerun. @st.cache_resource (not
+    @st.cache_data) so Streamlit returns the same object on every call
+    instead of deep-copying a ~145k-row frame each rerun - callers must
+    never mutate this in place; always derive filtered copies via
+    boolean indexing.
+    """
+    engine = get_engine()
+    query = f"SELECT * FROM [{SQL_VIEW_SCHEMA}].[{TABLE_NAME}]"
     with engine.connect() as connection:
-        data = pd.read_sql(query, connection)
-    return data
+        df = pd.read_sql(query, connection)
+
+    bounds = [b[0] for b in RISK_BUCKETS]
+    labels = [b[1] for b in RISK_BUCKETS]
+    df["Risk"] = pd.cut(
+        df["DNA_Prob_Forecast"], bins=[-0.01] + bounds, labels=labels
+    ).astype(str)
+    df["Confidence"] = pd.cut(
+        df["Confidence_Score"],
+        bins=[-0.01, 0.5, 0.8, 0.9, 1.01],
+        labels=["Low", "Medium", "High", "Very High"],
+    ).astype(str)
+    # Forecast DNAs counted at DNA_RISK_THRESHOLD (0.7), not the model's raw
+    # 0.5-cut DNA_Forecast 0/1 output - see constants.py. High_Risk_DNA keeps
+    # its own stricter prob>0.7 & confidence>0.7 definition, matching
+    # OP_Forecast_App_Legacy.py.
+    df["Forecast_DNA_Flagged"] = (
+        df["DNA_Prob_Forecast"] >= DNA_RISK_THRESHOLD
+    ).astype(int)
+    df["High_Risk_DNA"] = (
+        (df["DNA_Prob_Forecast"] > 0.7) & (df["Confidence_Score"] > 0.7)
+    ).astype(int)
+    return df
 
 
-def DNA_Risk(prob):
-    for upper, label, _colour in RISK_BUCKETS:
-        if prob < upper:
-            return label
-    return "Very High"
+# ── Cached DuckDB reads. Busted by the write path via a session_state
+# version counter (so a user's own change shows immediately); a short TTL
+# is a backstop for other concurrent users' writes. `version` is a plain
+# (non-underscore-prefixed) parameter deliberately - Streamlit excludes
+# underscore-prefixed params from the cache key, which would defeat the
+# busting mechanism entirely. ───────────────────────────────────────────────
+@st.cache_data(ttl=30)
+def cached_impact_stats(site, version):
+    return contact_log.todays_impact_stats(site=site)
 
 
-def Confidence_Score_Txt(confidence):
-    if confidence < 0.5:
-        return "Low"
-    elif confidence < 0.8:
-        return "Medium"
-    elif confidence < 0.9:
-        return "High"
+@st.cache_data(ttl=30)
+def cached_contact_log(cds_opa_ids, version):
+    return contact_log.load_contact_log(cds_opa_ids=list(cds_opa_ids))
+
+
+def _forecast_snapshot(row):
+    return {
+        "cds_opa_id": row.get("CDS_OPA_ID"),
+        "mrn": row.get("MRN"),
+        "reporting_site": row.get("Reporting_Site"),
+        "specialty": row.get("Specialty"),
+        "appointment_date": row.get("Activity_Date"),
+        "mobile_telephone": row.get("Mobile Telephone"),
+        "dna_prob_forecast": float(row.get("DNA_Prob_Forecast", 0) or 0),
+        "dna_forecast": int(row.get("DNA_Forecast", 0) or 0),
+        "confidence_score": float(row.get("Confidence_Score", 0) or 0),
+    }
+
+
+def _radio_bool(value, true_label):
+    """None (unanswered) stays None rather than silently recording False, so
+    saving without reviewing every question doesn't leave misleading answers
+    on record - same rationale as OP_Forecast_App_Legacy.py's _radio_bool."""
+    return None if value is None else value == true_label
+
+
+def _bump_contact_log_version():
+    st.session_state["contact_log_version"] = (
+        st.session_state.get("contact_log_version", 0) + 1
+    )
+
+
+def _render_details(row, cds_opa_id):
+    """The optional full-detail form - only ever constructed when the
+    Details toggle is on for this specific row (see the `if show_details:`
+    guard at the call site), not for every row on the page."""
+    mobile = row.get("Mobile Telephone")
+    if mobile:
+        st.markdown(f"📞 [{mobile}](tel:{mobile}) — click to dial")
     else:
-        return "Very High"
+        st.caption("No contact number on file.")
+
+    st.markdown("**Suggested script**")
+    for line in call_scripts.suggested_script(row.get("Risk")):
+        st.caption(line)
+
+    note_col, note_btn_col = st.columns([4, 1])
+    quick_note = note_col.text_input(
+        "Note (optional)",
+        key=f"quick_note::{cds_opa_id}",
+        label_visibility="collapsed",
+        placeholder="Note (optional)",
+    )
+    if note_btn_col.button("Save note", key=f"save_note::{cds_opa_id}"):
+        session_id = st.session_state.setdefault(
+            f"contact_session::{cds_opa_id}", contact_log.new_session_id()
+        )
+        contact_log.insert_or_update_contact(
+            session_id,
+            {
+                **_forecast_snapshot(row),
+                "contacted_by": "",
+                "quick_note": quick_note,
+            },
+        )
+        _bump_contact_log_version()
+        st.toast("Note saved.")
+
+    with st.form(key=f"detail_form::{cds_opa_id}"):
+        st.markdown("**Patient Identity and Confirmation**")
+        identity_confirmed = st.radio(
+            "Can I confirm your full name, date of birth, and the appointment "
+            "you're scheduled for?",
+            ["Confirmed", "Not confirmed"],
+            index=None,
+            key=f"identity::{cds_opa_id}",
+        )
+        appt_details_received = st.radio(
+            "Have you received your details for your upcoming appointment?",
+            ["Yes", "No"],
+            index=None,
+            key=f"appt_details::{cds_opa_id}",
+        )
+        planning_to_attend = st.radio(
+            "Are you planning to attend your appointment?",
+            ["Yes", "No"],
+            index=None,
+            key=f"planning::{cds_opa_id}",
+        )
+
+        st.markdown("**Communication & Accessibility**")
+        comms_support_required = st.radio(
+            "Do you require any communication support (e.g. interpreter, "
+            "signer, braille documentation)?",
+            ["Yes", "No"],
+            index=None,
+            key=f"comms_req::{cds_opa_id}",
+        )
+        comms_support_detail = st.text_input(
+            "Comms support detail", key=f"comms_detail::{cds_opa_id}"
+        )
+        received_clear_info = st.radio(
+            "Have you received clear information about your appointment and "
+            "what to expect?",
+            ["Yes", "No"],
+            index=None,
+            key=f"clear_info::{cds_opa_id}",
+        )
+
+        st.markdown("**Economic & Logistical Barriers**")
+        foresees_difficulties = st.radio(
+            "Do you foresee any difficulties in attending your appointment due"
+            "to travel, work, or caregiving responsibilities?",
+            ["Yes", "No"],
+            index=None,
+            key=f"difficulties::{cds_opa_id}",
+        )
+        transport_support_required = st.radio(
+            "Have transport arrangements been made; do you require any "
+            "additional support with this?",
+            ["No support required", "Transport support required"],
+            index=None,
+            key=f"transport::{cds_opa_id}",
+        )
+        st.caption(
+            "Do you anticipate any of the following issues preventing you "
+            "from attending?"
+        )
+        barrier_values = {}
+        barrier_cols = st.columns(3)
+        for i, (field, label) in enumerate(BARRIER_LABELS.items()):
+            barrier_values[field] = barrier_cols[i % 3].checkbox(
+                label, key=f"{field}::{cds_opa_id}"
+            )
+        barrier_other_detail = st.text_input(
+            "Other (please specify)", key=f"barrier_other_detail::{cds_opa_id}"
+        )
+
+        st.markdown("**Attendance Commitment**")
+        knows_contact_if_health_changes = st.radio(
+            "If your health changes before the appointment date, do you know "
+            "how to contact us?",
+            ["Yes", "No"],
+            index=None,
+            key=f"contact_health::{cds_opa_id}",
+        )
+        knows_who_to_call_if_unwell = st.radio(
+            "If you feel unwell on the day of your appointment, do you know who"
+            "to call?",
+            ["Yes", "No"],
+            index=None,
+            key=f"who_call::{cds_opa_id}",
+        )
+        understands_dna_discharge_policy = st.radio(
+            "Do you understand that failure to attend your outpatient "
+            "appointment may result in you being discharged?",
+            ["Yes", "No"],
+            index=None,
+            key=f"dna_policy::{cds_opa_id}",
+        )
+        understands_ward_wait_policy = st.radio(
+            "Once checked in, you may not be first on the appointment list and"
+            "must remain in the OP area - if you leave you may be discharged "
+            "back to your GP. Do you understand this?",
+            ["Yes", "No"],
+            index=None,
+            key=f"ward_wait::{cds_opa_id}",
+        )
+
+        st.markdown("**Support & Follow-Up**")
+        needs_further_support = st.radio(
+            "Is there anything else you need from us to help you attend "
+            "your appointment?",
+            ["Yes", "No"],
+            index=None,
+            key=f"further_support::{cds_opa_id}",
+        )
+        further_support_detail = st.text_input(
+            "Further support detail",
+            key=f"further_support_detail::{cds_opa_id}",
+        )
+
+        st.markdown("**Health & Clinical Readiness**")
+        clinical_readiness_pending = st.radio(
+            "Will you be completing health and clinical readiness questions?",
+            ["Yes", "No"],
+            index=None,
+            key=f"clinical_readiness::{cds_opa_id}",
+        )
+
+        st.markdown("**Any Further Questions?**")
+        further_comments = st.text_area(
+            "Do you have any further comments or questions relating to your "
+            "ability to make your appointment?",
+            key=f"further_comments::{cds_opa_id}",
+        )
+
+        if st.form_submit_button("Save full details"):
+            session_id = st.session_state.setdefault(
+                f"contact_session::{cds_opa_id}", contact_log.new_session_id()
+            )
+            record = dict(_forecast_snapshot(row))
+            record["contacted_by"] = ""
+            record.update(
+                {
+                    "identity_confirmed": _radio_bool(
+                        identity_confirmed, "Confirmed"
+                    ),
+                    "appt_details_received": _radio_bool(
+                        appt_details_received, "Yes"
+                    ),
+                    "planning_to_attend": _radio_bool(
+                        planning_to_attend, "Yes"
+                    ),
+                    "comms_support_required": _radio_bool(
+                        comms_support_required, "Yes"
+                    ),
+                    "comms_support_detail": comms_support_detail,
+                    "received_clear_info": _radio_bool(
+                        received_clear_info, "Yes"
+                    ),
+                    "foresees_difficulties": _radio_bool(
+                        foresees_difficulties, "Yes"
+                    ),
+                    "transport_support_required": _radio_bool(
+                        transport_support_required,
+                        "Transport support required",
+                    ),
+                    "barrier_other_detail": barrier_other_detail,
+                    "knows_contact_if_health_changes": _radio_bool(
+                        knows_contact_if_health_changes, "Yes"
+                    ),
+                    "knows_who_to_call_if_unwell": _radio_bool(
+                        knows_who_to_call_if_unwell, "Yes"
+                    ),
+                    "understands_dna_discharge_policy": _radio_bool(
+                        understands_dna_discharge_policy, "Yes"
+                    ),
+                    "understands_ward_wait_policy": _radio_bool(
+                        understands_ward_wait_policy, "Yes"
+                    ),
+                    "needs_further_support": _radio_bool(
+                        needs_further_support, "Yes"
+                    ),
+                    "further_support_detail": further_support_detail,
+                    "clinical_readiness_pending": _radio_bool(
+                        clinical_readiness_pending, "Yes"
+                    ),
+                    "further_comments": further_comments,
+                    **barrier_values,
+                }
+            )
+            contact_log.insert_or_update_contact(session_id, record)
+            _bump_contact_log_version()
+            st.toast("Full details saved.")
 
 
-# Streamlit re-executes every `with tab:` block on every rerun (tabs only
-# hide/show already-rendered content, they don't defer execution) - building
-# an Excel export eagerly on the "Raw Data" tab was costing 30s+ on every
-# single interaction anywhere in the app (confirmed: ~36s for openpyxl over
-# 145k rows with far fewer columns than the real dataset). @st.cache_data
-# means repeat calls with the same filtered data are instant, but the first
-# call is still genuinely slow - callers must also gate this behind an
-# explicit button so it isn't triggered by every unrelated rerun.
-@st.cache_data(
-    show_spinner="Building Excel export (large exports can take a while)..."
-)
-def _build_excel_bytes(df):
-    buffer = io.BytesIO()
-    with pd.ExcelWriter(buffer, engine="openpyxl") as writer:
-        df.to_excel(writer, index=False, sheet_name="Forecast Data")
-    return buffer.getvalue()
+def _render_explain(row, cds_opa_id):
+    """SHAP explanation - only ever run when the Explain toggle is on for
+    this specific row. `patient_shap` (and, transitively, xgboost/sklearn/
+    matplotlib/seaborn/shap via shap_utils) is imported here, not at module
+    load, so this app's baseline memory footprint doesn't carry those
+    libraries unless Explain is actually used. Python caches the import
+    after the first hit, so this cost is paid at most once per server
+    process, not once per click."""
+    try:
+        import patient_shap
+    except Exception as exc:  # pragma: no cover - degrade gracefully
+        st.caption(f"Explainability unavailable ({exc}).")
+        return
+
+    site = row.get("Reporting_Site")
+    if not (site and cds_opa_id):
+        st.caption("Explainability unavailable (missing site/appointment ID).")
+        return
+
+    try:
+        explanation, _raw = patient_shap.explain_patient(site, cds_opa_id)
+        if explanation is None:
+            st.caption(
+                "No SHAP explanation available for this appointment - the "
+                "local forecast data files may be out of sync with what's "
+                "shown here."
+            )
+            return
+        st.markdown("**Why this patient?**")
+        for line in patient_shap.top_factors(explanation, n=3):
+            st.markdown(f"- {line}")
+        import matplotlib.pyplot as plt
+
+        fig = patient_shap.render_waterfall_fig(explanation)
+        st.pyplot(fig, clear_figure=True)
+        plt.close(fig)
+    except Exception as exc:  # model/encoder artifacts missing, etc.
+        st.caption(f"Explanation unavailable for this patient ({exc}).")
 
 
-@st.cache_data(show_spinner="Building CSV export...")
-def _build_csv_bytes(df):
-    return df.to_csv(index=False).encode("utf-8")
+ensure_schema()
+st.title("Outpatient DNA Calling List — Fast")
 
+data = load_calling_data()
 
-# Streamlit app
-st.title("Outpatient DNA Calling List")
-
-data = load_data()
-
-data["Risk"] = data["DNA_Prob_Forecast"].apply(DNA_Risk)
-data["Confidence"] = data["Confidence_Score"].apply(Confidence_Score_Txt)
-
-# Forecast DNAs are counted at DNA_RISK_THRESHOLD (0.7), not the model's raw
-# 0.5-cut DNA_Forecast 0/1 output - see constants.py. High_Risk_DNA keeps its
-# existing, stricter prob>0.7 & confidence>0.7 definition for its own card.
-data["Forecast_DNA_Flagged"] = (
-    data["DNA_Prob_Forecast"] >= DNA_RISK_THRESHOLD
-).astype(int)
-condition = (data["DNA_Prob_Forecast"] > 0.7) & (
-    data["Confidence_Score"] > 0.7
-)
-data["High_Risk_DNA"] = condition.astype(int)
-data["Probabilty"] = data["DNA_Prob_Forecast"] * 100
-
-# ── Sidebar filters (mechanism unchanged - cascading selectbox, "All" sentinel
-# skips filtering, later filters computed from the already-filtered data) ──
+# ── Sidebar filters: an infrequent, deliberate action - a full rerun here
+# is fine. This is what keeps contact recording fast: it lives outside the
+# fragment below, so it's the only thing that triggers one. ────────────────
 st.sidebar.header("Filters")
-filtered_data = data.copy()
+filtered_data = data
 
 reporting_site_options = sorted(
     filtered_data["Reporting_Site"].dropna().unique()
@@ -145,8 +457,6 @@ if selected_specialty != "All":
         filtered_data["Specialty"] == selected_specialty
     ]
 
-# Relabelled "Clinic" for the new brief - same underlying column
-# (Appointment Location Text) as before, cosmetic only.
 clinic_options = sorted(
     filtered_data["Appointment Location Text"].dropna().unique()
 )
@@ -158,14 +468,6 @@ if selected_clinic != "All":
         filtered_data["Appointment Location Text"] == selected_clinic
     ]
 
-# New: Resource filter, sourced from the "Resource" column already present in
-# the forecast output. Checked against live data: this is a bookable
-# resource/room slot, not a clean one-row-per-consultant field - e.g. the same
-# clinician appears as several distinct entries ("...Collinson, Mr Jason -
-# PHYS REMOTE 1" vs "...PHYS REMOTE 2"), which is also why it has ~3,000
-# options. Labelled "Resource" rather than "Consultant" so the filter doesn't
-# imply a mapping it doesn't have; a real consultant-only filter would need a
-# parsed/deduped field upstream in the pipeline.
 resource_options = sorted(filtered_data["Resource"].dropna().unique())
 selected_resource = st.sidebar.selectbox(
     "Select Resource", options=["All"] + list(resource_options)
@@ -229,122 +531,101 @@ if selected_date and len(selected_date) == 2:
         )
     ]
 
-filtered_data["DNA_Forecast_Text"] = filtered_data["DNA_Forecast"].replace(
-    {1: "Yes", 0: "No"}
-)
 
-# ── Daily impact banner + KPI cards ─────────────────────────────────────────
-impact_stats = contact_log.todays_impact_stats(
-    site=None if selected_reporting_site == "All" else selected_reporting_site
-)
-ui_theme.impact_banner(impact_stats)
+# ── Everything below is one fragment: submitting a contact, toggling
+# Details/Explain, or paginating only reruns this function - the sidebar
+# filters and the SQL/DuckDB dataset load above are untouched. ─────────────
+@st.fragment
+def render_calling_list(filtered_data, selected_reporting_site):
+    version = st.session_state.get("contact_log_version", 0)
 
-total_bookings = len(filtered_data)
-forecast_dnas = int(filtered_data["Forecast_DNA_Flagged"].sum())
-high_risk_dnas = int(filtered_data["High_Risk_DNA"].sum())
-overall_predicted_dna_pct = (
-    round(forecast_dnas / total_bookings * 100, 1) if total_bookings else 0.0
-)
-
-kpi_cols = st.columns(4)
-ui_theme.kpi_card(kpi_cols[0], "📅", "Total Bookings", f"{total_bookings:,}")
-ui_theme.kpi_card(
-    kpi_cols[1],
-    "🚫",
-    "All Forecast DNAs",
-    f"{forecast_dnas:,}",
-    accent=ui_theme.NHS_ORANGE,
-    help=f"DNA_Prob_Forecast ≥ {DNA_RISK_THRESHOLD:.0%}",
-)
-ui_theme.kpi_card(
-    kpi_cols[2],
-    "🔴",
-    "High-Risk DNAs",
-    f"{high_risk_dnas:,}",
-    accent=ui_theme.NHS_RED,
-    help="Probability > 70% and confidence > 70%",
-)
-ui_theme.kpi_card(
-    kpi_cols[3],
-    "📊",
-    "Overall Predicted DNA %",
-    f"{overall_predicted_dna_pct}%",
-    accent=ui_theme.NHS_BLUE,
-)
-
-# ── The Prioritised Calling List ────────────────────────────────────────────
-st.subheader("Prioritised Calling List")
-
-show_flagged_only = st.toggle(
-    f"Show only {DNA_RISK_THRESHOLD:.0%}+ risk", value=True
-)
-calling_list = filtered_data.copy()
-if show_flagged_only:
-    calling_list = calling_list[calling_list["Forecast_DNA_Flagged"] == 1]
-calling_list = calling_list.sort_values(
-    "DNA_Prob_Forecast", ascending=False
-).reset_index(drop=True)
-
-if not calling_list.empty:
-    last_contact = contact_log.load_contact_log(
-        cds_opa_ids=calling_list["CDS_OPA_ID"].dropna().unique().tolist()
+    impact_stats = cached_impact_stats(
+        site=None
+        if selected_reporting_site == "All"
+        else selected_reporting_site,
+        version=version,
     )
-    if not last_contact.empty:
-        last_contact = (
-            last_contact.sort_values("submitted_at")
-            .groupby("cds_opa_id", as_index=False)
-            .last()[["cds_opa_id", "outcome", "submitted_at"]]
-            .rename(
-                columns={
-                    "outcome": "Last Contact Outcome",
-                    "submitted_at": "Last Contact At",
-                }
+    ui_theme.impact_banner(impact_stats)
+
+    total_bookings = len(filtered_data)
+    forecast_dnas = int(filtered_data["Forecast_DNA_Flagged"].sum())
+    high_risk_dnas = int(filtered_data["High_Risk_DNA"].sum())
+    overall_predicted_dna_pct = (
+        round(forecast_dnas / total_bookings * 100, 1)
+        if total_bookings
+        else 0.0
+    )
+
+    kpi_cols = st.columns(4)
+    ui_theme.kpi_card(
+        kpi_cols[0], "📅", "Total Bookings", f"{total_bookings:,}"
+    )
+    ui_theme.kpi_card(
+        kpi_cols[1],
+        "🚫",
+        "All Forecast DNAs",
+        f"{forecast_dnas:,}",
+        accent=ui_theme.NHS_ORANGE,
+        help=f"DNA_Prob_Forecast ≥ {DNA_RISK_THRESHOLD:.0%}",
+    )
+    ui_theme.kpi_card(
+        kpi_cols[2],
+        "🔴",
+        "High-Risk DNAs",
+        f"{high_risk_dnas:,}",
+        accent=ui_theme.NHS_RED,
+        help="Probability > 70% and confidence > 70%",
+    )
+    ui_theme.kpi_card(
+        kpi_cols[3],
+        "📊",
+        "Overall Predicted DNA %",
+        f"{overall_predicted_dna_pct}%",
+        accent=ui_theme.NHS_BLUE,
+    )
+
+    st.subheader("Prioritised Calling List")
+    show_flagged_only = st.toggle(
+        f"Show only {DNA_RISK_THRESHOLD:.0%}+ risk", value=True
+    )
+    calling_list = filtered_data
+    if show_flagged_only:
+        calling_list = calling_list[calling_list["Forecast_DNA_Flagged"] == 1]
+    calling_list = calling_list.sort_values(
+        "DNA_Prob_Forecast", ascending=False
+    ).reset_index(drop=True)
+
+    if not calling_list.empty:
+        cds_ids = tuple(calling_list["CDS_OPA_ID"].dropna().unique().tolist())
+        last_contact = cached_contact_log(cds_ids, version=version)
+        if not last_contact.empty:
+            last_contact = (
+                last_contact.sort_values("submitted_at")
+                .groupby("cds_opa_id", as_index=False)
+                .last()[["cds_opa_id", "outcome", "submitted_at"]]
+                .rename(
+                    columns={
+                        "outcome": "Last Contact Outcome",
+                        "submitted_at": "Last Contact At",
+                    }
+                )
             )
-        )
-        calling_list = calling_list.merge(
-            last_contact,
-            left_on="CDS_OPA_ID",
-            right_on="cds_opa_id",
-            how="left",
-        )
-    else:
-        calling_list["Last Contact Outcome"] = None
-    calling_list["Last Contact Outcome"] = calling_list[
-        "Last Contact Outcome"
-    ].fillna("Not yet contacted")
+            calling_list = calling_list.merge(
+                last_contact,
+                left_on="CDS_OPA_ID",
+                right_on="cds_opa_id",
+                how="left",
+            )
+        else:
+            calling_list["Last Contact Outcome"] = None
+        calling_list["Last Contact Outcome"] = calling_list[
+            "Last Contact Outcome"
+        ].fillna("Not yet contacted")
 
-# Captured once per script run (always defined, even when calling_list is
-# empty, so the dialog-dispatch check further down never risks a NameError)
-# and compared against what was captured at dialog-open time - see the
-# dispatch check near the bottom of the file for why: st.dialog has no
-# on_dismiss hook in this Streamlit version, so this is how a filter/toggle/
-# pagination change is told apart from an intentional dialog interaction.
-current_page_context = (
-    selected_reporting_site,
-    selected_specialty,
-    selected_clinic,
-    selected_resource,
-    selected_appointment_type,
-    selected_dna_risk,
-    selected_confidence,
-    tuple(selected_date) if selected_date else None,
-    show_flagged_only,
-    st.session_state.get("calling_list_page", 0),
-)
+    if calling_list.empty:
+        st.info("No appointments match the current filters.")
+        return
 
-CALLING_LIST_PAGE_SIZE = 50
-
-if calling_list.empty:
-    st.info("No appointments match the current filters.")
-else:
-    # A data-grid (st.dataframe) is deliberately NOT used for this list.
-    # Two Streamlit-level issues ruled it out: LinkColumn only has confirmed,
-    # documented support for http(s) links (a "tel:" href rendered as styled
-    # text with no real click-through), and routing "act on this row" through
-    # dataframe row-selection + a button + st.dialog + st.rerun() hits a
-    # confirmed Streamlit bug (streamlit#10212) where selection state doesn't
-    # reliably reset around dialogs closing via rerun. Real per-row widgets
-    # (st.link_button, st.button) sidestep both - neither is a grid feature.
     export_cols = {
         "CDS_OPA_ID": "CDS_ID",
         "Activity_Date": "Appointment Date",
@@ -387,9 +668,7 @@ else:
         f"Page {page + 1} of {total_pages} · {total_rows:,} patients"
     )
     if nav_cols[2].button(
-        "Next ➡",
-        disabled=(page >= total_pages - 1),
-        key="calling_list_next",
+        "Next ➡", disabled=(page >= total_pages - 1), key="calling_list_next"
     ):
         st.session_state["calling_list_page"] = min(total_pages - 1, page + 1)
         st.rerun()
@@ -402,7 +681,9 @@ else:
         cds_opa_id = row["CDS_OPA_ID"]
         _, _, badge_html = ui_theme.risk_badge_html(row["DNA_Prob_Forecast"])
         with st.container(border=True):
-            info_col, risk_col, action_col = st.columns([5, 2, 2])
+            info_col, risk_col, outcome_col, toggle_col = st.columns(
+                [5, 2, 3, 3]
+            )
             with info_col:
                 appt_date = pd.to_datetime(row["Activity_Date"])
                 st.markdown(
@@ -417,632 +698,49 @@ else:
                 )
             with risk_col:
                 st.markdown(badge_html, unsafe_allow_html=True)
-            with action_col:
-                # Dialing itself (VOIP/CTI integration) is separate work with
-                # ICT, not built here - no call button on the row for now;
-                # the number is still shown as a tel: link inside the Contact
-                # dialog for now.
-                btn_cols = st.columns(2)
-                if btn_cols[0].button(
-                    "📞 Contact", key=f"contact::{cds_opa_id}"
-                ):
-                    st.session_state["open_contact_for"] = cds_opa_id
-                    st.session_state.pop("open_explain_for", None)
-                    st.session_state["selected_patient_row"] = row.to_dict()
-                    st.session_state["active_contact_session_id"] = (
-                        contact_log.new_session_id()
+            with outcome_col:
+                saved_key = f"saved_outcome::{cds_opa_id}"
+                outcome_choices = ["—"] + CALL_OUTCOMES
+                current = st.session_state.get(saved_key, "—")
+                choice = st.selectbox(
+                    "Outcome",
+                    outcome_choices,
+                    index=outcome_choices.index(current)
+                    if current in outcome_choices
+                    else 0,
+                    key=f"outcome::{cds_opa_id}",
+                    label_visibility="collapsed",
+                )
+                # Saves on change, not behind a Submit button - this is the
+                # "speed of picking a dropdown value" the app is built
+                # around. Guarded against re-saving on incidental reruns
+                # (e.g. paginating) by only writing when the value actually
+                # differs from what was last saved for this patient.
+                if choice != "—" and st.session_state.get(saved_key) != choice:
+                    session_id = st.session_state.setdefault(
+                        f"contact_session::{cds_opa_id}",
+                        contact_log.new_session_id(),
                     )
-                    st.session_state["dialog_context"] = current_page_context
-                if btn_cols[1].button(
-                    "🔍 Explain", key=f"explain::{cds_opa_id}"
-                ):
-                    st.session_state["open_explain_for"] = cds_opa_id
-                    st.session_state.pop("open_contact_for", None)
-                    st.session_state["selected_patient_row"] = row.to_dict()
-                    st.session_state["dialog_context"] = current_page_context
-
-
-def _radio_bool(value, true_label):
-    """None (unanswered - st.radio's index=None default) stays None rather
-    than silently recording False, so a staff member saving the form without
-    reviewing every question doesn't leave misleading answers on record."""
-    return None if value is None else value == true_label
-
-
-def _close_dialogs():
-    """Clears every piece of session_state either dialog uses. Called both
-    on an explicit Close button press and when the reopen-on-unrelated-
-    rerun check (see the dispatch code at the bottom of the file) decides a
-    filter/toggle/pagination change should be treated as an implicit
-    dismiss."""
-    st.session_state.pop("open_contact_for", None)
-    st.session_state.pop("open_explain_for", None)
-    st.session_state.pop("dialog_context", None)
-    st.session_state.pop("active_contact_session_id", None)
-
-
-def _forecast_snapshot(patient):
-    return {
-        "cds_opa_id": patient.get("CDS_OPA_ID"),
-        "mrn": patient.get("MRN"),
-        "reporting_site": patient.get("Reporting_Site"),
-        "specialty": patient.get("Specialty"),
-        "appointment_date": patient.get("Activity_Date"),
-        "mobile_telephone": patient.get("Mobile Telephone"),
-        "dna_prob_forecast": float(patient.get("DNA_Prob_Forecast", 0) or 0),
-        "dna_forecast": int(patient.get("DNA_Forecast", 0) or 0),
-        "confidence_score": float(patient.get("Confidence_Score", 0) or 0),
-    }
-
-
-def _patient_header(patient, cds_opa_id):
-    st.markdown(
-        f"**MRN {patient.get('MRN', '—')}** · {patient.get('Specialty', '—')} · "
-        f"{patient.get('Appointment Location Text', '—')} · "
-        f"{pd.to_datetime(patient.get('Activity_Date')).strftime('%d %b %Y') if patient.get('Activity_Date') else '—'}"
-    )
-    st.caption(f"CDS_ID: {cds_opa_id}")
-
-
-# ── Contact dialog: logging only ────────────────────────────────────────────
-@st.dialog("Contact Patient", width="large")
-def contact_dialog(patient):
-    cds_opa_id = patient.get("CDS_OPA_ID")
-
-    # A single active-session slot, not cached per-patient - generated fresh
-    # each time "📞 Contact" is clicked (see the calling list loop above), so
-    # two separate contact attempts for the same patient are two distinct
-    # DuckDB rows. Cleared by _close_dialogs() once an outcome or the full
-    # form is actually submitted, so a stale id can't leak into a later,
-    # unrelated contact attempt.
-    session_id = st.session_state.get("active_contact_session_id")
-    if not session_id:
-        session_id = contact_log.new_session_id()
-        st.session_state["active_contact_session_id"] = session_id
-
-    forecast_snapshot = _forecast_snapshot(patient)
-
-    _patient_header(patient, cds_opa_id)
-    mobile = patient.get("Mobile Telephone")
-    if mobile:
-        st.markdown(f"📞 [{mobile}](tel:{mobile}) — click to dial")
-    else:
-        st.caption("No contact number on file.")
-
-    risk_tier = DNA_Risk(forecast_snapshot["dna_prob_forecast"])
-    st.markdown("**Suggested script**")
-    for line in call_scripts.suggested_script(risk_tier):
-        st.caption(line)
-
-    # Quick outcome - a single radio group (not pre-selected, so a submit
-    # can't accidentally log an outcome nobody actually chose) + one submit
-    # button, rather than several always-visible single-click buttons.
-    st.markdown("**Log call outcome**")
-    outcome_choice = st.radio(
-        "Outcome",
-        CALL_OUTCOMES,
-        index=None,
-        key=f"outcome_radio::{cds_opa_id}",
-    )
-    quick_note = st.text_input(
-        "Note (optional)", key=f"quick_note::{cds_opa_id}"
-    )
-    if st.button(
-        "Submit outcome",
-        key=f"submit_outcome::{cds_opa_id}",
-        disabled=outcome_choice is None,
-    ):
-        record = dict(forecast_snapshot)
-        record["contacted_by"] = ""
-        record["outcome"] = outcome_choice
-        record["quick_note"] = quick_note
-        contact_log.insert_or_update_contact(session_id, record)
-        st.toast(f"Logged: {outcome_choice}")
-        _close_dialogs()
-        st.rerun()
-
-    # Optional full detail form
-    with st.expander("Add full details"):
-        with st.form(key=f"detail_form::{cds_opa_id}"):
-            st.markdown("**Patient Identity and Confirmation**")
-            identity_confirmed = st.radio(
-                "Can I confirm your full name, date of birth, and the procedure "
-                "you're scheduled for?",
-                ["Confirmed", "Not confirmed"],
-                index=None,
-                key=f"identity::{cds_opa_id}",
-            )
-            appt_details_received = st.radio(
-                "Have you received your appointment details for your upcoming "
-                "procedure?",
-                ["Yes", "No"],
-                index=None,
-                key=f"appt_details::{cds_opa_id}",
-            )
-            planning_to_attend = st.radio(
-                "Are you planning to attend your scheduled procedure?",
-                ["Yes", "No"],
-                index=None,
-                key=f"planning::{cds_opa_id}",
-            )
-
-            st.markdown("**Communication & Accessibility**")
-            comms_support_required = st.radio(
-                "Do you require any communication support (e.g. interpreter, "
-                "signer, braille documentation)?",
-                ["Yes", "No"],
-                index=None,
-                key=f"comms_req::{cds_opa_id}",
-            )
-            comms_support_detail = st.text_input(
-                "Comms support detail", key=f"comms_detail::{cds_opa_id}"
-            )
-            received_clear_info = st.radio(
-                "Have you received clear information about your procedure and "
-                "what to expect?",
-                ["Yes", "No"],
-                index=None,
-                key=f"clear_info::{cds_opa_id}",
-            )
-
-            st.markdown("**Economic & Logistical Barriers**")
-            foresees_difficulties = st.radio(
-                "Do you foresee any difficulties in attending your procedure due "
-                "to travel, work, or caregiving responsibilities?",
-                ["Yes", "No"],
-                index=None,
-                key=f"difficulties::{cds_opa_id}",
-            )
-            transport_support_required = st.radio(
-                "Have transport arrangements been made; do you require any "
-                "additional support with this?",
-                ["No support required", "Transport support required"],
-                index=None,
-                key=f"transport::{cds_opa_id}",
-            )
-            st.caption(
-                "Do you anticipate any of the following issues preventing you from attending?"
-            )
-            barrier_values = {}
-            barrier_cols = st.columns(3)
-            for i, (field, label) in enumerate(BARRIER_LABELS.items()):
-                barrier_values[field] = barrier_cols[i % 3].checkbox(
-                    label, key=f"{field}::{cds_opa_id}"
+                    record = dict(_forecast_snapshot(row))
+                    record["contacted_by"] = ""
+                    record["outcome"] = choice
+                    contact_log.insert_or_update_contact(session_id, record)
+                    st.session_state[saved_key] = choice
+                    _bump_contact_log_version()
+                    st.toast(f"Logged: {choice}")
+            with toggle_col:
+                show_details = st.toggle(
+                    "Details", key=f"show_details::{cds_opa_id}"
                 )
-            barrier_other_detail = st.text_input(
-                "Other (please specify)",
-                key=f"barrier_other_detail::{cds_opa_id}",
-            )
-
-            st.markdown("**Attendance Commitment**")
-            knows_contact_if_health_changes = st.radio(
-                "If your health changes before the procedure date, do you know "
-                "how to contact us?",
-                ["Yes", "No"],
-                index=None,
-                key=f"contact_health::{cds_opa_id}",
-            )
-            knows_who_to_call_if_unwell = st.radio(
-                "If you feel unwell on the day of admission, do you know who to "
-                "call?",
-                ["Yes", "No"],
-                index=None,
-                key=f"who_call::{cds_opa_id}",
-            )
-            understands_dna_discharge_policy = st.radio(
-                "Do you understand that failure to attend your procedure "
-                "appointment may result in you being discharged?",
-                ["Yes", "No"],
-                index=None,
-                key=f"dna_policy::{cds_opa_id}",
-            )
-            understands_ward_wait_policy = st.radio(
-                "Once admitted, you may not be first on the theatre list and "
-                "must remain on the ward - if you leave you may be discharged "
-                "back to your GP. Do you understand this?",
-                ["Yes", "No"],
-                index=None,
-                key=f"ward_wait::{cds_opa_id}",
-            )
-
-            st.markdown("**Support & Follow-Up**")
-            needs_further_support = st.radio(
-                "Is there anything else you need from us to help you attend "
-                "your procedure appointment?",
-                ["Yes", "No"],
-                index=None,
-                key=f"further_support::{cds_opa_id}",
-            )
-            further_support_detail = st.text_input(
-                "Further support detail",
-                key=f"further_support_detail::{cds_opa_id}",
-            )
-
-            st.markdown("**Health & Clinical Readiness**")
-            clinical_readiness_pending = st.radio(
-                "Will you be completing health and clinical readiness questions?",
-                ["Yes", "No"],
-                index=None,
-                key=f"clinical_readiness::{cds_opa_id}",
-            )
-
-            st.markdown("**Any Further Questions?**")
-            further_comments = st.text_area(
-                "Do you have any further comments or questions relating to "
-                "your ability to make your appointment?",
-                key=f"further_comments::{cds_opa_id}",
-            )
-
-            if st.form_submit_button("Save full details"):
-                record = dict(forecast_snapshot)
-                record["contacted_by"] = ""
-                record.update(
-                    {
-                        "identity_confirmed": _radio_bool(
-                            identity_confirmed, "Confirmed"
-                        ),
-                        "appt_details_received": _radio_bool(
-                            appt_details_received, "Yes"
-                        ),
-                        "planning_to_attend": _radio_bool(
-                            planning_to_attend, "Yes"
-                        ),
-                        "comms_support_required": _radio_bool(
-                            comms_support_required, "Yes"
-                        ),
-                        "comms_support_detail": comms_support_detail,
-                        "received_clear_info": _radio_bool(
-                            received_clear_info, "Yes"
-                        ),
-                        "foresees_difficulties": _radio_bool(
-                            foresees_difficulties, "Yes"
-                        ),
-                        "transport_support_required": _radio_bool(
-                            transport_support_required,
-                            "Transport support required",
-                        ),
-                        "barrier_other_detail": barrier_other_detail,
-                        "knows_contact_if_health_changes": _radio_bool(
-                            knows_contact_if_health_changes, "Yes"
-                        ),
-                        "knows_who_to_call_if_unwell": _radio_bool(
-                            knows_who_to_call_if_unwell, "Yes"
-                        ),
-                        "understands_dna_discharge_policy": _radio_bool(
-                            understands_dna_discharge_policy, "Yes"
-                        ),
-                        "understands_ward_wait_policy": _radio_bool(
-                            understands_ward_wait_policy, "Yes"
-                        ),
-                        "needs_further_support": _radio_bool(
-                            needs_further_support, "Yes"
-                        ),
-                        "further_support_detail": further_support_detail,
-                        "clinical_readiness_pending": _radio_bool(
-                            clinical_readiness_pending, "Yes"
-                        ),
-                        "further_comments": further_comments,
-                        **barrier_values,
-                    }
+                show_explain = st.toggle(
+                    "Explain", key=f"show_explain::{cds_opa_id}"
                 )
-                contact_log.insert_or_update_contact(session_id, record)
-                st.toast("Full details saved.")
-                _close_dialogs()
-                st.rerun()
 
-    st.divider()
-    if st.button("✖ Close", key=f"contact_close::{cds_opa_id}"):
-        _close_dialogs()
-        st.rerun()
+            if show_details:
+                _render_details(row, cds_opa_id)
+
+            if show_explain:
+                _render_explain(row, cds_opa_id)
 
 
-# ── Explain dialog: model transparency only ─────────────────────────────────
-@st.dialog("Explain Forecast", width="large")
-def explain_dialog(patient):
-    site = patient.get("Reporting_Site")
-    cds_opa_id = patient.get("CDS_OPA_ID")
-    forecast_snapshot = _forecast_snapshot(patient)
-
-    _patient_header(patient, cds_opa_id)
-
-    _, _, badge_html = ui_theme.risk_badge_html(
-        forecast_snapshot["dna_prob_forecast"]
-    )
-    st.markdown(badge_html, unsafe_allow_html=True)
-
-    if not _SHAP_AVAILABLE:
-        st.caption(f"Explainability unavailable ({_SHAP_IMPORT_ERROR}).")
-    elif not (site and cds_opa_id):
-        st.caption("Explainability unavailable (missing site/appointment ID).")
-    else:
-        # One try/except around the whole explain+render chain, not just the
-        # lookup - a failure in top_factors()/render_waterfall_fig() used to
-        # be uncaught and would crash the dialog outright, and a clean "not
-        # found" (no exception, explain_patient returns None) used to render
-        # nothing at all with no indication why. Both now surface a message.
-        try:
-            explanation, _raw = patient_shap.explain_patient(site, cds_opa_id)
-            if explanation is None:
-                st.caption(
-                    "No SHAP explanation available for this appointment - "
-                    "the local forecast data files may be out of sync with "
-                    "what's shown here. Try re-running the forecast pipeline "
-                    "to refresh Data/."
-                )
-            else:
-                st.markdown("**Why this patient?**")
-                for line in patient_shap.top_factors(explanation, n=3):
-                    st.markdown(f"- {line}")
-                with st.expander("See full explanation (SHAP waterfall)"):
-                    import matplotlib.pyplot as plt
-
-                    fig = patient_shap.render_waterfall_fig(explanation)
-                    st.pyplot(fig, clear_figure=True)
-                    plt.close(fig)
-        except Exception as exc:  # model/encoder artifacts missing, etc.
-            st.caption(f"Explanation unavailable for this patient ({exc}).")
-
-    # Disagree with this forecast - a plain, always-visible button (not
-    # tucked in an expander) so it's a first-class action, not a hidden
-    # afterthought. Lives here rather than in the Contact dialog since
-    # disagreeing with *why* the model flagged this patient is a model-
-    # transparency action, not a call outcome.
-    st.markdown("**Disagree with this forecast?**")
-    disagree_cols = st.columns([3, 1])
-    disagree_reason = disagree_cols[0].text_input(
-        "Reason (optional)",
-        key=f"flag_reason::{cds_opa_id}",
-        label_visibility="collapsed",
-        placeholder="Why does this look wrong? (optional)",
-    )
-    if disagree_cols[1].button(
-        "👎 Disagree", key=f"flag_submit::{cds_opa_id}"
-    ):
-        contact_log.insert_feedback(
-            {
-                "flagged_by": "",
-                "cds_opa_id": cds_opa_id,
-                "mrn": patient.get("MRN"),
-                "reporting_site": site,
-                "reason_text": disagree_reason,
-                "dna_prob_forecast": forecast_snapshot["dna_prob_forecast"],
-                "dna_forecast": forecast_snapshot["dna_forecast"],
-                "confidence_score": forecast_snapshot["confidence_score"],
-            }
-        )
-        st.toast("Feedback recorded - thank you.")
-
-    st.divider()
-    if st.button("✖ Close", key=f"explain_close::{cds_opa_id}"):
-        _close_dialogs()
-        st.rerun()
-
-
-if (
-    st.session_state.get("open_contact_for")
-    or st.session_state.get("open_explain_for")
-) and not calling_list.empty:
-    if st.session_state.get("dialog_context") != current_page_context:
-        # Something outside the dialog changed since it was opened (a
-        # filter, the risk toggle, or pagination) - st.dialog has no
-        # on_dismiss hook in this Streamlit version and dismissing it (X,
-        # ESC, click-outside) doesn't trigger a rerun, so without this check
-        # a stale open flag would silently reopen the dialog on the next
-        # unrelated interaction. Treat the mismatch as an implicit dismiss.
-        _close_dialogs()
-    elif st.session_state.get("open_contact_for"):
-        contact_dialog(st.session_state["selected_patient_row"])
-    elif st.session_state.get("open_explain_for"):
-        explain_dialog(st.session_state["selected_patient_row"])
-
-# ── Analytics tabs (de-emphasised, sit below the calling list) ─────────────
-tab_headlines, tab_weekly, tab_raw = st.tabs(
-    ["📊 Headlines", "📅 Weekly Summary", "📄 Raw Data / Export"]
-)
-
-with tab_headlines:
-    if filtered_data.empty:
-        st.info("No appointment data available for the selected filters.")
-    else:
-        trend = filtered_data.copy()
-        trend["Activity_Date"] = pd.to_datetime(trend["Activity_Date"])
-        weekly = (
-            trend.set_index("Activity_Date")
-            .resample("W-MON")
-            .agg(
-                Bookings=("Forecast_DNA_Flagged", "size"),
-                Forecast_DNAs=("Forecast_DNA_Flagged", "sum"),
-            )
-            .reset_index()
-        )
-        weekly["DNA_Rate_Pct"] = (
-            weekly["Forecast_DNAs"]
-            / weekly["Bookings"].replace(0, pd.NA)
-            * 100
-        )
-
-        fig_bookings = px.bar(
-            weekly,
-            x="Activity_Date",
-            y="Bookings",
-            title="Future Bookings by Week",
-        )
-        fig_bookings.update_traces(marker_color=ui_theme.NHS_BLUE)
-        fig_bookings.update_layout(
-            xaxis_title="Week", yaxis_title="Bookings", showlegend=False
-        )
-        fig_bookings.update_xaxes(showgrid=False)
-        fig_bookings.update_yaxes(gridcolor="rgba(0,0,0,0.06)")
-        st.plotly_chart(fig_bookings, use_container_width=True)
-
-        fig_dnas = px.bar(
-            weekly,
-            x="Activity_Date",
-            y="Forecast_DNAs",
-            title=f"Forecast DNAs by Week ({DNA_RISK_THRESHOLD:.0%}+ risk)",
-        )
-        fig_dnas.update_traces(marker_color=ui_theme.NHS_ORANGE)
-        fig_dnas.update_layout(
-            xaxis_title="Week", yaxis_title="Forecast DNAs", showlegend=False
-        )
-        fig_dnas.update_xaxes(showgrid=False)
-        fig_dnas.update_yaxes(gridcolor="rgba(0,0,0,0.06)")
-        st.plotly_chart(fig_dnas, use_container_width=True)
-
-        fig_rate = go.Figure()
-        fig_rate.add_trace(
-            go.Scatter(
-                x=weekly["Activity_Date"],
-                y=weekly["DNA_Rate_Pct"],
-                mode="lines+markers",
-                line=dict(color=ui_theme.NHS_BLUE, width=2),
-                marker=dict(size=8),
-                name="DNA rate",
-            )
-        )
-        fig_rate.update_layout(
-            title="DNA Rate Trend",
-            xaxis_title="Week",
-            yaxis_title="DNA rate (%)",
-            showlegend=False,
-        )
-        fig_rate.update_xaxes(showgrid=False)
-        fig_rate.update_yaxes(gridcolor="rgba(0,0,0,0.06)")
-        st.plotly_chart(fig_rate, use_container_width=True)
-
-with tab_weekly:
-    st.markdown(
-        "Appointments | DNAs (Forecast DNA Rate %). Below 8% = Green over 20% = Red"
-    )
-
-    if not filtered_data.empty:
-        pivot_df = filtered_data.copy()
-        pivot_df["Activity_Date"] = pd.to_datetime(pivot_df["Activity_Date"])
-        pivot_df["Day of Week"] = pivot_df["Activity_Date"].dt.day_name()
-        pivot_df["Weekending"] = (
-            pivot_df["Activity_Date"]
-            .dt.to_period("W-SUN")
-            .apply(lambda r: r.end_time)
-            .dt.strftime("%d-%b-%Y")
-        )
-
-        days_of_week = [
-            "Monday",
-            "Tuesday",
-            "Wednesday",
-            "Thursday",
-            "Friday",
-            "Saturday",
-            "Sunday",
-        ]
-        pivot_df["Day of Week"] = pd.Categorical(
-            pivot_df["Day of Week"], categories=days_of_week, ordered=True
-        )
-
-        pivot_table = pd.pivot_table(
-            pivot_df,
-            values="High_Risk_DNA",
-            index="Weekending",
-            columns="Day of Week",
-            aggfunc=["count", "sum"],
-        )
-
-        counts = (
-            pivot_table.get("count", pd.DataFrame())
-            .reindex(columns=days_of_week, fill_value=0)
-            .fillna(0)
-            .astype(int)
-        )
-        sums = (
-            pivot_table.get("sum", pd.DataFrame())
-            .reindex(columns=days_of_week, fill_value=0)
-            .fillna(0)
-            .astype(int)
-        )
-        dna_rate = (sums / counts).fillna(0)
-
-        def style_dna_rate(val):
-            cmap = matplotlib.cm.get_cmap("RdYlGn_r")
-            norm = matplotlib.colors.Normalize(vmin=0.08, vmax=0.20)
-            font_color = "black"
-            bg_color = "white"
-            if pd.isna(val) or val == 0:
-                return f"background-color: {bg_color}; color: {font_color};"
-            if val < 0.08:
-                bg_color = "#198754"
-                font_color = "white"
-            elif val > 0.20:
-                bg_color = "#dc3545"
-                font_color = "white"
-            else:
-                bg_color = to_hex(cmap(norm(val)))
-            return f"background-color: {bg_color}; color: {font_color};"
-
-        style_df = dna_rate.applymap(style_dna_rate)
-
-        formatted_table = pd.DataFrame(
-            "", index=counts.index, columns=counts.columns
-        )
-        for r in formatted_table.index:
-            for c in formatted_table.columns:
-                count = counts.loc[r, c]
-                dna_sum = sums.loc[r, c]
-                rate = dna_rate.loc[r, c]
-                if count > 0:
-                    formatted_table.loc[r, c] = (
-                        f"{count} | {dna_sum} ({rate:.0%})"
-                    )
-                else:
-                    formatted_table.loc[r, c] = "0 | 0 (0%)"
-
-        formatted_table = formatted_table.sort_index(ascending=False)
-        style_df = style_df.loc[formatted_table.index]
-        styler = formatted_table.style.apply(lambda x: style_df, axis=None)
-
-        st.dataframe(styler, use_container_width=True)
-    else:
-        st.info("No appointment data available for the selected filters.")
-
-with tab_raw:
-    st.markdown(
-        "The full filtered dataset (sidebar filters only - not the calling "
-        "list's risk toggle or pagination), unedited, for browsing or export."
-    )
-    if filtered_data.empty:
-        st.info("No appointment data available for the selected filters.")
-    else:
-        # CDS_OPA_ID -> CDS_ID is a display/export label only, applied to a
-        # copy - the pipeline's own column name (CDS_OPA_ID) is left alone
-        # everywhere else in the app that still reads it by that name.
-        raw_display = filtered_data.rename(columns={"CDS_OPA_ID": "CDS_ID"})
-        st.dataframe(raw_display, use_container_width=True, hide_index=True)
-
-        st.caption(
-            f"{len(raw_display):,} rows match the current filters. "
-            "Export files are built on demand, not automatically - a full "
-            "Excel export in particular can take upwards of a minute for "
-            "the largest filter combinations."
-        )
-        if st.button("🔄 Prepare export files", key="prepare_raw_export"):
-            st.session_state["raw_csv_bytes"] = _build_csv_bytes(raw_display)
-            st.session_state["raw_excel_bytes"] = _build_excel_bytes(
-                raw_display
-            )
-
-        if "raw_csv_bytes" in st.session_state:
-            dl_cols = st.columns(2)
-            dl_cols[0].download_button(
-                "⬇️ Download CSV",
-                data=st.session_state["raw_csv_bytes"],
-                file_name="outpatient_dna_forecast_raw.csv",
-                mime="text/csv",
-            )
-            dl_cols[1].download_button(
-                "⬇️ Download Excel",
-                data=st.session_state.get("raw_excel_bytes", b""),
-                file_name="outpatient_dna_forecast_raw.xlsx",
-                mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-                disabled="raw_excel_bytes" not in st.session_state,
-            )
-
-engine.dispose()
+render_calling_list(filtered_data, selected_reporting_site)

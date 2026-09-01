@@ -27,15 +27,21 @@ Newham, Royal London, St Bart's).
    sidebar filters (site, specialty, clinic, resource, appointment type,
    risk, confidence, date) narrow a paginated, risk-sorted list read from
    the combined SQL Server forecast view, plus a daily impact banner and
-   KPI cards (`src/forecast/ui_theme.py`). Each patient row has two
-   actions: **Contact** (a logging-only dialog — a quick outcome
-   radio+submit, or the full NHS call-script form, both writing to a local
-   DuckDB `patient_contact_log` via `src/forecast/contact_log.py`) and
-   **Explain** (a separate dialog showing the SHAP top factors and
-   waterfall for that one appointment via `src/analysis/patient_shap.py`,
-   plus a "Disagree with this forecast" input writing to DuckDB
-   `model_feedback_log`). Headlines/Weekly Summary/Raw Data-Export are
-   secondary tabs below the list. See `src/forecast/constants.py` for the
+   KPI cards (`src/forecast/ui_theme.py`). Each patient row records a
+   contact outcome via an inline selectbox that saves on change, with a
+   per-row toggle for the full NHS call-script detail form and a separate
+   per-row toggle for **Explain** (SHAP top factors + waterfall for that
+   appointment via `src/analysis/patient_shap.py`) — both toggles render
+   lazily (only for a row a user actually opens), and both write to a local
+   DuckDB `patient_contact_log` via `src/forecast/contact_log.py`. Rebuilt
+   in 2026-09 around `@st.cache_resource`/`@st.fragment` so recording a
+   contact only reruns that one part of the page — the previous
+   dialog-based version, which re-executed derived-column computation, a
+   full contact-log read, and three analytics tabs on every interaction,
+   is kept as `src/forecast/OP_Forecast_App_Legacy.py` for reference/
+   rollback (including the Headlines/Weekly Summary/Raw Data-Export tabs
+   and Excel export, which the rewrite dropped as out of scope for the
+   core calling-list workflow). See `src/forecast/constants.py` for the
    shared risk threshold and outcome/barrier option lists, and
    `src/forecast/call_scripts.py` for the suggested-script content.
 6. **Analyse** (`src/analysis/`) — ad hoc scripts comparing model performance
